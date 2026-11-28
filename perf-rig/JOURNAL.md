@@ -60,14 +60,6 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
-- raptor, work: ask the pareto set of the stop before the destination pruning (entry 12, ops
-  0.9422 against step11). It was rejected because the norway case `transit-069` differed.
-  With the fix of entry 22 it gives the recorded raptor results for all 539 norway cases,
-  `transit-069` too (the patch on 886ecc2312, record `check-idea12-with-fix`): the overflow was
-  the cause. It is not accepted: try it as a round again.
-  The patch is `../perf-rig-data/drafts/stop-set-before-destination-pruning.patch`; it applies to
-  624603e6b9 as it is. The design and the argument are in
-  `stop-set-before-destination-pruning.md`. Check all norway cases after `accept`, not every 4th.
 - raptor, work: reject a candidate when it is found, not when it is committed. `transitToStop`
   and `transferToStop` could ask the set of the stop (`StopArrivalParetoSet.positionOf` of the
   patch of entry 12) before they add a candidate to the `StopArrivalCandidates`: an arrival the
@@ -121,17 +113,22 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+- raptor, work: ask the pareto set of the stop before the destination pruning (entry 12, ops
+  0.9422 against step11). It was rejected because the norway case `transit-069` differed.
+  With the fix of entry 22 it gives the recorded raptor results for all 539 norway cases,
+  `transit-069` too (the patch on 886ecc2312, record `check-idea12-with-fix`): the overflow was
+  the cause. Tried as a round again from 2026-11-28, against `step20`: the working tree has the
+  patch `../perf-rig-data/drafts/stop-set-before-destination-pruning.patch` and nothing else. The
+  design and the argument are in `stop-set-before-destination-pruning.md`. Check all norway
+  cases after `accept`, not every 4th.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step20 (624603e6b9), 216 of the 539 cases. The check was stopped at 323
-  cases, and goes on with the rest: `python perf-rig/rig.py --dataset norway check --build step20
-  --tests none --name check-step20 --resume`. It needs 16 GB of free memory; on 2026-11-28 15 GB
-  was free, and `lsass` of Windows held 5.9 GB, which a restart of Windows gives back. The steps
-  themselves are checked for all 539 cases (entries 22 and 24); what is owed is the last build.
+- all `norway` cases: none. Build `step20` (624603e6b9) gives the record for all 539 cases: the
+  216 that were left were run on 2026-11-28 with `--resume` (record `check-step20`, 22.9 GB was
+  free after a restart of Windows).
 - the time: none. Step20 against base is entry 21. The fixes of the entries 22 and 23 came after
   it; what the first costs is in its entry.
 
