@@ -30,13 +30,14 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26, 27 and 30 are accepted; step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26 and 27 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step30` (b2055ddede). Step27 against step20 is 5.2 % less total time, with no
-significant difference for a search (entry 28): the long searches gain, the others do not.
-Step25 alone makes the searches below 47 ms 2 to 4 % slower (entry 29); step30 is meant to take
-that back, and its time check is owed.
+build is `step27` (985d751e4a): the branch has step30 and its revert after it (3bc5bee27e), with
+the sources of step27. Step27 against step20 is 5.2 % less total time, with no significant
+difference for a search (entry 28): the long searches gain, the others do not. Step25 alone
+makes the searches below 47 ms 2 to 4 % slower (entry 29), and that is not taken back yet:
+step30 was meant to and did not (entry 31).
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -261,11 +262,10 @@ Nothing.
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: none. Build `step30` (b2055ddede) gives the record for all 539 cases
-  (record `check-step30`, 2026-11-28), and so did `step27` and `step25`.
-- the time: step30 against step27: `python perf-rig/rig.py bench --quick --levels raptor --forks 5
-  --counters --baseline step27 --candidate step30`, and look at the items by their time as in
-  entry 29. Step27 against step20 is entry 28, and the steps 25 and 27 alone entry 29.
+- all `norway` cases: none. Build `step27` (985d751e4a), the last step, gives the record for all
+  539 cases (record `check-step27`, 2026-11-28), and so did `step25` and the reverted `step30`.
+- the time: none. Step27 against step20 is entry 28, the steps 25 and 27 alone entry 29, and
+  step30 against step27 entry 31.
   Step20 against base is entry 21. The fixes of the entries 22 and 23 came after it; what the
   first costs is in its entry.
 
@@ -981,3 +981,31 @@ What waits for a decision of the user.
   It is accepted on the ops, but what it is for is the time of the searches below 47 ms, which
   the ops do not show: the time check against step27 is owed. A search allocates 16 bytes more
   for each stop of the graph: look at the shortest searches there.
+
+### 31. time check: step30 against step27 shows nothing, and step30 is reverted
+- where: raptor, step30 (b2055ddede) against step27, `bench --quick --levels raptor --forks 5
+  --counters --baseline step27 --candidate step30` (21:08 to 21:26)
+- result: `no significant difference`: time B/A 1.005 (99 % interval 0.994 to 1.016), B/A of the
+  total time 1.003. Of the CPU: instructions 1.0150 (0.9987 to 1.0316), cycles 1.003 (0.980 to
+  1.027), cache misses 1.013 (0.983 to 1.044), branch mispredictions 0.995 (0.978 to 1.013).
+  Allocated bytes 1.011. Results identical. By the time of an item in step20, B/A of the total
+  time: below 10 ms 1.005, 10 to 47 ms 1.006, 47 ms or more 1.001
+  (`../perf-rig-data/drafts/tools/timeclasses.py <bench dir> [<ops bench dir>]` prints these).
+- why reverted: step30 was a guess about memory, accepted on its ops (0.9855) though what it was
+  for was time: that reading the set of a stop for the test of every found candidate is what
+  costs the shorter searches time. The benchmark says it is not: with the test on one array
+  for all stops and no read of the set, no class of searches is faster, the cycles are the
+  same, and a search allocates 16 bytes more for each stop of the graph. It is the third guess
+  about the memory of the stop arrival sets that the counters did not confirm (entries 14 and
+  19). A change that only moves ops is not a gain, so it is out: `git revert` as 3bc5bee27e,
+  after which the sources are those of step27 (`git diff 985d751e4a 3bc5bee27e` is empty for
+  the sources), so build `step27` is the build of the branch. The code is
+  `../perf-rig-data/drafts/dominating-criteria-in-one-array/apply.py`.
+- note: no warning (other processes 0.12 to 0.26 cores, a core at 1.00 of its best speed before
+  and 0.94 after). What entry 29 found still stands, and its cause is open: step25 makes the
+  searches below 47 ms slower, and it is not the read of the set. What is left to explain it: a
+  candidate that the destination pruning rejects (most candidates of a search with a
+  destination close by, a guess) is now also tested against the set of its stop, when it is
+  found and at the commit, before the pruning rejects it. Count that before the next idea about
+  it: for the slow items of entry 28 and for the long ones, how many candidates the test at the
+  found candidate, the set at the commit and the destination pruning each reject.
