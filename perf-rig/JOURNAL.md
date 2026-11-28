@@ -30,10 +30,11 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25 and 26 are accepted; step13 against base is 25.8 % faster for a search and 36 % in
-total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in total
-time (entry 21), both measured before the baselines of the entries 22 and 23. The last build is
-`step26` (d260a2f54e); the time of the steps after step20 is not measured yet, see "Owed".
+18, 20, 25, 26 and 27 are accepted; step13 against base is 25.8 % faster for a search and 36 %
+in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
+total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
+build is `step27` (985d751e4a); the time of the steps after step20 is not measured yet, see
+"Owed".
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -252,29 +253,19 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-- raptor, work: a candidate that its stop is known to reject is not kept. `transitToStop` and
-  `transferToStop` add every candidate to a `StopArrivalCandidates`, and `commit()` reads it back
-  and asks the set of its stop. The test `positionOf` starts with, whether `goodElement`
-  dominates the candidate, can be done when the candidate is found: `goodElement` is in the set
-  or was dropped for an element that dominates it, so the candidate is rejected at the commit
-  too (the transitivity in `../perf-rig-data/drafts/stop-set-before-destination-pruning.md`).
-  Not at a stop with a listener, which must be told of every rejected arrival. Counted with the
-  ops of the profile of step25: 62 M candidates, 56 M tests of `goodElement`, 48 M turns of the
-  loop of the 60 M calls of `positionOf`. A guess from that: two of three candidates are not
-  kept, 200 ops each, less 45 ops for the test of every candidate: 5 % fewer ops. The draft is
-  `../perf-rig-data/drafts/reject-candidate-when-found.md`. Check all norway cases.
-  Tried from 2026-11-28 against `step26`: the working tree has what
-  `../perf-rig-data/drafts/reject-candidate-when-found/apply.py` does, formatted with the
-  prettier helper, and nothing else.
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step26 (d260a2f54e). Build `step25` (8c8c49f4ad) gives the record for all
-  539 cases (record `check-step25`, 2026-11-28).
-- the time: step25 and step26, against step20. Step20 against base is entry 21. The fixes of the
-  entries 22 and 23 came after it; what the first costs is in its entry.
+- all `norway` cases: step27 (985d751e4a), which has step26: `python perf-rig/rig.py --dataset
+  norway check --build step27 --tests none --name check-step27` (with `--resume` if it was
+  stopped). Build `step25` (8c8c49f4ad) gives the record for all 539 cases (`check-step25`).
+- the time: step25, step26 and step27, against step20: `python perf-rig/rig.py bench --quick
+  --levels raptor --forks 5 --counters --baseline step20 --candidate step27`. Step20 against
+  base is entry 21. The fixes of the entries 22 and 23 came after it; what the first costs is
+  in its entry.
 
 ## For the user
 
@@ -882,3 +873,28 @@ What waits for a decision of the user.
   "failed to inline: virtual call", and a compiled method of its own with 1.5 % of the samples
   of step25). The new set has call sites of its own. What that gives is for the time check to
   show: the ops do not count a call.
+
+### 27. accepted: a stop arrival that its stop is known to reject is not kept as a candidate
+- where: raptor, `StopArrivalCandidates.addTransitArrival` and `addTransferArrival`,
+  `McStopArrivals.isRejected`, `StopArrivalParetoSet.isDominatedByGoodElement`
+- result: ops raptor 0.9657 against step26 (0.6860 against base, the product of the steps),
+  results identical; `accept`: 550 results identical, also repeated and on 8 threads, every 4th
+  norway case, and all 9708 OTP tests pass
+- commit: 985d751e4a on perf/raptor-1, build step27
+- note: every candidate was added to a `StopArrivalCandidates` and read back by `commit()`, which
+  asks the set of its stop. The first test of the set, whether `goodElement` dominates the
+  candidate, is now made when the candidate is found, and a candidate it dominates is not kept:
+  40.9 M of the 61.9 M candidates of a pass (counted with the ops of `nextIndex` in the two
+  builds). `commit()` tests the others again, since the set may have changed. The ops that are
+  gone are those of keeping a candidate and committing it (`commit` -3.0 % of the ops of step26,
+  `positionOf` -1.9 %, `addStopArrival` -1.1 %, `nextIndex`, the two `add...Arrival` and
+  `Arrays.fill` -2.4 %); the test costs 4.6 % (`isRejected`, `isDominatedByGoodElement` and
+  the comparator). 76 of the 134 searches do less work (to 0.934) and 29 more (to 1.016).
+  Why the results are identical: `goodElement` is an element of the set or was dropped for one
+  that dominates it, so with a transitive dominance an element rejects the candidate at the
+  commit, whatever was added in between (`../perf-rig-data/drafts/reject-candidate-when-found.md`
+  and the "Transitivity" of entry 25). A set with a listener answers that it does not know, so a
+  listener is told of every rejected arrival as before, and so does a stop without a set. New
+  tests: `StopArrivalParetoSetTest.anArrivalThatIsDominatedStaysRejected` on random sequences,
+  and `StopArrivalCandidatesTest.aCandidateItsStopRejectsIsNotKept`; the lists of
+  `StopArrivalCandidatesTest` get stop arrivals where they got `null`.
