@@ -256,11 +256,25 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-- not an idea: a count of where the candidates for stop arrivals are rejected, for entry 31. The
-  working tree has temporary counters (`PerfCount.java`, new, and changes in
-  `StopArrivalCandidates` and `McStopArrivals`, made by
-  `../perf-rig-data/drafts/tools/count_candidates_apply.py`), for a few `check --quick --only`.
-  Nothing of it is to be kept: `git restore raptor` and delete `PerfCount.java`.
+- raptor, work: the destination pruning is asked when a candidate is found, too. Counted on
+  2026-11-28 in build step27 (`../perf-rig-data/drafts/count-candidates-step27.txt`): of the
+  63.2 M candidates of a pass the test of step27 rejects 41.8 M when they are found; of the
+  21.4 M that are kept, the destination pruning would reject 8.5 M right then, and it rejects
+  7.0 M of them at the commit (the set of the stop rejects 9.4 M first), 5.0 M are accepted. In
+  the 21 medium searches that are slower since step25 (entry 28) the test rejects 29 % (1.2 M
+  of 4.1 M) and the pruning would reject 77 % of the 2.9 M that are kept; in 8 long searches
+  the test rejects 77 % and the pruning 22 % of the rest. So ask the pruning for a candidate
+  that passes the test, and keep it only if it passes both. At the commit the pruning is asked
+  again only if a destination arrival was added since the first candidate of the list was
+  found (a counter in `DestinationArrivalPaths`): until then its answer can not have changed.
+  Still exact: a candidate the pruning rejects is rejected by it at the commit too, since the
+  destination arrivals only get better (the transitivity of entry 25), and a rejected candidate
+  has no effect, also at a stop with a listener (the pruning is asked before the listener is
+  told of anything). Not when the stop arrivals are debugged: the debugger logs what the
+  pruning rejects, with the arrival. Check all norway cases.
+  Tried from 2026-11-28 against `step27`: the working tree has changes in
+  `StopArrivalCandidates`, `HeuristicsProvider`, `DestinationArrivalPaths`, `StopArrivalFilter`
+  and tests for it, and nothing else.
 
 ## Owed
 
@@ -1013,3 +1027,24 @@ What waits for a decision of the user.
   found and at the commit, before the pruning rejects it. Count that before the next idea about
   it: for the slow items of entry 28 and for the long ones, how many candidates the test at the
   found candidate, the set at the commit and the destination pruning each reject.
+
+### 32. count: where the candidates for stop arrivals are rejected, by the kind of search
+- where: raptor, build step27 with temporary counters
+  (`../perf-rig-data/drafts/tools/count_candidates_apply.py`), one pass of `check --quick`, for
+  all 133 cases, for 21 medium cases that entry 28 found slower, and for 8 long cases
+- result: `../perf-rig-data/drafts/count-candidates-step27.txt`. All cases: 63.2 M candidates
+  found, 41.8 M rejected when found, 21.4 M kept; at the commit 6.1 M are for a stop without a
+  set or with a listener (4.7 M pruned by the destination, 0.9 M rejected by the set) and
+  15.3 M for a stop with a set (8.5 M rejected by the set, then 2.4 M pruned); 5.0 M accepted.
+  The 21 medium cases: 4.1 M found, 1.2 M rejected when found (29 %), 2.9 M kept, of which
+  2.2 M go to a stop without a set or with a listener (1.7 M pruned), and 0.18 M are accepted.
+  The 8 long cases: 29.6 M found, 22.8 M rejected when found (77 %), 6.8 M kept, 6.2 M of them
+  for a stop with a set (3.4 M rejected by the set, 0.8 M pruned), 2.2 M accepted.
+- note: this is what entry 29 asked for. A search with the destination close by reaches stops
+  for the first time, where no set can reject anything, and the destination pruning rejects
+  three of four of its candidates; a long search goes over the stops it has reached again and
+  again, and the sets reject most. The steps 25 and 27 are made for the second kind. For the
+  first kind every candidate now passes the test of step27, is kept, and is read back at the
+  commit before the pruning rejects it, where step20 asked the pruning first. Whether that is
+  the 2 to 4 % of entry 29 is for the idea that follows from it to show: the pruning when the
+  candidate is found.
