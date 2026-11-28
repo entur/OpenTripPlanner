@@ -121,27 +121,6 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   set yet, which is the candidate the set can not reject (4.7 M of the 8.5 M that the pruning
   would reject, entry 32; the list must then know which candidates were asked), or switch it
   off for a round when it rejected less than an eighth of the candidates of the round before.
-- raptor, a stack of four small ideas, each identical by construction and in files of its own,
-  each drafted as `../perf-rig-data/drafts/<name>/apply.py` (run from the repo root):
-  - work, `route-loop-counts-stop-positions`: the route loop counts the stop positions itself
-    (the idea is described further down): 1.5 % of the ops are the calls of the iterator.
-  - work, `transfers-read-arrivals-once`: `McRangeRaptorWorkerState.transferToStops` copies the
-    new arrivals of the from-stop to an array once, and each transfer of the stop loops over
-    the array. Now every transfer iterates `listArrivalsAfterMarker` again (a lambda, an
-    iterator and its calls: `StopArrivalParetoSet$1.<init>`, `hasNext` and `next` are 2.8 % of
-    the ops of step25, for the boardings and the transfers together). The order of the
-    candidates stays: transfer by transfer.
-  - inline, not drafted, one line: `MultiCriteriaRoutingStrategy.board` asks
-    `prevArrival.arrivedBy(ACCESS)`, an interface call that is not inlined, for 15.4 M
-    boardings. Only the access arrivals are created without a previous arrival (checked: the
-    two `AccessStopArrival` classes are the only users of that constructor), so
-    `prevArrival.previous() == null && prevArrival.arrivedBy(ACCESS)` asks the same.
-  - alloc, `exact-match-search-is-its-empty-event`: `TripScheduleExactMatchSearch.search`
-    creates an `EmptyBoardOrAlightEvent` for every trip it finds that departs after the
-    iteration window, 2.7 % of the allocated bytes of step25 (`bench --alloc`). The search is
-    the empty event itself, with a test.
-  Try the stack on the ops and with `--alloc` (the three forks of a build allocate the same
-  bytes to four digits now, so a percent shows).
 - raptor, inline: the stop arrival sets. Since step25 `positionOf` (199 bytecodes) is a compiled
   method of its own with 14.3 % of the samples, called from `McStopArrivals.addStopArrival` for
   each of 60 M candidates; two of three are rejected by its first test, `goodElement`. A small
@@ -249,7 +228,29 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+- raptor, a stack of four small ideas, each identical by construction and in files of its own,
+  each drafted as `../perf-rig-data/drafts/<name>/apply.py` (run from the repo root):
+  - work, `route-loop-counts-stop-positions`: the route loop counts the stop positions itself
+    (the idea is described further down): 1.5 % of the ops are the calls of the iterator.
+  - work, `transfers-read-arrivals-once`: `McRangeRaptorWorkerState.transferToStops` copies the
+    new arrivals of the from-stop to an array once, and each transfer of the stop loops over
+    the array. Now every transfer iterates `listArrivalsAfterMarker` again (a lambda, an
+    iterator and its calls: `StopArrivalParetoSet$1.<init>`, `hasNext` and `next` are 2.8 % of
+    the ops of step25, for the boardings and the transfers together). The order of the
+    candidates stays: transfer by transfer.
+  - inline, not drafted, one line: `MultiCriteriaRoutingStrategy.board` asks
+    `prevArrival.arrivedBy(ACCESS)`, an interface call that is not inlined, for 15.4 M
+    boardings. Only the access arrivals are created without a previous arrival (checked: the
+    two `AccessStopArrival` classes are the only users of that constructor), so
+    `prevArrival.previous() == null && prevArrival.arrivedBy(ACCESS)` asks the same.
+  - alloc, `exact-match-search-is-its-empty-event`: `TripScheduleExactMatchSearch.search`
+    creates an `EmptyBoardOrAlightEvent` for every trip it finds that departs after the
+    iteration window, 2.7 % of the allocated bytes of step25 (`bench --alloc`). The search is
+    the empty event itself, with a test.
+  Try the stack on the ops and with `--alloc` (the three forks of a build allocate the same
+  bytes to four digits now, so a percent shows).
+  Tried from 2026-11-28 against `step34`: the working tree has what the four `apply.py` do
+  (the third is `board-asks-access-arrival-without-a-call/apply.py`), formatted, and nothing else.
 
 ## Owed
 
