@@ -121,6 +121,18 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   set yet, which is the candidate the set can not reject (4.7 M of the 8.5 M that the pruning
   would reject, entry 32; the list must then know which candidates were asked), or switch it
   off for a round when it rejected less than an eighth of the candidates of the round before.
+- raptor, inline, look at a JIT log of the last step first: the calls in the path of a found
+  candidate. In the JIT log of step27 (`bench/20261128-201707-step20-vs-step27/B-0.log`, read
+  with `drafts/tools/jitlog.py ... --exact`): `StopArrivalCandidates.addTransferArrival` is
+  "already compiled into a big method" and not inlined in `transferToStop`, a call for each of
+  29 M transfer candidates, two of three of which the first test in it rejects; step33 added
+  the destination pruning to it. `addTransitArrival` was inlined in the alighting there. If the
+  method only made the first test and called another for a candidate that passes, it may be
+  inlined. And `MultiCriteriaRoutingStrategy.board` calls `prevArrival.c2()` through
+  `rideC2` as a virtual call ("failed to inline: virtual call", 15.4 M boardings): the arrivals
+  with a c2 are of three classes, and all of them have the final `AbstractStopArrivalC2.c2()`.
+  In `compareC1Relaxed`, `RelaxFunction.relax` is a virtual call too, for the comparisons where
+  the c2 of the left arrival dominates.
 - raptor, inline: the stop arrival sets. Since step25 `positionOf` (199 bytecodes) is a compiled
   method of its own with 14.3 % of the samples, called from `McStopArrivals.addStopArrival` for
   each of 60 M candidates; two of three are rejected by its first test, `goodElement`. A small
