@@ -216,6 +216,10 @@ goes in `<dataset>.extra.json` (rule 4).
 
 - `--quick` (record/check/bench/coverage/profile): every 4th case of each category. A baseline of
   all cases can be checked with any selection. `--only REGEX` selects by case id or category.
+- A record knows the cases it was made with by their hash, which does not depend on line
+  endings: the generator writes the cases with CRLF on Windows, and a checkout writes the same
+  files with LF (found 2026-11-28, when a switch to a branch without the rig and back made every
+  check say that the cases had changed).
 - `rig.py build [--fast]`: every command that runs build `wt` stops if the OTP sources changed
   after it was compiled.
 - `rig.py bench --ops`: one fork per build, 1 warmup and 2 iterations; the report has the totals

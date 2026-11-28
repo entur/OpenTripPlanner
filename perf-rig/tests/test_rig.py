@@ -1,6 +1,7 @@
 """Unit tests of rig.py: python -m unittest discover -s perf-rig/tests (or rig.py unit)."""
 import contextlib
 import datetime
+import hashlib
 import io
 import json
 import math
@@ -98,7 +99,16 @@ class DiffRecordsTest(TempDirTest):
 
 
 class StoppedRecordTest(TempDirTest):
-    META = {"build": "wt", "buildInfo": "perf/x 123, built 1", "casesSha": "c", "selection": [], "rigSources": "r"}
+    META = {"build": "wt", "buildInfo": "perf/x 123, built 1", "casesSha": "c", "selection": [], "rigSources": "r",
+            "dataset": "d"}
+
+    def setUp(self):
+        super().setUp()
+        self.same_cases, rig.same_cases = rig.same_cases, lambda sha, dataset: sha == "c"
+
+    def tearDown(self):
+        rig.same_cases = self.same_cases
+        super().tearDown()
 
     def record(self, done=None, complete=False, **meta):
         (self.tmp / "meta.json").write_text(json.dumps(dict(self.META, time="20261128-010000", **meta)))
@@ -123,12 +133,53 @@ class StoppedRecordTest(TempDirTest):
 
     def test_a_record_of_another_build_or_rig_is_made_from_the_start(self):
         self.record(done=["a"])
-        for key in ("buildInfo", "casesSha", "selection", "rigSources"):
+        for key in ("buildInfo", "selection", "rigSources"):
             self.assertFalse(rig.resumable(self.tmp, dict(self.META, time="t", **{key: "other"})), key)
+
+    def test_a_record_of_other_cases_is_made_from_the_start(self):
+        self.assertFalse(rig.resumable(self.record(done=["a"], casesSha="other"), dict(self.META, time="t")))
 
     def test_a_complete_record_and_no_record_are_made_from_the_start(self):
         self.assertFalse(rig.resumable(self.tmp / "none", dict(self.META, time="t")))
         self.assertFalse(rig.resumable(self.record(done=["a"], complete=True), dict(self.META, time="t")))
+
+
+class CasesShaTest(TempDirTest):
+    """A record is of the same cases whatever the line endings of their files."""
+
+    def setUp(self):
+        super().setUp()
+        self.saved, rig.CASES_DIR = rig.CASES_DIR, self.tmp
+
+    def tearDown(self):
+        rig.CASES_DIR = self.saved
+        super().tearDown()
+
+    def write(self, generated, extra=None):
+        (self.tmp / "d.json").write_bytes(generated)
+        if extra is not None:
+            (self.tmp / "d.extra.json").write_bytes(extra)
+
+    def test_the_hash_does_not_depend_on_the_line_endings(self):
+        self.write(b"[\n1\n]\n", b"[\n2\n]\n")
+        lf = rig.cases_sha("d")
+        self.write(b"[\r\n1\r\n]\r\n", b"[\n2\n]\n")
+        self.assertEqual(lf, rig.cases_sha("d"))
+        self.assertTrue(rig.same_cases(lf, "d"))
+
+    def test_a_record_made_when_the_hash_was_that_of_the_bytes(self):
+        # As on 2026-11-28: the generated file had CRLF when the baseline was recorded, and LF after a checkout
+        recorded = hashlib.sha256(b"[\r\n1\r\n]\r\n" + b"[\n2\n]\n").hexdigest()[:12]
+        self.write(b"[\n1\n]\n", b"[\n2\n]\n")
+        self.assertNotEqual(recorded, rig.cases_sha("d"))
+        self.assertTrue(rig.same_cases(recorded, "d"))
+
+    def test_other_cases_are_other_cases(self):
+        self.write(b"[\n1\n]\n")
+        recorded = rig.cases_sha("d")
+        self.write(b"[\n3\n]\n")
+        self.assertFalse(rig.same_cases(recorded, "d"))
+        self.assertFalse(rig.same_cases(None, "d"))
 
 
 class MemoryTest(unittest.TestCase):
@@ -208,13 +259,29 @@ class AcceptTest(DataDirTest):
 class CoolDownTest(DataDirTest):
     """A time benchmark waits until the machine runs at its usual speed."""
 
-    def wait(self, speeds, limit=600):
+    def wait(self, speeds, limit=600, load=0.0):
         speeds, self.slept, now = iter(speeds), [], [0]
 
         def sleep(seconds):
             self.slept.append(seconds)
             now[0] += seconds
-        return quiet(rig.wait_until_cool, "k", limit, lambda: next(speeds), sleep, lambda: now[0])
+        self.output = io.StringIO()
+        with contextlib.redirect_stdout(self.output):
+            return rig.wait_until_cool("k", limit, lambda: next(speeds), sleep, lambda: now[0], lambda: load)
+
+    def test_the_wait_says_when_other_processes_use_the_machine(self):
+        rig.best_speed("k", 100)
+        self.wait([60, 60, 99], load=5.6)
+        self.assertIn("other processes use 5.6 cores", self.output.getvalue())
+
+    def test_a_quiet_machine_that_is_hot_is_only_hot(self):
+        rig.best_speed("k", 100)
+        self.wait([88, 88, 99], load=0.2)
+        self.assertNotIn("other processes", self.output.getvalue())
+
+    def test_the_cores_the_machine_used_since_the_last_call(self):
+        load = rig.machine_load()
+        self.assertGreaterEqual(load(), 0.0)
 
     def test_the_first_measurement_of_a_machine_is_its_best(self):
         self.assertEqual(1.0, self.wait([100]))

@@ -556,11 +556,31 @@ def cases_file(dataset):
     return CASES_DIR / f"{dataset}.json"
 
 
-def cases_sha(dataset):
-    """A hash of the generated cases and the hand-written ones (<dataset>.extra.json, if any)."""
+def cases_content(dataset):
+    """The generated cases and the hand-written ones (<dataset>.extra.json, if any), each with LF line endings."""
     extra = cases_file(dataset).with_suffix(".extra.json")
-    content = cases_file(dataset).read_bytes() + (extra.read_bytes() if extra.exists() else b"")
-    return hashlib.sha256(content).hexdigest()[:12]
+    files = [cases_file(dataset).read_bytes(), extra.read_bytes() if extra.exists() else b""]
+    return [content.replace(b"\r\n", b"\n") for content in files]
+
+
+def cases_sha(dataset):
+    """
+    A hash of the cases, whatever the line endings of their files: the generator writes CRLF on
+    Windows, and a checkout of the same files writes LF.
+    """
+    return hashlib.sha256(b"".join(cases_content(dataset))).hexdigest()[:12]
+
+
+def same_cases(recorded_sha, dataset):
+    """
+    Was a record made with the cases as they are now? Until 2026-11-28 the hash of a record was
+    that of the bytes of the files, so of their line endings too: such a record has the same cases
+    if its hash is that of the files with LF or CRLF in each.
+    """
+    generated, extra = cases_content(dataset)
+    crlf = [content.replace(b"\n", b"\r\n") for content in (generated, extra)]
+    forms = [g + e for g in (generated, crlf[0]) for e in (extra, crlf[1])]
+    return recorded_sha in {hashlib.sha256(form).hexdigest()[:12] for form in forms}
 
 
 def selection_args(args):
@@ -751,7 +771,10 @@ def resumable(out_dir, meta):
     if not f.exists() or done_cases(out_dir) is None:
         return False
     old = json.loads(f.read_text(encoding="utf-8"))
-    return {k: v for k, v in old.items() if k != "time"} == {k: v for k, v in meta.items() if k != "time"}
+
+    def rest(m):
+        return {k: v for k, v in m.items() if k not in ("time", "casesSha")}
+    return rest(old) == rest(meta) and same_cases(old.get("casesSha"), meta["dataset"])
 
 
 def cmd_record(args):
@@ -765,7 +788,7 @@ def cmd_check(args):
     if not (base / "meta.json").exists():
         die(f"No record '{args.baseline}'. Record it first: rig.py record {args.baseline} --build <build>")
     base_meta = json.loads((base / "meta.json").read_text(encoding="utf-8"))
-    if base_meta["casesSha"] != cases_sha(args.dataset):
+    if not same_cases(base_meta["casesSha"], args.dataset):
         die(f"The cases changed after the record '{args.baseline}' was made; record a new baseline")
     # A baseline of all cases can be compared with any selection of them
     subset = base_meta["selection"] != selection_args(args)
@@ -1583,23 +1606,42 @@ def relative_speed(key, measure=cpu_speed):
     return speed / best_speed(key, speed)
 
 
-def wait_until_cool(key, limit=COOL_WAIT, measure=cpu_speed, sleep=None, clock=None):
+def machine_load():
+    """A function that says how many cores the processes of the machine used since it was last called."""
+    import time
+    last = [machine_cpu_seconds(), time.monotonic()]
+
+    def cores():
+        cpu, now = machine_cpu_seconds(), time.monotonic()
+        used = (cpu - last[0]) / max(1e-9, now - last[1])
+        last[:] = [cpu, now]
+        return used
+    return cores
+
+
+def wait_until_cool(key, limit=COOL_WAIT, measure=cpu_speed, sleep=None, clock=None, load=None):
     """
     Wait until a core runs at COOL_ENOUGH of the best speed measured on this machine, at most the
     limit in seconds. Returns the share when the wait ended; a machine that is measured for the
-    first time has nothing to compare with and is at 1.0.
+    first time has nothing to compare with and is at 1.0. A machine is also slow while other
+    processes use it (measured 2026-11-28: the virus scanner on 5.6 cores after a day of builds,
+    a core at 41 to 79 % for 25 min): the wait says so, since that does not pass as heat does.
     """
     import time
-    sleep, clock = sleep or time.sleep, clock or time.monotonic
+    sleep, clock, load = sleep or time.sleep, clock or time.monotonic, load or machine_load()
     started = clock()
+    others = 0.0
     while True:
         share = relative_speed(key, measure)
         waited = clock() - started
         if share >= COOL_ENOUGH or waited >= limit:
             return share
         log(f"The machine runs at {share:.0%} of its best speed: waiting for it to cool "
-            f"({waited / 60:.0f} of at most {limit / 60:.0f} min)")
+            f"({waited / 60:.0f} of at most {limit / 60:.0f} min)"
+            + (f"; other processes use {others:.1f} cores, it is not heat alone" if others > OTHER_CPU_LIMIT else ""))
+        load()
         sleep(COOL_POLL)
+        others = load()  # this process slept meanwhile
 
 
 def speed_lines(out):
