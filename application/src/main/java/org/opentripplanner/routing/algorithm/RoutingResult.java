@@ -2,7 +2,8 @@ package org.opentripplanner.routing.algorithm;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashSet;
+import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
@@ -17,7 +18,7 @@ import org.opentripplanner.routing.api.response.RoutingError;
 class RoutingResult {
 
   private final List<Itinerary> itineraries = new ArrayList<>();
-  private final Set<RoutingError> errors = new HashSet<>();
+  private final Set<RoutingError> errors = new LinkedHashSet<>();
   private boolean removeWalkAllTheWayResults = false;
 
   RoutingResult(
@@ -50,8 +51,12 @@ class RoutingResult {
     return List.copyOf(itineraries);
   }
 
+  /**
+   * The errors in the order they were added. The same request then gives its errors in the same
+   * order every time: the order of {@code Set.copyOf} is another one in each JVM run.
+   */
   Set<RoutingError> errors() {
-    return Set.copyOf(errors);
+    return Collections.unmodifiableSet(new LinkedHashSet<>(errors));
   }
 
   public boolean removeWalkAllTheWayResults() {

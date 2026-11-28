@@ -201,7 +201,9 @@ goes in `<dataset>.extra.json` (rule 4).
     `StreetNearbyStopFinder`) the order of the origin vertices and zero-distance accesses changed
     the tie-breaking in A* and Raptor, and for a station-to-station query even the page cursor. In
     the transfer optimization the order of the path tails decided which of two transfers with the
-    same cost was returned. These sets are insertion ordered now.
+    same cost was returned. These sets are insertion ordered now. So are the routing errors of a
+    request (`RoutingResult`): two errors, for an origin and a destination outside the graph, came
+    in one order or the other from one JVM run to the next (found 2026-11-28: one norway case).
   - Reproducible graph builds: `VertexLabel.VertexWithEntityLabel` hashed an enum by identity, so
     the vertices of the graph were iterated in another order in each build, stops were linked in
     another order, split points moved by ~1 mm, and 10 % of the results changed. Two builds now
