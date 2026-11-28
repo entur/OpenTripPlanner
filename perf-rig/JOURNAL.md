@@ -192,9 +192,9 @@ Nothing.
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: none. Build `step20` (624603e6b9) gives the record for all 539 cases: the
-  216 that were left were run on 2026-11-28 with `--resume` (record `check-step20`, 22.9 GB was
-  free after a restart of Windows).
+- all `norway` cases: step25 (8c8c49f4ad): `python perf-rig/rig.py --dataset norway check --build
+  step25 --tests none --name check-step25` (with `--resume` if it was stopped). Build `step20`
+  (624603e6b9) gives the record for all 539 cases (record `check-step20`).
 - the time: step25, against step20. Step20 against base is entry 21. The fixes of the entries 22
   and 23 came after it; what the first costs is in its entry.
 
