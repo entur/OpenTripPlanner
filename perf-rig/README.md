@@ -237,9 +237,9 @@ goes in `<dataset>.extra.json` (rule 4).
 - Memory: a JVM is not started if its heap and 4 GB more are not free (`Not enough memory`): 1 GB
   that the JVM uses besides the heap, and 3 GB that stay free, since other processes grow while
   a command runs. A process that fills the memory of the machine is stopped from outside, with
-  the work it had done. A benchmark and a profile have a heap of a fixed size (`-Xms`), so it does not grow while
-  time is measured; the other commands take what they use, at most the heap. `--heap 9g` before
-  the command gives another heap than that of the dataset.
+  the work it had done. A benchmark and a profile have a heap of a fixed size (`-Xms`), so it
+  does not grow while time is measured; the other commands take what they use, at most the heap.
+  `--heap 9g` before the command gives another heap than that of the dataset.
 - `rig.py check --resume` (and `record --resume`) goes on with a record of the same name that was
   stopped, if it is of the same build, graph, cases and rig: the cases it had done are not run
   again. `rig.py diff base <a stopped record>` compares the cases it had done.
