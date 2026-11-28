@@ -83,6 +83,23 @@ runs at 3.3 instructions for a cycle (entry 21: cycles 0.5907 and instructions 0
 which had 0.339 cycles for an instruction), so what is left is mostly the number of
 instructions, not waiting for memory.
 
+The profile of step25 by compiled method (`profile/20261128-185933-step25`, 3 053 raptor
+samples, 9.0 % of them in the heuristic search): the route loop `boardAndAlightRoute` 17.9 %,
+`StopArrivalParetoSet.positionOf` 14.3 %, `McStopArrivals.addStopArrival` with the destination
+pruning inlined 9.8 %, `MultiCriteriaRoutingStrategy.boardWithRegularTransfer` 8.3 %,
+`TripScheduleBoardSearch.search` 7.3 % and `TripScheduleExactMatchSearch.search` 1.9 %,
+`alightOnlyRegularTransferExist` 7.3 %, `transferToStop` 5.5 %, `lambda$routeTransit$0` 4.1 %
+(the first read of a route is 39 samples now, 1.3 %; entries 17 and 20), `lambda$applyTransfers$0`
+3.8 %, `StopArrivalCandidates.commit` 3.1 %, `MinTravelDurationRoutingStrategy.alight` 1.9 %,
+the comparator of the pattern rides 1.5 %. In a pass (the ops of that profile): 60 M calls of
+`positionOf`, 56 M tests of `goodElement`, 48 M turns of the loop over the elements, 15 M
+candidates that reach the destination pruning. The counters of a fork of step20 (entry 21, for
+three passes: `bench/20261128-085845-base-vs-step20/B-0.json`): 6.9e10 instructions, 2.0e10
+cycles, 128 M branch mispredictions and 103 M cache misses in a pass. A pass allocates 2.4 GB,
+which is 38 M cache lines: the steps that allocated less (9, 18) had fewer cache misses by
+about half as much. The binary search of the trip search has a branch that can not be
+predicted in each of its 8 or 9 steps, 15.4 M times in a pass.
+
 The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `work` (less work,
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
@@ -94,8 +111,13 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   of a route mostly board the same trip or the one next to it, and entry 18 keeps the index of
   the last trip found. With the departures in trip order the trip to find is the first one that
   departs late enough, whatever the order of the probes: test the last trip found and the one
-  before it first (two probes when it is the same trip), and search only the half that is left
-  if not. Identical by construction. The alight search is the mirror image.
+  before it first (two probes when it is the same trip), then trips further away with a step
+  that doubles, and search between the last two probes. Identical by construction. In the
+  profile of step25 the two compiled searches are 9.2 % of the raptor samples, and 158 of their
+  282 samples are in `findFirstBoardingInTripOrder`; a step of the binary search is a branch
+  the processor can not predict and a row of the times that is far from the last one. Only the
+  board search: every search of the cases runs forward, and the heuristic search does one
+  search without a trip index bound in a visit, which has no trip found before it.
 - raptor, work, small: `transferToStop` reads every new arrival of the from-stop again for every
   transfer (an iterator, the arrival time, the round, c1 and a virtual call for c2): 29 M
   candidates. The arrivals could be read once for a from-stop into arrays of the worker state.
@@ -188,9 +210,26 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   the nearest debug information: all of the compiled `alight` with what is inlined in it is
   1.6 % of the raptor samples. A `BitSet` of the egress stops answers "not an egress stop"
   first. More ops (`BitSet.get` is 28 bytecodes with its assertions).
+- raptor, work: the route loop counts the stop positions itself. `routeTransit` asks the
+  calculator for an iterator of the stop positions for every visit of a route
+  (`patternStopIterator`: 3.3 % of the allocated bytes of step25, and 0.4 % for the reverse
+  one), and `boardAndAlightRoute`, which is too big to be inlined in its caller, calls
+  `hasNext` and `next` on it for each of the 110 M stop positions (1.5 % of the ops). A loop
+  over an index, with the position taken from the front or from the back by
+  `calculator.searchForward()`, visits the same positions in the same order.
+- raptor, alloc, small: `TripScheduleExactMatchSearch.search` creates an
+  `EmptyBoardOrAlightEvent` for every trip it finds that departs after the iteration window:
+  3.3 % of the allocated bytes of step25 (a guess from that share: 4.8 M of 16 bytes in a pass).
+  The search could be the empty event itself (the fly-weight that `TripScheduleBoardSearch` is
+  for a boarding), with the earliest board time of the result in a field.
 - raptor, alloc, small: `RaptorRoutingRequestTransitData.routeIndexIterator` allocates a `BitSet`
-  of all patterns in every round (1.4 %), and `patternStopIterator` an iterator for every route
-  visit. The object may be shared between threads: look at that first.
+  of all patterns in every round (61 of the 126 samples of `lambda$routeTransit$0` in step25
+  are in it and in `BitSet.set`). The object may be shared between threads: look at that first.
+- raptor, alloc, small: what is allocated for every visit of a route besides the iterator, in
+  the profile of step25: the trip search (`TripScheduleSearchFactory.create`, 8.2 % of the
+  bytes) and a `TripScheduleWithOffset` for each trip that is found (`getTripSchedule`, 10 %).
+  And `StopArrivalCandidates.nextIndex` (`Arrays.copyOf`, 7.3 % of the bytes): a search starts
+  with room for 256 candidates and doubles it, so it allocates twice what it ends with.
 - raptor, memory: arrival and departure times of a trip interleaved in one array of
   `TripPatternForDates`, so the departure the trip search finds is in the cache line of the
   arrivals the ride reads next. At most one cache line for a boarding.
