@@ -239,25 +239,32 @@ final class StopArrivalParetoSet<T extends RaptorTripSchedule> {
   }
 
   /**
-   * Copy the criteria of the element that last dominated a new arrival to the given array, from
-   * the given index: the arrival-time, the round plus one, c1 and c2. An arrival that these
-   * criteria dominate is rejected by this set, now and whenever it is added later: an element is
-   * only dropped for one that dominates it, so an arrival that is dominated once is never
-   * accepted.
+   * {@code true} if an arrival with the given criteria is rejected by this set, now and whenever
+   * it is added later: the element that last dominated an arrival dominates this one too. An
+   * element is only dropped for one that dominates it, so an arrival that is dominated once is
+   * never accepted. {@code false} does not mean that the arrival is accepted. Nothing in the set
+   * is changed.
    * <p>
-   * Nothing is copied if no element has dominated an arrival yet. And nothing is copied if the
-   * four criteria are not enough to tell that this set rejects an arrival: a set with a listener
-   * must be told of every arrival that is rejected, see {@link #add}, and a set that compares the
-   * arrived-on-board criterion needs that of the arrival too.
+   * A set with a listener answers {@code false}: the listener must be told of every arrival that
+   * is rejected, see {@link #add}.
    */
-  void copyDominatingCriteria(int[] target, int index) {
-    if (goodElement == null || eventListener != null || compareArrivedOnBoard) {
-      return;
+  boolean isDominatedByGoodElement(
+    int arrivalTime,
+    int round,
+    int c1,
+    int c2,
+    boolean arrivedOnBoard
+  ) {
+    if (goodElement == null || eventListener != null) {
+      return false;
     }
-    target[index] = goodArrivalTime;
-    target[index + 1] = goodRound + 1;
-    target[index + 2] = goodC1;
-    target[index + 3] = goodC2;
+    final boolean onBoard = compareArrivedOnBoard && arrivedOnBoard;
+    final boolean onStreet = compareArrivedOnBoard && !onBoard;
+
+    return (
+      goodElementIsBetter(arrivalTime, round, c1, c2, onStreet) &&
+      !newValueIsBetterThanGoodElement(arrivalTime, round, c1, c2, onBoard)
+    );
   }
 
   /**
