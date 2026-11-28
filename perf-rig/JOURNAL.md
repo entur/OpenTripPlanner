@@ -87,6 +87,21 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
+- raptor, alloc and inline: a pareto set of its own for the pattern rides, as entry 8 made for
+  the stop arrivals. A ride is created for every boarding and then offered to the pareto set of
+  the rides: 15.4 M rides in a pass, of which the set rejects 11.2 M (counted with the ops of the
+  profile of step13: `AbstractPatternRide.<init>` and `ParetoSet.notifyElementRejected`). The
+  rides are a third of the allocated bytes of step18 (0.75 GB of 2.44 GB). And `ParetoSet.add`
+  calls the comparator of the rides without inlining it: the JIT log of step9 has "failed to
+  inline: virtual call" for `ParetoComparator::leftDominanceExist` in `ParetoSet::add` inlined
+  in `MultiCriteriaRoutingStrategy::board` (the profile of the call is shared with the
+  destination arrivals and the paths), and the comparator is a compiled method of its own with
+  1.7 % of the samples of step13. A set that keeps the criteria of the rides (trip sort index,
+  relative c1, c2) in an int array compares them at call sites of its own, and the ride is
+  created when the set accepts it. Identical by construction. Accept on the allocated bytes
+  (expected: a fifth less); the time check shows the calls. The draft is
+  `../perf-rig-data/drafts/pattern-ride-pareto-set.md`, with the new files complete in
+  `pattern-ride-pareto-set/`.
 - raptor, work: reject a candidate when it is found, not when it is committed. `transitToStop`
   and `transferToStop` could ask the set of the stop (`StopArrivalParetoSet.positionOf` of the
   patch of entry 12) before they add a candidate to the `StopArrivalCandidates`: an arrival the
@@ -115,19 +130,6 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   an interface call that is not inlined (2.2 %, 13 M boardings). Only an access arrival has no
   previous arrival, so `prevArrival.previous() == null && prevArrival.arrivedBy(ACCESS)` asks the
   same and makes the call for access arrivals only. Ops 0.07 % less.
-- raptor, alloc and inline: a pareto set of its own for the pattern rides, as entry 8 made for
-  the stop arrivals. `TransitGroupPriorityRideFactory.createPatternRide` is a third of the
-  allocated bytes of step18 (0.75 GB of 2.44 GB in a pass): a ride is created for every boarding
-  (13 M in a pass) and then offered to the pareto set of the rides, which keeps a few. And
-  `ParetoSet.add` calls the comparator of the rides without inlining it: the JIT log of step9
-  has "failed to inline: virtual call" for `ParetoComparator::leftDominanceExist` in
-  `ParetoSet::add` inlined in `MultiCriteriaRoutingStrategy::board` (the profile of the call is
-  shared with the destination arrivals and the paths), and the comparator is a compiled method
-  of its own with 1.7 % of the samples of step13. A set that keeps the criteria of the rides
-  (trip sort index, relative c1, c2) in an int array compares them with a comparator of its own
-  call sites, and creates the ride when it accepts it. Accept on the allocated bytes; the time
-  check shows the calls. Look at the JIT log of the last step first: entry 10 changed
-  `ParetoSet.add`.
 - raptor, inline: the destination pruning. The comparator of the destination arrivals is one of
   18 lambdas (`DestinationArrivalParetoSetComparators`), a class of its own for each
   configuration. A JVM that serves several configurations (depart after and arrive by, with and
