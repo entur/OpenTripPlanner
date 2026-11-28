@@ -269,7 +269,11 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+A count on the code of step38: what the expected arrival catches of the found candidates, what
+`goodElement` still catches after it, what a second expected arrival would catch, and how the
+answers of the destination pruning are decided. Temporary counters are in the tree, applied
+with `../perf-rig-data/drafts/tools/count_step38_apply.py`. They are never committed: `git
+restore raptor` and delete `PerfCount.java` to go on without them.
 
 ## Owed
 
