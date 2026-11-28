@@ -139,12 +139,17 @@ The accepted steps that a check is owed for ("The checks that are owed" in the s
 
 What waits for a decision of the user.
 
-- To consider later (the user, 2026-11-28): the fix of entry 23 as a third `fix:` commit on
-  `backup/raptor-perf-and-fixes`. The order of `routingErrors` in the responses of both GraphQL
-  APIs is another one in each JVM run when a request has two errors or more. It would be a commit
-  with `RoutingResult.java` alone (624603e6b9 has the README of the rig too) and a unit test, which
-  is not written. The three older changes for determinism are of the same kind, and are not on
-  the branch either.
+- To consider later (the user, 2026-11-28): the changes for determinism as `fix:` commits on
+  `backup/raptor-perf-and-fixes`. They are not on the branch now. There are four:
+  - the fix of entry 23: the order of `routingErrors` in the responses of both GraphQL APIs is
+    another one in each JVM run when a request has two errors or more. It would be a commit with
+    `RoutingResult.java` alone (624603e6b9 has the README of the rig too) and a unit test, which
+    is not written;
+  - 3902816655, the linking sets in insertion order (`StreetNearbyStopFinder`,
+    `LinkingContextFactory`, `HashGridSpatialIndex`, `VertexLinker`);
+  - 28bfea69a8, the path tails of the transfer optimization in insertion order;
+  - acc1d3352a, `VertexLabel` hashed by the enum ordinal, so graph builds are reproducible.
+  What each one changed is in the README, under "Production changes".
 - Seen and not looked into: OTP logs "Cost mismatch" when the cost of a path that the mapper
   calculates is not the cost of the search (`DestinationArrivalPaths`). The logs of the baseline
   have it 45 times for the oslo cases and 85 times for norway, and in the oslo log the difference
