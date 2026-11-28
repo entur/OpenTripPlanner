@@ -30,11 +30,10 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26, 27, 33, 34 and 35 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26, 27, 33, 34, 35 and 38 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step35` (0e64c0007f, a stack of four commits); the branch has step30 and its revert
-before step33. Step27 against step20 is 5.2 % less total time (entry 28), and step35 against
+build is `step38` (c980397221); the branch has step30 and its revert before step33. Step27 against step20 is 5.2 % less total time (entry 28), and step35 against
 step27 is 8.1 % faster for a search and 9.9 % less total time (entry 36), in every class of
 searches: the two together are 14.6 % less total time than step20, and with entry 21 the total
 time of the 134 searches is 0.52 of that of base (the product of three benchmarks).
@@ -270,24 +269,19 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, work: a candidate that is kept is a hint for its stop (counted in entry 37). The set of
-a stop keeps the criteria of the last candidate that was kept for it, the arrival it expects.
-A later candidate that is not better than it in time, round or c1 and has the same c2 is
-dropped when it is found, before the destination pruning is asked. The set is created when the
-first candidate for it is kept. No hint for a set with a listener or with the arrived-on-board
-criterion. The hint is forgotten when the destination pruning rejects a candidate of the stop
-at the commit, and when candidates are dropped without a commit. The design and why the results
-stay identical: `../perf-rig-data/drafts/kept-candidate-is-a-hint.md`.
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: none. Build `step35` (0e64c0007f) gives the record for all 539 cases
-  (record `check-step35`, 2026-11-28), and so did the steps 33, 27 and 25.
-- the time: none. Step35 against step27 is entry 36, step27 against step20 entry 28, the steps
-  25 and 27 alone entry 29, step30 against step27 entry 31, and step20 against base entry 21.
-  The fixes of the entries 22 and 23 came after entry 21; what the first costs is in its entry.
+- all `norway` cases: step38 (c980397221). Build `step35` (0e64c0007f) gives the record for all 539
+  cases (record `check-step35`, 2026-11-28), and so did the steps 33, 27 and 25.
+- the time: step38, against step35: `python perf-rig/rig.py bench --quick --levels raptor
+  --forks 5 --counters --baseline step35 --candidate step38`. Step35 against step27 is entry 36,
+  step27 against step20 entry 28, the steps 25 and 27 alone entry 29, step30 against step27
+  entry 31, and step20 against base entry 21. The fixes of the entries 22 and 23 came after
+  entry 21; what the first costs is in its entry.
 
 ## For the user
 
@@ -1179,3 +1173,39 @@ What waits for a decision of the user.
   8.04 M are for a stop that has no set when the candidate is found. Why so many: the routes of
   a round arrive at the same stops one after the other, and each candidate is compared with the
   set as it was before the round, so only an element from an earlier round can reject it.
+
+### 38. accepted: the stop of a candidate that is kept expects it, and rejects the candidates that are not better when they are found
+- where: raptor, `StopArrivalParetoSet.expectArrival` and `isNotBetterThanExpectedArrival`,
+  `McStopArrivals.isRejected`, `expectStopArrival` and `addStopArrival`,
+  `StopArrivalCandidates.addTransitArrival`, `addTransferArrival` and `clear`
+- result: ops raptor 0.8633 against step35 (0.5553 against base, the product of the steps; 112 of
+  the 134 searches do less work, to 0.778, and 7 more, to 1.013), results identical; `accept`:
+  550 results identical, also repeated and on 8 threads, every 4th norway case, and all 9722
+  OTP tests pass
+- commit: c980397221 on perf/raptor-1, build step38
+- note: the count is entry 37 and the design, with why the results stay identical, is
+  `../perf-rig-data/drafts/kept-candidate-is-a-hint.md`. The set of a stop keeps the criteria of
+  the candidate that was kept for it last, the arrival it expects (four ints; the set is created
+  when the first candidate of a stop is kept). A candidate that is not better than the expected
+  arrival in time, round or c1 and has the same c2 is dropped when it is found. The expected
+  arrival is committed before any such candidate would be: if it is accepted, it or the element
+  that drops it rejects the candidate; if the set rejects it, the same element rejects the
+  candidate; if the destination pruning rejects it at the commit, the pruning rejects the
+  candidate in the same loop, and the set forgets what it expected. A set with a listener or
+  with the arrived-on-board criterion expects nothing. Two orders were tried: the test of
+  `goodElement` first and then the expected arrival gave ops 0.9283; the expected arrival first
+  gave 0.8633 and is what is accepted. The expected arrival catches most of what `goodElement`
+  caught, with four comparisons where `goodElement` takes two calls of the comparator: the ops
+  of `isDominatedByGoodElement` fell from 2.52 % of the level to 0.46 %, so about four of five
+  found candidates go no further than the expected arrival (a guess from the ops of that
+  method; a count of the calls would say). The searches that do more work are those where
+  little is caught (`transit-local-029` 1.013, `banned-lines-005` 1.009).
+  Two tests were adapted to it, in what they add, not in what they assert:
+  `StopArrivalCandidatesTest.growsAndIsEmptyAfterClear` added 1 000 candidates that were each
+  later and dearer than the one before, which are not kept any more, and now adds candidates
+  that are each earlier and dearer; `aCandidateTheHeuristicsRejectIsNotKept` adds the candidate
+  that the heuristics reject at another stop than the one that expects an arrival. New tests:
+  `aCandidateThatIsNotBetterThanAKeptOneIsNotKept`, `aCandidateThatIsDroppedIsNotExpected`,
+  and in `StopArrivalParetoSetTest` `anArrivalThatIsNotBetterThanAnExpectedOneIsRejected`
+  (random sequences, the three comparators), `expectsAnArrivalUntilItIsForgotten` and
+  `aSetWithAListenerOrTheArrivedOnBoardCriterionExpectsNoArrival`.
