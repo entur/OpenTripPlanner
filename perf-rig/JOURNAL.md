@@ -152,25 +152,40 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   the configuration in fields has no such limit; it is a rewrite of the 18 lambdas into one
   method, to be checked with `DestinationArrivalParetoSetComparatorsTest`. The cases of the rig
   are 96 % one configuration, so the rig shows no gain of it; it is for production.
-- raptor, work, count first, a rewrite: a ride that can only give rejected arrivals is not
-  scanned. 4.4 M rides are accepted by the ride set in a pass and give 34 M candidates for
-  arrivals by transit, of which at most 6.3 M are accepted. A range raptor search boards the
-  same trips again in every iteration: an arrival that is new because it is earlier boards the
-  trip that a later arrival of an iteration before boarded, with a higher cost, and every one of
-  its arrivals down the line is rejected one by one. The idea: remember for each trip the rides
-  that were scanned to the end of the pattern (board position, round, relative c1, c2). A new
-  ride B of the same trip is silent if a remembered ride A has a position and a round that are
-  not higher, a relative c1 that is not higher and no group in its c2 that B has not: then the
-  arrival of A at every stop after the boarding of B has the same time and a cost that differs
-  by the relative costs (`c1(s) = relativeC1 + factor * (arrival(s) - sortIndex) + g(s)`), so it
-  rejects the arrival of B, at the stop or in the destination pruning (the probe of B is not
-  better in any criterion, the iteration departure included), by the transitivity in
-  `stop-set-before-destination-pruning.md`. A silent ride stays in the ride set, so it rejects
-  and drops other rides as now, but gives no candidates. Not for a ride that the ride set
-  dropped before the end (the rides of the dropping trip stood in for it), not at stops with a
-  listener (the via connections get the rejected arrivals), and the time limit must not depend
-  on the iteration. Count first, with a counter for one run: the rides of which no arrival is
-  accepted, and their candidates. That is what any pruning of rides can gain at most.
+- raptor, work, a rewrite, counted: a ride that can only give rejected arrivals is not scanned.
+  A range raptor search boards the same trips again in every iteration: an arrival that is new
+  because it is earlier boards the trip that a later arrival of an iteration before boarded,
+  with a higher cost, and every one of its arrivals down the line is rejected one by one.
+  Counted on 2026-11-28 with temporary counters in build step25, one pass of `check --quick`
+  (`../perf-rig-data/drafts/count-rides-oslo-step25.txt`, the code is
+  `drafts/tools/count_rides_apply.py`): 15.38 M boardings, 4.28 M rides accepted by the ride
+  set, 3.98 M rides that give candidates, and 273 624 of those (6.9 %) give an arrival that is
+  accepted. 34.16 M candidates for arrivals by transit, 1.75 M accepted; 30.8 M (90 %) are of
+  rides that give no accepted arrival at all.
+  The idea: remember for each trip the rides that were scanned to the end of the pattern (board
+  position, round, relative c1, c2). A new ride B of the same trip is silent if a remembered
+  ride A has a position and a round that are not higher, a relative c1 that is not higher and
+  no group in its c2 that B has not: the arrival of A at every stop after the boarding of B has
+  the same time and a cost that differs by the relative costs (`c1(s) = relativeC1 + factor *
+  (arrival(s) - sortIndex) + g(s)` in `DefaultCostCalculator`), so it rejects the arrival of B,
+  at the stop or in the destination pruning (the probe of B is not better in any criterion, the
+  iteration departure included), by the transitivity in
+  `stop-set-before-destination-pruning.md`. The count: the rule silences 2.13 M rides (54 %)
+  with 21.33 M candidates (62 %), and none of them has an accepted arrival. With the rule "the
+  same board position" (which holds for any cost calculator, the other one needs a transit cost
+  that is linear in the duration): 1.33 M rides, 15.47 M candidates (45 %), none accepted.
+  What the design must have: a silent ride stays in the ride set, so it rejects and drops other
+  rides as now, but gives no candidates. A ride that starts on board (a pass-through via
+  connection, `boardWithStartOnBoardAccess`) is not remembered: it gives arrivals only after
+  the stop it started at, and with those remembered 6 silent rides had an accepted arrival. A
+  ride that the ride set dropped before the end is not remembered (the ride that dropped it
+  stood in for it). At a stop with a listener the candidates are still needed (a pass-through
+  via connection continues with the rejected arrivals, the debugger logs them). The time limit
+  does not depend on the iteration (`ForwardRaptorTransitCalculator.exceedsTimeLimit`).
+  What it promises: a guess, 140 instructions for a candidate (found and committed) is 3e9 of
+  6.7e10 instructions in a pass, 4 %, less the lookup for 4.3 M rides. Not designed: where the
+  memory is kept (a map from pattern and trip index to a few rides, for a search), and how the
+  alighting skips a silent ride.
 - raptor, work, count first: start the scan of a route at the first stop position that was
   reached in the round before (the queue of the RAPTOR paper keeps the earliest marked stop of
   each route). `boardAndAlightRoute` visits every stop position of the pattern, and until the
@@ -200,11 +215,7 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-- not an idea: a count for the idea "a ride that can only give rejected arrivals is not scanned".
-  The working tree has temporary counters (`PerfCount.java`, new, and changes in
-  `AbstractPatternRide`, `McRangeRaptorWorkerState`, `StopArrivalCandidates`, `McStopArrivals`
-  and `MultiCriteriaRoutingStrategy`), for one `check --quick`. Nothing of it is to be kept:
-  `git restore raptor` and delete `PerfCount.java`.
+Nothing.
 
 ## Owed
 
