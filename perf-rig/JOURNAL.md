@@ -67,6 +67,10 @@ first frame that is not `Inlined`) and its callers. `python ../perf-rig-data/dra
 `--only mc` those of one search (by the callers `HeuristicSearchTask.run` and
 `createAndRunDynamicRRWorker`); `jitlog.py <fork log> <Class::method>` prints what the JIT
 compiler inlined in the last compilation of a method, from a fork log with `-XX:+PrintInlining`.
+The rig builds without the formatter of the project: `sh
+../perf-rig-data/drafts/tools/prettier-check.sh` checks the Java files that differ from HEAD with
+the prettier that spotless installed (`--write` formats them), in seconds and without Maven. Run
+it before `accept`.
 
 The profile of step13 by compiled method (3 064 raptor samples): the route loop
 `boardAndAlightRoute` 19.7 %, `StopArrivalParetoSet.add` 13.4 %, `HeuristicsProvider.qualify`
@@ -120,11 +124,6 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   search without a trip index bound in a visit, which has no trip found before it. The draft is
   `../perf-rig-data/drafts/trip-search-from-last-trip.md`, and `trip-search-from-last-trip/apply.py`
   makes the change with a test.
-- raptor, work, small: `transferToStop` reads every new arrival of the from-stop again for every
-  transfer (an iterator, the arrival time, the round, c1 and a virtual call for c2): 29 M
-  candidates. The arrivals could be read once for a from-stop into arrays of the worker state.
-  The order of the candidates must stay as it is (transfer by transfer): the order they are
-  committed in decides which of two equal arrivals at the destination is kept.
 - raptor, work: a candidate that its stop is known to reject is not kept. `transitToStop` and
   `transferToStop` add every candidate to a `StopArrivalCandidates`, and `commit()` reads it back
   and asks the set of its stop. The test `positionOf` starts with, whether `goodElement`
@@ -136,9 +135,27 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   loop of the 60 M calls of `positionOf`. A guess from that: two of three candidates are not
   kept, 200 ops each, less 45 ops for the test of every candidate: 5 % fewer ops. The draft is
   `../perf-rig-data/drafts/reject-candidate-when-found.md`. Check all norway cases.
-- raptor, work: the route loop counts the stop positions itself: the draft
-  `../perf-rig-data/drafts/route-loop-counts-stop-positions/apply.py` makes the change (see the
-  idea further down).
+- raptor, a stack of four small ideas, each identical by construction and in files of its own,
+  each drafted as `../perf-rig-data/drafts/<name>/apply.py` (run from the repo root):
+  - work, `route-loop-counts-stop-positions`: the route loop counts the stop positions itself
+    (the idea is described further down): 1.5 % of the ops are the calls of the iterator.
+  - work, `transfers-read-arrivals-once`: `McRangeRaptorWorkerState.transferToStops` copies the
+    new arrivals of the from-stop to an array once, and each transfer of the stop loops over
+    the array. Now every transfer iterates `listArrivalsAfterMarker` again (a lambda, an
+    iterator and its calls: `StopArrivalParetoSet$1.<init>`, `hasNext` and `next` are 2.8 % of
+    the ops of step25, for the boardings and the transfers together). The order of the
+    candidates stays: transfer by transfer.
+  - inline, not drafted, one line: `MultiCriteriaRoutingStrategy.board` asks
+    `prevArrival.arrivedBy(ACCESS)`, an interface call that is not inlined, for 15.4 M
+    boardings. Only the access arrivals are created without a previous arrival (checked: the
+    two `AccessStopArrival` classes are the only users of that constructor), so
+    `prevArrival.previous() == null && prevArrival.arrivedBy(ACCESS)` asks the same.
+  - alloc, `exact-match-search-is-its-empty-event`: `TripScheduleExactMatchSearch.search`
+    creates an `EmptyBoardOrAlightEvent` for every trip it finds that departs after the
+    iteration window, 2.7 % of the allocated bytes of step25 (`bench --alloc`). The search is
+    the empty event itself, with a test.
+  Try the stack on the ops and with `--alloc` (the three forks of a build allocate the same
+  bytes to four digits now, so a percent shows).
 - raptor, inline: the stop arrival sets, 17 % of the time. `StopArrivalParetoSet.add` is 362
   bytecodes, and the JIT compiler does not inline it in the commit loop ("hot method too big" in
   the log of entry 9), a call with seven arguments for each of 39 M candidates. Most are rejected
@@ -150,10 +167,6 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   objects only for what does not fit, would make it one cache line for a stop. A rewrite of
   `StopArrivalParetoSet` and `McStopArrivals`; not designed. The oslo arrays would be 1 MB for a
   search, the norway ones 7 MB.
-- raptor, inline, small: `MultiCriteriaRoutingStrategy.board`: `prevArrival.arrivedBy(ACCESS)` is
-  an interface call that is not inlined (2.2 %, 13 M boardings). Only an access arrival has no
-  previous arrival, so `prevArrival.previous() == null && prevArrival.arrivedBy(ACCESS)` asks the
-  same and makes the call for access arrivals only. Ops 0.07 % less.
 - raptor, inline: the destination pruning. The comparator of the destination arrivals is one of
   18 lambdas (`DestinationArrivalParetoSetComparators`), a class of its own for each
   configuration. A JVM that serves several configurations (depart after and arrive by, with and
@@ -220,11 +233,6 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   `hasNext` and `next` on it for each of the 110 M stop positions (1.5 % of the ops). A loop
   over an index, with the position taken from the front or from the back by
   `calculator.searchForward()`, visits the same positions in the same order.
-- raptor, alloc, small: `TripScheduleExactMatchSearch.search` creates an
-  `EmptyBoardOrAlightEvent` for every trip it finds that departs after the iteration window:
-  3.3 % of the allocated bytes of step25 (a guess from that share: 4.8 M of 16 bytes in a pass).
-  The search could be the empty event itself (the fly-weight that `TripScheduleBoardSearch` is
-  for a boarding), with the earliest board time of the result in a field.
 - raptor, alloc, small: `RaptorRoutingRequestTransitData.routeIndexIterator` allocates a `BitSet`
   of all patterns in every round (61 of the 126 samples of `lambda$routeTransit$0` in step25
   are in it and in `BitSet.set`). The object may be shared between threads: look at that first.
