@@ -255,8 +255,9 @@ class StopArrivalParetoSetTest {
   }
 
   /**
-   * An arrival that the set says is dominated is rejected, at once and after any arrivals that
-   * are added later: a set only gets better.
+   * An arrival that the criteria the set gives out dominate is rejected, at once and after any
+   * arrivals that are added later: a set only gets better. A set that compares the
+   * arrived-on-board criterion gives out none.
    */
   @ParameterizedTest(name = "{0}, compare arrived on-board: {2}")
   @MethodSource("testCases")
@@ -268,23 +269,45 @@ class StopArrivalParetoSetTest {
     for (int seed = 0; seed < N_SEQUENCES; ++seed) {
       var random = new Random(seed);
       var dominated = new ArrayList<McStopArrival<TestTripSchedule>>();
+      var comparator = comparatorFactory.compareCriteria();
       var subject = new StopArrivalParetoSet<TestTripSchedule>(
-        comparatorFactory.compareCriteria(),
+        comparator,
         compareArrivedOnBoard,
         null
       );
+      // The arrival-time, the round plus one, c1 and c2
+      int[] d = new int[4];
 
       for (int i = 0; i < N_ARRIVALS; ++i) {
         var arrival = randomArrival(random);
         String step = "sequence " + seed + ", arrival " + i + " " + arrival;
 
+        subject.copyDominatingCriteria(d, 0);
+
+        if (compareArrivedOnBoard) {
+          assertEquals(0, d[1], step);
+        }
         if (
-          subject.isDominatedByGoodElement(
+          d[1] != 0 &&
+          comparator.leftDominanceExist(
+            d[0],
+            d[1] - 1,
+            d[2],
+            d[3],
+            arrival.arrivalTime(),
+            arrival.round(),
+            arrival.c1(),
+            arrival.c2()
+          ) &&
+          !comparator.leftDominanceExist(
             arrival.arrivalTime(),
             arrival.round(),
             arrival.c1(),
             arrival.c2(),
-            arrival.arrivedOnBoard()
+            d[0],
+            d[1] - 1,
+            d[2],
+            d[3]
           )
         ) {
           dominated.add(arrival);

@@ -107,7 +107,7 @@ final class StopArrivalCandidates<T extends RaptorTripSchedule> {
     final int round = ride.prevArrival().round() + 1;
     final int c2 = stopArrivalFactory.transitStopArrivalC2(ride);
 
-    if (arrivals.isRejected(alightStop, stopArrivalTime, round, c1, c2, true)) {
+    if (arrivals.isRejected(alightStop, stopArrivalTime, round, c1, c2)) {
       return;
     }
     final int index = nextIndex();
@@ -131,7 +131,7 @@ final class StopArrivalCandidates<T extends RaptorTripSchedule> {
     final int c1 = previous.c1() + transfer.c1();
     final int c2 = previous.c2();
 
-    if (arrivals.isRejected(stop, arrivalTime, round, c1, c2, false)) {
+    if (arrivals.isRejected(stop, arrivalTime, round, c1, c2)) {
       return;
     }
     final int index = nextIndex();

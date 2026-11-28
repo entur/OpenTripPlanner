@@ -38,7 +38,22 @@ import org.opentripplanner.raptor.util.paretoset.ParetoSetEventListener;
  */
 public final class McStopArrivals<T extends RaptorTripSchedule> {
 
+  /** The values kept for each stop in {@link #dominatingCriteria}. */
+  private static final int N_DOMINATING_CRITERIA = 4;
+
   private final StopArrivalParetoSet<T>[] arrivals;
+
+  /**
+   * For each stop, the criteria of an arrival that dominated a new arrival at the stop: the
+   * arrival-time, the round plus one, c1 and c2. The round plus one is zero if there is none, as
+   * in a new array. An arrival that they dominate is rejected at the stop, see
+   * {@link #isRejected}.
+   * <p>
+   * Every stop arrival that is found is tested against them, and most are rejected. So they are
+   * kept here, next to each other for all stops: the set of a stop is an object of its own in
+   * memory, and reading it for every arrival is slow.
+   */
+  private final int[] dominatingCriteria;
   private final IntObjectMap<OnTripAccessArrivals<T>> onBoardTripArrivalsByRouteQueue;
 
   private final BitSet touchedStops;
@@ -65,6 +80,7 @@ public final class McStopArrivals<T extends RaptorTripSchedule> {
   ) {
     //noinspection unchecked
     this.arrivals = (StopArrivalParetoSet<T>[]) new StopArrivalParetoSet[nStops];
+    this.dominatingCriteria = new int[nStops * N_DOMINATING_CRITERIA];
     this.onBoardTripArrivalsByRouteQueue = new IntObjectHashMap<>();
     this.touchedStops = new BitSet(nStops);
     this.comparator = comparatorFactory.compareCriteria();
@@ -153,10 +169,13 @@ public final class McStopArrivals<T extends RaptorTripSchedule> {
    * marked as touched.
    */
   public void addStopArrival(McStopArrival<T> arrival) {
-    boolean added = findOrCreateSet(arrival.stop()).add(arrival);
+    final int stop = arrival.stop();
+    var set = findOrCreateSet(stop);
 
-    if (added) {
-      touchedStops.set(arrival.stop());
+    if (set.add(arrival)) {
+      touchedStops.set(stop);
+    } else {
+      set.copyDominatingCriteria(dominatingCriteria, stop * N_DOMINATING_CRITERIA);
     }
   }
 
@@ -195,10 +214,12 @@ public final class McStopArrivals<T extends RaptorTripSchedule> {
     } else {
       int position = set.positionOf(arrivalTime, round, c1, c2, arrivedOnBoard);
 
-      if (
-        position == StopArrivalParetoSet.REJECTED ||
-        filter.reject(stop, arrivalTime, c1, c2, arrival)
-      ) {
+      if (position == StopArrivalParetoSet.REJECTED) {
+        // The set may have another element that dominates an arrival now
+        set.copyDominatingCriteria(dominatingCriteria, stop * N_DOMINATING_CRITERIA);
+        return;
+      }
+      if (filter.reject(stop, arrivalTime, c1, c2, arrival)) {
         return;
       }
       set.addAt(position, arrival.get(), arrivalTime, round, c1, c2, arrivedOnBoard);
@@ -210,19 +231,43 @@ public final class McStopArrivals<T extends RaptorTripSchedule> {
    * Return {@code true} if a stop arrival with the given criteria is rejected at its stop, now
    * and whenever it is added later, see {@link #addStopArrival(int, int, int, int, int, boolean,
    * Supplier, StopArrivalFilter)}. Then there is no need to keep it. {@code false} does not mean
-   * that the arrival is accepted. A stop with a listener answers {@code false}: the listener is
-   * notified of the arrivals that are rejected.
+   * that the arrival is accepted.
+   * <p>
+   * The arrival is rejected if an arrival that the set of the stop has rejected an arrival for
+   * dominates it. A stop with a listener answers {@code false}, since the listener is notified
+   * of the arrivals that are rejected, and so does a stop where an arrival on-board is better
+   * than an arrival on-street.
    */
-  public boolean isRejected(
-    int stop,
-    int arrivalTime,
-    int round,
-    int c1,
-    int c2,
-    boolean arrivedOnBoard
-  ) {
-    var set = arrivals[stop];
-    return set != null && set.isDominatedByGoodElement(arrivalTime, round, c1, c2, arrivedOnBoard);
+  public boolean isRejected(int stop, int arrivalTime, int round, int c1, int c2) {
+    final int[] d = dominatingCriteria;
+    final int i = stop * N_DOMINATING_CRITERIA;
+    final int dominatingRound = d[i + 1] - 1;
+
+    if (dominatingRound < 0) {
+      return false;
+    }
+    return (
+      comparator.leftDominanceExist(
+        d[i],
+        dominatingRound,
+        d[i + 2],
+        d[i + 3],
+        arrivalTime,
+        round,
+        c1,
+        c2
+      ) &&
+      !comparator.leftDominanceExist(
+        arrivalTime,
+        round,
+        c1,
+        c2,
+        d[i],
+        dominatingRound,
+        d[i + 2],
+        d[i + 3]
+      )
+    );
   }
 
   public void debugStateInfo() {
