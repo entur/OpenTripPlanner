@@ -261,9 +261,8 @@ Nothing.
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step30 (b2055ddede): `python perf-rig/rig.py --dataset norway check --build
-  step30 --tests none --name check-step30` (with `--resume` if it was stopped). Build `step27`
-  (985d751e4a) gives the record for all 539 cases (`check-step27`), and so did `step25`.
+- all `norway` cases: none. Build `step30` (b2055ddede) gives the record for all 539 cases
+  (record `check-step30`, 2026-11-28), and so did `step27` and `step25`.
 - the time: step30 against step27: `python perf-rig/rig.py bench --quick --levels raptor --forks 5
   --counters --baseline step27 --candidate step30`, and look at the items by their time as in
   entry 29. Step27 against step20 is entry 28, and the steps 25 and 27 alone entry 29.
