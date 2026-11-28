@@ -35,6 +35,8 @@ in total time (entry 15), and step20 against base is 30.1 % faster for a search 
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
 build is `step27` (985d751e4a). Step27 against step20 is 5.2 % less total time, with no
 significant difference for a search (entry 28): the long searches gain, the others do not.
+Step25 alone makes the searches below 47 ms 2 to 4 % slower (entry 29); the first idea of the
+list is meant to take that back.
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -109,6 +111,19 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
+- raptor, memory (and a little work): the test of a candidate when it is found reads one array
+  for all stops, not the set of the stop. Entry 29: reading the set of a stop for every
+  candidate is what makes step25 slower for the searches below 47 ms. Since step27 that read is
+  made when the candidate is found (`McStopArrivals.isRejected` -> the set object and its
+  `goodElement` fields, 62 M times in a pass), and again at the commit for a third of them.
+  Keep the criteria of the `goodElement` of each stop in one `int[]` of `McStopArrivals`, four
+  values for a stop (the round plus one, so zero is "none"), copied from the set whenever the
+  set rejects an arrival at the commit; `isRejected` then reads the array only, 16 bytes for a
+  stop where a set is an object and two arrays somewhere in the heap. A set with a listener or
+  with the arrived-on-board criterion gives no copy. Still exact: the values were those of an
+  element of the set, and a set only gets better. Fewer ops too (no set, no listener test).
+  Accept on the ops; the time check must show the searches below 47 ms: compare with step27
+  and with step20.
 - raptor, work: the trip search tries the trip it found last. `TripScheduleBoardSearch` lives for
   one visit of a route and does 5 searches in it on average (15.4 M boardings in 2.9 M visits),
   each a binary search over all trips of the pattern: `findFirstBoardingInTripOrder` is 3.1 %
@@ -261,8 +276,7 @@ The accepted steps that a check is owed for ("The checks that are owed" in the s
 
 - all `norway` cases: none. Build `step27` (985d751e4a), which has step26, gives the record for
   all 539 cases (record `check-step27`, 2026-11-28), and so did `step25` (`check-step25`).
-- the time: none for the steps together: step27 against step20 is entry 28. Not measured: the
-  time of each of the steps 25, 26 and 27 alone, which entry 28 gives a reason to measure.
+- the time: none. Step27 against step20 is entry 28, and the steps 25 and 27 alone entry 29.
   Step20 against base is entry 21. The fixes of the entries 22 and 23 came after it; what the
   first costs is in its entry.
 
@@ -924,3 +938,35 @@ What waits for a decision of the user.
   benchmark of step25 against step20; the items above are the ones with the most ops in
   step25). Or the JIT compiler inlines less in one of the hot loops since the code changed (a
   fork of each build with `-XX:+PrintInlining`: `bench/20261128-201...-step20-vs-step27`).
+
+### 29. time check: the steps 25 and 27 alone: step25 costs the shorter searches time
+- where: raptor, `bench --quick --levels raptor --forks 3 --counters`, step25 against step20
+  (20:21 to 20:31) and step27 against step26 (20:31 to 20:41)
+- result: step25 against step20: `no significant difference`, time B/A 1.019 (99 % interval
+  0.990 to 1.048), B/A of the total time 1.004; instructions 0.9759 (0.9554 to 0.9969), cycles
+  0.991, cache misses 1.020 and branch mispredictions 1.022, none of the three significant.
+  Step27 against step26: `no significant difference`, time B/A 0.998 (0.977 to 1.019), B/A of
+  the total time 0.962; instructions 0.8790 (0.8528 to 0.9061), cycles 0.971 (0.931 to 1.013),
+  cache misses 0.890 (not significant), branch mispredictions 1.0930 (1.0578 to 1.1294, `B
+  more`), allocated bytes 0.904. Results identical in both.
+- note: no warning in either (other processes 0.11 to 0.43 cores). Three forks, so the interval
+  of a search is wide; the sums over many items say more. By the time of an item in step20
+  (the classes of entry 28), B/A of the total time and of the ops (geometric mean):
+  - step25: below 10 ms 1.020 (ops 0.997), 10 to 47 ms 1.033 (ops 0.971; 31 of the 56 items are
+    more than 3 % slower, 5 more than 3 % faster), 47 ms or more 0.992 (ops 0.925).
+  - step27: below 10 ms 1.017 (ops 0.999), 10 to 47 ms 1.002 (ops 0.995), 47 ms or more 0.942
+    (ops 0.957; 21 of the 27 items are more than 3 % faster).
+  - step26, from entry 28 divided by the two: about 0.98 in each class.
+  So step25 is no gain in time: it is 6 % fewer ops, 2.4 % fewer instructions, and 2 to 4 %
+  more time for the searches below 47 ms. What it changed is which memory a candidate reads
+  first: the set of its stop (an object and an array for each stop, 62 M candidates) where it
+  was the destination pruning (12 bytes for a stop in one array, and one small set), which
+  rejected a third before the set was read. The ops count both reads the same. Step27 removes
+  12 % of the instructions and gains 6 % for the long searches, with 12 M more branch
+  mispredictions in a pass (the test of the candidate when it is found), and nothing for the
+  shorter ones. By the rule both steps stay (nothing is `B slower`), and step25 is what step27
+  builds on. The idea that follows from it is the first of the list: the test at the found
+  candidate without reading the set.
+  For the next ideas: fewer ops in exchange for a read of a set, a ride or an arrival from
+  memory is no gain; the ops of a time-neutral step can hide a loss for the shorter searches,
+  so look at the classes, not only at the totals.
