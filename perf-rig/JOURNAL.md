@@ -56,6 +56,33 @@ and 19 could not, and gave nothing). An idea that passes every oslo case and eve
 still change a norway result (entry 12): `accept` checks every 4th norway case since entry 22.
 A check of all norway cases can only be trusted since entry 23.
 
+How to read a profile, found 2026-11-28 in the second session: the method and line that the
+report gives for a time sample is the debug information nearest to the instruction, and that can
+be in a method that was not running. In the profile of step13, 365 samples of the multi-criteria
+search have `MinTravelDurationRoutingStrategy.alight...` as their top frame, a method that search
+never calls: they are in the compiled code of `DefaultRangeRaptorWorker.boardAndAlightRoute`,
+which has the code of both searches. What is exact is the compiled method a sample is in (the
+first frame that is not `Inlined`) and its callers. `python ../perf-rig-data/drafts/tools/jfrphys.py
+<profile dir>/time.jfr --inlined` lists the samples by compiled method, and `--only heuristic` or
+`--only mc` those of one search (by the callers `HeuristicSearchTask.run` and
+`createAndRunDynamicRRWorker`); `jitlog.py <fork log> <Class::method>` prints what the JIT
+compiler inlined in the last compilation of a method, from a fork log with `-XX:+PrintInlining`.
+
+The profile of step13 by compiled method (3 064 raptor samples): the route loop
+`boardAndAlightRoute` 19.7 %, `StopArrivalParetoSet.add` 13.4 %, `HeuristicsProvider.qualify`
+(the destination pruning) 10.3 %, `lambda$routeTransit$0` 8.1 % (180 of its 247 samples at the
+first read of a route), `MultiCriteriaRoutingStrategy.alightOnlyRegularTransferExist` 8.0 %,
+`TripScheduleBoardSearch.search` 7.1 %, `MultiCriteriaRoutingStrategy.boardWithRegularTransfer`
+6.7 %, `StopArrivalCandidates.commit` 5.7 %, `transferToStop` 4.9 %, `lambda$applyTransfers$0`
+3.8 %, the comparator of the pattern rides (a method of its own: called, not inlined) 1.7 %,
+`MinTravelDurationRoutingStrategy.alight` 1.6 %. The heuristic search is 8.5 % of the raptor
+samples (261), not a fifth: the 12.7 % above are samples of the route loop of both searches. It
+visits a seventh of the stop positions the multi-criteria search visits (the ops of the two
+stop position iterators, 98 M against 687 M). The counters say the same about memory: step20
+runs at 3.3 instructions for a cycle (entry 21: cycles 0.5907 and instructions 0.6708 of base,
+which had 0.339 cycles for an instruction), so what is left is mostly the number of
+instructions, not waiting for memory.
+
 The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `work` (less work,
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
@@ -64,8 +91,15 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   and `transferToStop` could ask the set of the stop (`StopArrivalParetoSet.positionOf` of the
   patch of entry 12) before they add a candidate to the `StopArrivalCandidates`: an arrival the
   set rejects now is rejected at the commit too, since a set only gets better. Four of five
-  candidates would never be stored, about 3 % of the instructions. It holds only if the
-  dominance is transitive, and not at stops with a listener. Check all norway cases.
+  candidates would never be stored (a guess: the ops of `StopArrivalCandidates.nextIndex` in a
+  round of `try` count the candidates that are stored), about 3 % of the instructions. It holds
+  only if the dominance is transitive, and not at stops with a listener. Check all norway cases.
+  Two forms to compare on the ops: ask `positionOf` (the loop over the set, done again at the
+  commit for the candidates that pass), or only test the `goodElement` of the set (a few
+  comparisons with fields of the set, no loop: `goodElement` dominates the candidate, and it is
+  in the set or was dropped for an element that dominates it). The argument for the dominance
+  being transitive, with the relaxed cost and the transit group priority, is worked out in
+  `../perf-rig-data/drafts/stop-set-before-destination-pruning.md` ("Transitivity").
 - raptor, inline: the stop arrival sets, 17 % of the time. `StopArrivalParetoSet.add` is 362
   bytecodes, and the JIT compiler does not inline it in the commit loop ("hot method too big" in
   the log of entry 9), a call with seven arguments for each of 39 M candidates. Most are rejected
@@ -81,11 +115,19 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   an interface call that is not inlined (2.2 %, 13 M boardings). Only an access arrival has no
   previous arrival, so `prevArrival.previous() == null && prevArrival.arrivedBy(ACCESS)` asks the
   same and makes the call for access arrivals only. Ops 0.07 % less.
-- raptor, alloc: `TransitGroupPriorityRideFactory.createPatternRide` is a third of the allocated
-  bytes of step18 (0.75 GB of 2.44 GB in a pass): a ride is created for every boarding and then
-  offered to the pareto set of the rides, which keeps a few. Create it when the set accepts it,
-  as for the stop arrivals (entry 9): the criteria of a ride are the trip sort index, the
-  relative c1 and c2. Needs a set that compares values, as entry 8, for the two ride comparators.
+- raptor, alloc and inline: a pareto set of its own for the pattern rides, as entry 8 made for
+  the stop arrivals. `TransitGroupPriorityRideFactory.createPatternRide` is a third of the
+  allocated bytes of step18 (0.75 GB of 2.44 GB in a pass): a ride is created for every boarding
+  (13 M in a pass) and then offered to the pareto set of the rides, which keeps a few. And
+  `ParetoSet.add` calls the comparator of the rides without inlining it: the JIT log of step9
+  has "failed to inline: virtual call" for `ParetoComparator::leftDominanceExist` in
+  `ParetoSet::add` inlined in `MultiCriteriaRoutingStrategy::board` (the profile of the call is
+  shared with the destination arrivals and the paths), and the comparator is a compiled method
+  of its own with 1.7 % of the samples of step13. A set that keeps the criteria of the rides
+  (trip sort index, relative c1, c2) in an int array compares them with a comparator of its own
+  call sites, and creates the ride when it accepts it. Accept on the allocated bytes; the time
+  check shows the calls. Look at the JIT log of the last step first: entry 10 changed
+  `ParetoSet.add`.
 - raptor, inline: the destination pruning. The comparator of the destination arrivals is one of
   18 lambdas (`DestinationArrivalParetoSetComparators`), a class of its own for each
   configuration. A JVM that serves several configurations (depart after and arrive by, with and
@@ -94,13 +136,23 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   the configuration in fields has no such limit; it is a rewrite of the 18 lambdas into one
   method, to be checked with `DestinationArrivalParetoSetComparatorsTest`. The cases of the rig
   are 96 % one configuration, so the rig shows no gain of it; it is for production.
-- raptor, not designed: the standard (heuristic) searches, a fifth of the time. Their alighting
-  is 12.7 % with 0.4 % of the ops. They visit every route that can be reached once in a round,
-  and for every stop read the trip time and `BestTimes` (two `int[]` of all stops). Ask first
-  what of the two searches the multi-criteria search uses, and if a search can stop early.
-- raptor, memory: `StdTransferEarlyPruning.updateArrival`: `IntIntHashMap.getOrDefault` for every
-  improved arrival of the standard searches, 1.8 %. A `BitSet` of the egress stops answers "not
-  an egress stop" first. More ops (`BitSet.get` is 28 bytecodes with its assertions).
+- raptor, work, count first: start the scan of a route at the first stop position that was
+  reached in the round before (the queue of the RAPTOR paper keeps the earliest marked stop of
+  each route). `boardAndAlightRoute` visits every stop position of the pattern, and until the
+  first boarding it only asks `isStopReachedInPreviousRound`. `routeIndexIterator` would have
+  to give the first position with the route (`activeTripPatternsPerStop` has the patterns of a
+  stop, not the positions), a change of the SPI. Count first how many of the 110 M stop
+  positions come before the first boarding attempt of their visit: a counter in the loop for
+  one run. Entry 14 found that the reads of those positions are not where the cache misses are.
+- raptor, not designed, small: the heuristic search is 8.5 % of the raptor samples of step13 (261
+  samples, by the callers), in no one place: the route loop 28 % of it, the first read of a
+  route 17 %, `MinTravelDurationRoutingStrategy.alight` 18 %, the transfers 14 %, the alight
+  search 5 %. One reverse search runs for a request, not two.
+- raptor, memory, small: `StdTransferEarlyPruning.updateArrival`: `IntIntHashMap.getOrDefault`
+  for every improved arrival of the heuristic search. The 1.8 % of the report are the line of
+  the nearest debug information: all of the compiled `alight` with what is inlined in it is
+  1.6 % of the raptor samples. A `BitSet` of the egress stops answers "not an egress stop"
+  first. More ops (`BitSet.get` is 28 bytecodes with its assertions).
 - raptor, alloc, small: `RaptorRoutingRequestTransitData.routeIndexIterator` allocates a `BitSet`
   of all patterns in every round (1.4 %), and `patternStopIterator` an iterator for every route
   visit. The object may be shared between threads: look at that first.
