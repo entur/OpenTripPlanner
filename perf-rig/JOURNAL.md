@@ -33,8 +33,8 @@ State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 
 18, 20, 25, 26 and 27 are accepted; step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step27` (985d751e4a); the time of the steps after step20 is not measured yet, see
-"Owed".
+build is `step27` (985d751e4a). Step27 against step20 is 5.2 % less total time, with no
+significant difference for a search (entry 28): the long searches gain, the others do not.
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -261,10 +261,10 @@ The accepted steps that a check is owed for ("The checks that are owed" in the s
 
 - all `norway` cases: none. Build `step27` (985d751e4a), which has step26, gives the record for
   all 539 cases (record `check-step27`, 2026-11-28), and so did `step25` (`check-step25`).
-- the time: step25, step26 and step27, against step20: `python perf-rig/rig.py bench --quick
-  --levels raptor --forks 5 --counters --baseline step20 --candidate step27`. Step20 against
-  base is entry 21. The fixes of the entries 22 and 23 came after it; what the first costs is
-  in its entry.
+- the time: none for the steps together: step27 against step20 is entry 28. Not measured: the
+  time of each of the steps 25, 26 and 27 alone, which entry 28 gives a reason to measure.
+  Step20 against base is entry 21. The fixes of the entries 22 and 23 came after it; what the
+  first costs is in its entry.
 
 ## For the user
 
@@ -897,3 +897,30 @@ What waits for a decision of the user.
   tests: `StopArrivalParetoSetTest.anArrivalThatIsDominatedStaysRejected` on random sequences,
   and `StopArrivalCandidatesTest.aCandidateItsStopRejectsIsNotKept`; the lists of
   `StopArrivalCandidatesTest` get stop arrivals where they got `null`.
+
+### 28. time check: the steps 25, 26 and 27 against step20: less total time, not for every search
+- where: raptor, step27 (985d751e4a) against step20, `bench --quick --levels raptor --forks 5
+  --counters --baseline step20 --candidate step27` (19:53 to 20:10)
+- result: `no significant difference` for a search: time B/A 0.996 (99 % interval 0.982 to
+  1.011). B/A of the total time 0.948 (4.79 s to 4.55 s for the 134 searches). Of the CPU:
+  instructions 0.8462 (0.8300 to 0.8628), cycles 0.9445 (0.9225 to 0.9670), cache misses 0.7956
+  (0.7553 to 0.8381), branch mispredictions 1.1157 (1.0942 to 1.1377, `B more`). Allocated bytes
+  0.706. Results identical.
+- note: no warning: other processes used 0.12 to 0.34 cores, the forks of a build agree to 1.2 %
+  in time, and a core ran at 0.99 of its best speed before the benchmark (0.87 after it). By the
+  rule the three steps stay accepted: nothing is `B slower`.
+  But the gain is not everywhere. The medians of the items over the forks, by the time of the
+  item in step20: the 27 searches of 47 ms or more (3.31 s of the 4.79 s) are 0.918 in total;
+  the 56 searches of 10 to 47 ms (1.28 s) are 1.016 in total, though they do less work (the
+  geometric mean of their ops is 0.971 in step25 and 0.995 in step27); the 51 searches below
+  10 ms (0.20 s) are 1.020 with the same ops. Searches whose ops are the same in all three
+  steps are up to 9 % slower: `transit-077` 1.079 (ops 0.997, 0.995, 0.999), `area-009` 1.091,
+  `transit-061` 1.072. So an op costs more than it did: 0.291 cycles for an instruction in
+  step20 and 0.325 in step27, and 14 M more branch mispredictions in a pass (129 M to 143 M).
+  Which step it is, is not measured: the time of each step alone is owed for that. Two
+  guesses, each with what would settle it. The stop set is asked before the destination
+  pruning since step25, and reading the set of a stop from memory costs more than the
+  destination pruning did for a search that the pruning rejected most candidates of (a time
+  benchmark of step25 against step20; the items above are the ones with the most ops in
+  step25). Or the JIT compiler inlines less in one of the hot loops since the code changed (a
+  fork of each build with `-XX:+PrintInlining`: `bench/20261128-201...-step20-vs-step27`).
