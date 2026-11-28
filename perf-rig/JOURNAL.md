@@ -215,6 +215,13 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   cost far less than the 50 ns that 21 M candidates for 4.3 M rides save for each ride), and how
   the alighting skips a silent ride. A count to do first: what a memory of a few rides for each
   route (a fixed block in an array by route index, no hashing) would silence.
+  What could make it worth more: 273 624 rides give an accepted arrival in 2.9 M visits of a
+  route, so nine of ten visits give nothing. A visit in which every ride on board is silent has
+  nothing left to do after the last stop that was reached in the round before, and the route
+  loop (17.9 % of the samples of step25) could end there. That needs the last reached stop
+  position of each route from `routeIndexIterator`, as the idea below needs the first. Count
+  the stop positions after the last reached stop of a visit in which no ride gives an accepted
+  arrival.
 - raptor, work, count first: start the scan of a route at the first stop position that was
   reached in the round before (the queue of the RAPTOR paper keeps the earliest marked stop of
   each route). `boardAndAlightRoute` visits every stop position of the pattern, and until the
