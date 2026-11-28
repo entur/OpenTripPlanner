@@ -138,6 +138,25 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   the configuration in fields has no such limit; it is a rewrite of the 18 lambdas into one
   method, to be checked with `DestinationArrivalParetoSetComparatorsTest`. The cases of the rig
   are 96 % one configuration, so the rig shows no gain of it; it is for production.
+- raptor, work, count first, a rewrite: a ride that can only give rejected arrivals is not
+  scanned. 4.4 M rides are accepted by the ride set in a pass and give 34 M candidates for
+  arrivals by transit, of which at most 6.3 M are accepted. A range raptor search boards the
+  same trips again in every iteration: an arrival that is new because it is earlier boards the
+  trip that a later arrival of an iteration before boarded, with a higher cost, and every one of
+  its arrivals down the line is rejected one by one. The idea: remember for each trip the rides
+  that were scanned to the end of the pattern (board position, round, relative c1, c2). A new
+  ride B of the same trip is silent if a remembered ride A has a position and a round that are
+  not higher, a relative c1 that is not higher and no group in its c2 that B has not: then the
+  arrival of A at every stop after the boarding of B has the same time and a cost that differs
+  by the relative costs (`c1(s) = relativeC1 + factor * (arrival(s) - sortIndex) + g(s)`), so it
+  rejects the arrival of B, at the stop or in the destination pruning (the probe of B is not
+  better in any criterion, the iteration departure included), by the transitivity in
+  `stop-set-before-destination-pruning.md`. A silent ride stays in the ride set, so it rejects
+  and drops other rides as now, but gives no candidates. Not for a ride that the ride set
+  dropped before the end (the rides of the dropping trip stood in for it), not at stops with a
+  listener (the via connections get the rejected arrivals), and the time limit must not depend
+  on the iteration. Count first, with a counter for one run: the rides of which no arrival is
+  accepted, and their candidates. That is what any pruning of rides can gain at most.
 - raptor, work, count first: start the scan of a route at the first stop position that was
   reached in the round before (the queue of the RAPTOR paper keeps the earliest marked stop of
   each route). `boardAndAlightRoute` visits every stop position of the pattern, and until the
