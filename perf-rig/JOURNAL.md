@@ -139,11 +139,17 @@ The accepted steps that a check is owed for ("The checks that are owed" in the s
 
 What waits for a decision of the user.
 
-Nothing waits. Seen and not looked into: OTP logs "Cost mismatch" when the cost of a path that
-the mapper calculates is not the cost of the search (`DestinationArrivalPaths`). The logs of the
-baseline have it 45 times for the oslo cases and 85 times for norway, and in the oslo log the
-difference is 600 or 675 cost-seconds every time. The warning is written once a second at most,
-so there are more. It is in `base`, not in the steps of the series.
+- To consider later (the user, 2026-11-28): the fix of entry 23 as a third `fix:` commit on
+  `backup/raptor-perf-and-fixes`. The order of `routingErrors` in the responses of both GraphQL
+  APIs is another one in each JVM run when a request has two errors or more. It would be a commit
+  with `RoutingResult.java` alone (624603e6b9 has the README of the rig too) and a unit test, which
+  is not written. The three older changes for determinism are of the same kind, and are not on
+  the branch either.
+- Seen and not looked into: OTP logs "Cost mismatch" when the cost of a path that the mapper
+  calculates is not the cost of the search (`DestinationArrivalPaths`). The logs of the baseline
+  have it 45 times for the oslo cases and 85 times for norway, and in the oslo log the difference
+  is 600 or 675 cost-seconds every time. The warning is written once a second at most, so there
+  are more. It is in `base`, not in the steps of the series.
 
 ## Tried
 
