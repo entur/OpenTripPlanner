@@ -234,9 +234,10 @@ goes in `<dataset>.extra.json` (rule 4).
   a small loop, and waits until that is 95 % of the best it has measured on the machine
   (`speed.json` in the data directory), 25 min at most. The report has the speed before and after
   the benchmark, and a warning if it started slow.
-- Memory: a JVM is not started if its heap and 1 GB more are not free (`Not enough memory`); a
-  process that fills the memory of the machine is stopped from outside, with the work it had
-  done. A benchmark and a profile have a heap of a fixed size (`-Xms`), so it does not grow while
+- Memory: a JVM is not started if its heap and 4 GB more are not free (`Not enough memory`): 1 GB
+  that the JVM uses besides the heap, and 3 GB that stay free, since other processes grow while
+  a command runs. A process that fills the memory of the machine is stopped from outside, with
+  the work it had done. A benchmark and a profile have a heap of a fixed size (`-Xms`), so it does not grow while
   time is measured; the other commands take what they use, at most the heap. `--heap 9g` before
   the command gives another heap than that of the dataset.
 - `rig.py check --resume` (and `record --resume`) goes on with a record of the same name that was
@@ -342,7 +343,10 @@ inputs are hard links to the `otp-data` files. A new dataset: `rig.py --dataset 
 - Memory, measured 2026-11-28: a check of all `norway` cases (heap 12 GB, on a laptop with 32 GB)
   was stopped by the session after 500 of 539 cases, because the machine was low on memory, and
   nothing of it was written. The check of every 4th
-  case had passed five minutes earlier with the same heap.
+  case had passed five minutes earlier with the same heap. Twelve hours later the same check was
+  stopped again, at 323 cases: it had started with 15 GB free, 2 GB more than the heap and the JVM
+  need, and a system process of Windows (`lsass`) held 5.9 GB. The cases it had done were kept
+  this time, and were identical.
 - Thread CPU time on Windows has 15.6 ms ticks, so the reports use wall time.
 - `mutate` with 40 bugs in 16 core files (Raptor, A*, street edges, linking, transfer optimization,
   itinerary mapping), 2026-11-27: `check --quick` found 26. Of the others, 6 can not change a

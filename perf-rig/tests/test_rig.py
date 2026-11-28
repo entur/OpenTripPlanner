@@ -141,15 +141,18 @@ class MemoryTest(unittest.TestCase):
             rig.heap_bytes("much")
 
     def test_a_heap_that_fits(self):
-        self.assertIsNone(rig.memory_shortfall("12g", {"physical": 13 * self.GB, "commit": 20 * self.GB}))
+        self.assertIsNone(rig.memory_shortfall("12g", {"physical": 16 * self.GB, "commit": 20 * self.GB}))
 
-    def test_a_heap_and_what_the_jvm_uses_besides_it_must_be_free(self):
-        short = rig.memory_shortfall("12g", {"physical": int(12.5 * self.GB), "commit": 20 * self.GB})
-        self.assertEqual("a 12g heap needs 13.0 GB of free memory, and 12.5 GB is free", short)
+    def test_more_than_the_heap_must_be_free(self):
+        # Measured 2026-11-28: a 12g check that started with 15 GB free was stopped, the machine was low on memory
+        short = rig.memory_shortfall("12g", {"physical": 15 * self.GB, "commit": 20 * self.GB})
+        self.assertEqual("a 12g heap needs 16.0 GB of free memory (the heap, 1 GB for the JVM and 3 GB that stay "
+                         "free), and 15.0 GB is free", short)
 
     def test_memory_that_can_not_be_committed(self):
         short = rig.memory_shortfall("6g", {"physical": 16 * self.GB, "commit": 5 * self.GB})
-        self.assertIn("7.0 GB of free memory and page file, and 5.0 GB is free", short)
+        self.assertIn("10.0 GB of free memory and page file", short)
+        self.assertIn("and 5.0 GB is free", short)
 
     def test_free_memory_that_is_not_known_stops_nothing(self):
         self.assertIsNone(rig.memory_shortfall("12g", None))
@@ -278,9 +281,9 @@ class PreflightTest(unittest.TestCase):
         self.assertIn("Plug it in", text)
 
     def test_memory_for_the_small_dataset_only(self):
-        checks = self.checks(free={"physical": 8 * self.GB, "commit": 30 * self.GB})
+        checks = self.checks(free={"physical": 11 * self.GB, "commit": 30 * self.GB})
         self.assertEqual([True, True, False, True, True], [ok for ok, _ in checks])
-        self.assertIn("memory for dataset norway: a 12g heap needs 13.0 GB", checks[2][1])
+        self.assertIn("memory for dataset norway: a 12g heap needs 16.0 GB", checks[2][1])
 
     def test_a_full_disk(self):
         ok, text = self.checks(disk=5 * self.GB)[-1]

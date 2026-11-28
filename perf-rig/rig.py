@@ -49,6 +49,10 @@ COOL_POLL = 30
 SPEED_LOOP = 3_000_000
 # What a JVM uses besides its heap: classes, compiled code and what the collector keeps
 JVM_OVERHEAD = 1 << 30
+# What must stay free when the heap is full. A check of all norway cases that started with 2 GB
+# more than its heap and the overhead was stopped from outside at 323 of 539 cases, because the
+# machine was low on memory (2026-11-28): other processes grow while a command runs.
+MEMORY_RESERVE = 3 << 30
 CASES_DIR = REPO / "perf-rig" / "cases"
 MAIN = "org.opentripplanner.perfrig.RigMain"
 WORKTREE_BUILD = "wt"
@@ -504,11 +508,13 @@ def memory_shortfall(heap, free):
     """What a JVM with this heap lacks of the free memory, as a text; None if it fits, or is not known."""
     if not free:
         return None
-    need = heap_bytes(heap) + JVM_OVERHEAD
+    need = heap_bytes(heap) + JVM_OVERHEAD + MEMORY_RESERVE
     gb = 1 << 30
     for kind, name in (("physical", "memory"), ("commit", "memory and page file")):
         if free[kind] < need:
-            return f"a {heap} heap needs {need / gb:.1f} GB of free {name}, and {free[kind] / gb:.1f} GB is free"
+            return (f"a {heap} heap needs {need / gb:.1f} GB of free {name} (the heap, {JVM_OVERHEAD / gb:.0f} GB "
+                    f"for the JVM and {MEMORY_RESERVE / gb:.0f} GB that stay free), and {free[kind] / gb:.1f} GB "
+                    f"is free")
     return None
 
 
@@ -521,8 +527,9 @@ def require_memory(heap):
         return
     short = memory_shortfall(heap, free_memory())
     if short:
-        die(f"Not enough memory: {short}. Close programs, or give a smaller heap with --heap if the dataset "
-            f"fits in it (RIG_IGNORE_MEMORY=1 starts it all the same).")
+        die(f"Not enough memory: {short}. Close programs (restart Windows if a process of its own holds the "
+            f"memory), or give a smaller heap with --heap if the dataset fits in it (RIG_IGNORE_MEMORY=1 starts it "
+            f"all the same).")
 
 
 def java_cmd(build, heap, extra_jvm=(), fixed_heap=True):
