@@ -30,10 +30,10 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26, 27, 33, 34, 35 and 38 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26, 27, 33, 34, 35, 38 and 40 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step38` (c980397221); the branch has step30 and its revert before step33. Step27 against step20 is 5.2 % less total time (entry 28), and step35 against
+build is `step40` (12828f7e5b); the branch has step30 and its revert before step33. Step27 against step20 is 5.2 % less total time (entry 28), and step35 against
 step27 is 8.1 % faster for a search and 9.9 % less total time (entry 36), in every class of
 searches: the two together are 14.6 % less total time than step20, and with entry 21 the total
 time of the 134 searches is 0.52 of that of base (the product of three benchmarks).
@@ -294,26 +294,20 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, work: the destination pruning answers without the set for an arrival with fewer
-transfers, or a lower cost, than every destination arrival (counted in entry 39).
-`DestinationArrivalPaths.qualify` already does so for the arrival time (step6). The number of
-transfers is a criterion of every destination comparator, and the cost of the comparators that
-compare it (a relaxed cost is not lower than the cost): an arrival that is better than every
-arrival accepted so far in one criterion is rejected by none of them. The bounds are of all
-arrivals accepted so far, also the dropped ones, because `goodElement` of the set can be one of
-those.
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step38 (c980397221). Build `step35` (0e64c0007f) gives the record for all 539
-  cases (record `check-step35`, 2026-11-28), and so did the steps 33, 27 and 25.
-- the time: step38, against step35: `python perf-rig/rig.py bench --quick --levels raptor
-  --forks 5 --counters --baseline step35 --candidate step38`. Step35 against step27 is entry 36,
-  step27 against step20 entry 28, the steps 25 and 27 alone entry 29, step30 against step27
-  entry 31, and step20 against base entry 21. The fixes of the entries 22 and 23 came after
-  entry 21; what the first costs is in its entry.
+- all `norway` cases: step40 (12828f7e5b), which has step38. Build `step35` (0e64c0007f) gives the
+  record for all 539 cases (record `check-step35`, 2026-11-28), and so did the steps 33, 27 and
+  25.
+- the time: the steps 38 and 40, against step35: `python perf-rig/rig.py bench --quick --levels
+  raptor --forks 5 --counters --baseline step35 --candidate step40`. Step35 against step27 is
+  entry 36, step27 against step20 entry 28, the steps 25 and 27 alone entry 29, step30 against
+  step27 entry 31, and step20 against base entry 21. The fixes of the entries 22 and 23 came
+  after entry 21; what the first costs is in its entry.
 
 ## For the user
 
@@ -1268,3 +1262,34 @@ What waits for a decision of the user.
   of a stop set is mostly not set any more (`goodElementIsBetter` is "too big" to inline in
   `isDominatedByGoodElement`: the call is made for less than a quarter of the calls of that
   method), because the candidates that set it at the commit are caught before they get there.
+
+### 40. accepted: the destination pruning answers without the set for an arrival with fewer transfers or a lower cost than every destination arrival
+- where: raptor, `DestinationArrivalPaths.qualify` and `addDestinationArrivalToPaths`
+  (`DestinationArrivalConfig` tells it whether c1 is a criterion)
+- result: ops raptor 0.9560 against step38 (0.5309 against base, the product of the steps; 91 of
+  the 134 searches do less work, to 0.553 for `transit-local-029`, and 2 more, to 1.002),
+  results identical; `accept`: 550 results identical, also repeated and on 8 threads, every 4th
+  norway case, and all 9734 OTP tests pass
+- commit: 12828f7e5b on perf/raptor-1, build step40
+- note: counted in entry 39. `qualify` keeps the fewest transfers and the lowest c1 of all
+  arrivals the destination set accepted, as it keeps the best arrival time since step6. An
+  arrival with fewer transfers than all of them is better than each in that criterion, which
+  every one of the 18 destination comparators compares, so none rejects it; the same for a
+  lower c1 if the comparator compares c1 (`ParetoSetCost.useC1()`, passed to the constructor),
+  because a c1 below that of an arrival is below its relaxed c1 too. The bounds are of all
+  arrivals accepted so far, also of those dropped later: `goodElement` of the `ParetoSet` can
+  be one of those. An arrival that qualifies changes nothing in the set, so nothing else
+  differs. What went away is the loop of `ParetoSet.qualify` for those arrivals, which
+  compared them with every destination arrival in both directions: the ops of `qualify` are
+  1.18 % of the level lower and those of the destination comparator and what it calls 3 % (the
+  list in the report of the try, `../perf-rig-data/logs/try-40.out`).
+  New tests in `DestinationArrivalPathsTest`: `anArrivalWithFewerTransfersThanEveryArrivalQualifies`,
+  `anArrivalWithALowerCostThanEveryArrivalQualifiesIfTheCostIsCompared`,
+  `aLowerCostDoesNotCountIfTheCostIsNotCompared`, and
+  `qualifyAnswersAsTheComparatorDoesForEachArrivalInTheSet`, which compares the answer of
+  `qualify` with that of the comparator for each arrival in the set, for random arrivals and
+  the nine forward comparators. The constructor has one more argument; its two tests pass it.
+  What is left of the loop: 0.75 M calls in a pass that the set answers `true`, with 25
+  destination arrivals in the set on average (entry 39), and the 7.1 M that are answered
+  `false`, nearly all by `goodElement` (a guess from the ops of `ParetoSet.qualify`: count how
+  many turns of the loop each kind takes).
