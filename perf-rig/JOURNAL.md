@@ -30,10 +30,10 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18 and 20 are accepted; step13 against base is 25.8 % faster for a search and 36 % in total
+18, 20 and 25 are accepted; step13 against base is 25.8 % faster for a search and 36 % in total
 time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in total time
 (entry 21), both measured before the baselines of the entries 22 and 23. The last build is
-`step20`, frozen again with the fixes of those entries (624603e6b9).
+`step25` (8c8c49f4ad); the time of step25 is not measured yet, see "Owed".
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -186,14 +186,7 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-- raptor, work: ask the pareto set of the stop before the destination pruning (entry 12, ops
-  0.9422 against step11). It was rejected because the norway case `transit-069` differed.
-  With the fix of entry 22 it gives the recorded raptor results for all 539 norway cases,
-  `transit-069` too (the patch on 886ecc2312, record `check-idea12-with-fix`): the overflow was
-  the cause. Tried as a round again from 2026-11-28, against `step20`: the working tree has the
-  patch `../perf-rig-data/drafts/stop-set-before-destination-pruning.patch` and nothing else. The
-  design and the argument are in `stop-set-before-destination-pruning.md`. Check all norway
-  cases after `accept`, not every 4th.
+Nothing.
 
 ## Owed
 
@@ -202,8 +195,8 @@ The accepted steps that a check is owed for ("The checks that are owed" in the s
 - all `norway` cases: none. Build `step20` (624603e6b9) gives the record for all 539 cases: the
   216 that were left were run on 2026-11-28 with `--resume` (record `check-step20`, 22.9 GB was
   free after a restart of Windows).
-- the time: none. Step20 against base is entry 21. The fixes of the entries 22 and 23 came after
-  it; what the first costs is in its entry.
+- the time: step25, against step20. Step20 against base is entry 21. The fixes of the entries 22
+  and 23 came after it; what the first costs is in its entry.
 
 ## For the user
 
@@ -762,3 +755,27 @@ What waits for a decision of the user.
   with two `fix:` commits on top: the config loader tests on Windows, and the relaxed cost of
   entry 22. The rig can not check them as they are: a result of OTP without the changes for
   determinism is not the same in every run.
+
+### 25. accepted: a stop arrival is checked against the pareto set of its stop before the destination pruning
+- where: raptor, `McStopArrivals.addStopArrival`, `StopArrivalParetoSet` (`positionOf` and
+  `addAt`), `StopArrivalCandidates.commit`, the new `StopArrivalFilter`
+- result: ops raptor 0.9410 against step20 (0.7138 against base, the product of the steps),
+  results identical; `accept`: 550 results identical, also repeated and on 8 threads, every 4th
+  norway case, and all 9696 OTP tests pass
+- commit: 8c8c49f4ad on perf/raptor-1, build step25
+- note: the idea of entry 12 again, with its patch as it was: entry 22 removed what made it give
+  another result. A candidate is accepted if the destination pruning does not reject it and the
+  set of its stop accepts it. The set is asked first now (`positionOf`, which changes no
+  element), and the destination pruning only for a candidate the set would accept; a stop with
+  a listener and a stop without a set keep the old order. The destination pruning is asked for
+  a quarter of the candidates it was asked for: `HeuristicsProvider.qualify` went from 2.79 % to
+  0.66 % of the ops of step20, and `ParetoSet.qualify`, the comparator of the destination
+  arrivals and `DestinationArrivalPaths.qualify` with it; `positionOf` has 3.8 % where `add` had
+  2.7 %. 75 of the 134 searches do less work (to 0.765, `relax-priority-005`) and 37 more (to
+  1.039, `transit-029`): a search that the destination pruning rejects most candidates of now
+  asks the sets first.
+  Which test is asked first changes which candidates update `goodElement`, the hint of the two
+  sets, and nothing else. A hint changes no result if the dominance is transitive, and it is:
+  the argument, with the relaxed cost and the transit group priority, is in
+  `../perf-rig-data/drafts/stop-set-before-destination-pruning.md` ("Transitivity"). It needs a
+  relax function that is monotone and never lowers a cost, which is true since entry 22.
