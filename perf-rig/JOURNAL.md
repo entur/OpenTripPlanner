@@ -30,10 +30,10 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26, 27, 33 and 34 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26, 27, 33, 34 and 35 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step34` (74ff4ed050); the branch has step30 and its revert before step33. Step27 against step20
+build is `step35` (0e64c0007f, a stack of four commits); the branch has step30 and its revert before step33. Step27 against step20
 is 5.2 % less total time, with no significant difference for a search (entry 28): the long
 searches gain, the others do not. Step25 alone makes the searches below 47 ms 2 to 4 % slower
 (entry 29); step33 takes that back and more (entry 33: 5 % for the searches of 10 to 47 ms, in
@@ -240,42 +240,20 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-- raptor, a stack of four small ideas, each identical by construction and in files of its own,
-  each drafted as `../perf-rig-data/drafts/<name>/apply.py` (run from the repo root):
-  - work, `route-loop-counts-stop-positions`: the route loop counts the stop positions itself
-    (the idea is described further down): 1.5 % of the ops are the calls of the iterator.
-  - work, `transfers-read-arrivals-once`: `McRangeRaptorWorkerState.transferToStops` copies the
-    new arrivals of the from-stop to an array once, and each transfer of the stop loops over
-    the array. Now every transfer iterates `listArrivalsAfterMarker` again (a lambda, an
-    iterator and its calls: `StopArrivalParetoSet$1.<init>`, `hasNext` and `next` are 2.8 % of
-    the ops of step25, for the boardings and the transfers together). The order of the
-    candidates stays: transfer by transfer.
-  - inline, not drafted, one line: `MultiCriteriaRoutingStrategy.board` asks
-    `prevArrival.arrivedBy(ACCESS)`, an interface call that is not inlined, for 15.4 M
-    boardings. Only the access arrivals are created without a previous arrival (checked: the
-    two `AccessStopArrival` classes are the only users of that constructor), so
-    `prevArrival.previous() == null && prevArrival.arrivedBy(ACCESS)` asks the same.
-  - alloc, `exact-match-search-is-its-empty-event`: `TripScheduleExactMatchSearch.search`
-    creates an `EmptyBoardOrAlightEvent` for every trip it finds that departs after the
-    iteration window, 2.7 % of the allocated bytes of step25 (`bench --alloc`). The search is
-    the empty event itself, with a test.
-  Try the stack on the ops and with `--alloc` (the three forks of a build allocate the same
-  bytes to four digits now, so a percent shows).
-  Tried from 2026-11-28 against `step34`: the working tree has what the four `apply.py` do
-  (the third is `board-asks-access-arrival-without-a-call/apply.py`), formatted, and nothing else.
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step34 (74ff4ed050). Build `step33` (55ee06be6c) gives the record for all 539
-  cases (record `check-step33`, 2026-11-28), and so did `step27` and `step25`.
-- the time: step33 and step34, against step27, with five forks. Three forks of the code of
-  step33 against step27 are in entry 33.
+- all `norway` cases: step35 (0e64c0007f), which has step34. Build `step33` (55ee06be6c) gives the
+  record for all 539 cases (record `check-step33`, 2026-11-28), and so did `step27` and `step25`.
+- the time: the steps 33, 34 and 35, against step27, with five forks: `python perf-rig/rig.py bench
+  --quick --levels raptor --forks 5 --counters --baseline step27 --candidate step35`. Three forks
+  of the code of step33 against step27 are in entry 33.
   Step27 against step20 is entry 28, the steps 25 and 27 alone entry 29, and step30 against
-  step27 entry 31.
-  Step20 against base is entry 21. The fixes of the entries 22 and 23 came after it; what the
-  first costs is in its entry.
+  step27 entry 31. Step20 against base is entry 21. The fixes of the entries 22 and 23 came
+  after it; what the first costs is in its entry.
 
 ## For the user
 
@@ -1093,3 +1071,37 @@ What waits for a decision of the user.
   the 6.6 of before), 2 for the same trip again or the next one, and as many as the binary
   search or more for a trip far from the last. Only the board search: every search of the cases runs forward. What it gives in time
   is for the time check: a probe is a branch the processor can not predict.
+
+### 35. accepted, a stack of four: the route loop counts the stop positions, the transfers read the arrivals once, a cheaper test for an access arrival, the exact-match search is its own empty event
+- where: raptor, `DefaultRangeRaptorWorker.boardAndAlightRoute` (and `patternStopIterator` of
+  the calculators, which is gone), `McRangeRaptorWorkerState.transferToStops`,
+  `MultiCriteriaRoutingStrategy.board`, `TripScheduleExactMatchSearch`
+- result: ops raptor 0.9621 against step34 (0.6432 against base, the product of the steps; 125 of
+  the 134 searches do less work, none more), and `B allocates less (10.6%)` (1.697 GB to
+  1.517 GB in a pass, each of the three forks of a build the same to four digits). Results
+  identical; `accept`: 550 results identical, also repeated and on 8 threads, every 4th norway
+  case, and all 9710 OTP tests pass
+- commits, one for each idea, on perf/raptor-1; build step35 is the last of them:
+  - 17b50ec578: the route loop counts the stop positions itself. It asked the calculator for an iterator
+    of the stop positions for every visit of a route and called `hasNext` and `next` for each
+    of the stop positions; now it counts an index and takes the position from the front in a
+    forward search and from the back in a reverse search. 1.56 % of the ops of step34, and
+    4.4 % of the sampled allocated bytes (`intIncIterator`). `patternStopIterator` had no other
+    user and is removed with its two tests.
+  - 441f37d000: `transferToStops` copies the new arrivals of the from-stop to an array of the state once,
+    and each transfer of the stop loops over the array, where every transfer iterated
+    `listArrivalsAfterMarker` again. The candidates are found in the same order. 1.99 % of the
+    ops, and 2.7 % of the sampled allocated bytes (the lambda of `elementsAfterMarker`).
+  - b076e8e05a: `board` asks `prevArrival.previous() == null && prevArrival.arrivedBy(ACCESS)`: only an
+    access arrival has no previous arrival, and `arrivedBy` is an interface call that was not
+    inlined, for every boarding. 0.19 % of the ops.
+  - 0e64c0007f: `TripScheduleExactMatchSearch` is the empty event it returns for a trip that is not
+    within the slack, where it created an `EmptyBoardOrAlightEvent`. 0.05 % of the ops, 4.2 %
+    of the sampled allocated bytes.
+- note: each is identical by construction; tried and accepted together to share one `accept`,
+  though the first two show alone. The drafts are in `../perf-rig-data/drafts/`
+  (`route-loop-counts-stop-positions`, `transfers-read-arrivals-once`,
+  `board-asks-access-arrival-without-a-call`, `exact-match-search-is-its-empty-event`). In the
+  sampled bytes `TripScheduleSearchFactory.create` is 2.5 % lower too, which none of the four
+  changes: not looked into (a guess: the JIT compiler removes the allocation of the search in
+  some visits now).
