@@ -108,21 +108,77 @@ which is 38 M cache lines: the steps that allocated less (9, 18) had fewer cache
 about half as much. The binary search of the trip search has a branch that can not be
 predicted in each of its 8 or 9 steps, 15.4 M times in a pass.
 
+The profile of step35 by compiled method (`profile/20261128-232259-step35`, 2 724 raptor
+samples, 10.8 % of them in the heuristic search; the shares are of the 2 420 samples of the
+multi-criteria search): the route loop `boardAndAlightRoute` 27.4 % (the loops over the rides
+and over the arrivals to board from are inlined in it now, the calls in them are not),
+`StopArrivalParetoSet.positionOf` 9.9 %, `McRangeRaptorWorkerState.transitToStop` 9.9 %,
+`StopArrivalCandidates.addTransferArrival` 7.7 %, `HeuristicsProvider.qualify` 6.7 %,
+`TripScheduleBoardSearch.search` 5.8 % and `TripScheduleExactMatchSearch.search` 1.2 %,
+`lambda$routeTransit$0` 4.6 %, `MultiCriteriaRoutingStrategy.board` 4.5 %,
+`lambda$applyTransfers$0` 3.3 %, `transferToStop` 2.9 %, `McStopArrivals.addStopArrival` 2.9 %,
+`StopArrivalParetoSet.addAt` 1.6 %, `PatternRideParetoSet.positionOf` 1.5 %. The candidates for
+stop arrivals (found, pruned, committed) are 42 % of it. The allocated bytes of the same
+profile: `TripPatternForDates.getTripSchedule` 14.2 %, the pattern rides 14.0 %, the arrivals by
+transfer 13.1 %, `TripScheduleSearchFactory.create` 12.4 %, `RaptorTransfers.getTransfers`
+6.0 %, `Arrays.copyOf` 6.0 % (three quarters from `StopArrivalCandidates.nextIndex`), the access
+arrivals 6.0 %, the arrivals by transit 5.9 %, `StopArrivalParetoSet.<init>` 4.6 %.
+The size of the compiled code of step35 (one fork with `RIG_JAVA_OPTS="-XX:+UnlockDiagnosticVMOptions
+-XX:+LogCompilation -XX:LogFile=..."`, `logs/logcompilation-step35.xml`, read with
+`drafts/tools/nmethods.py LOG --c2 'Class method'`; the last C2 compilation of each):
+`transitToStop` 5 616 bytes, `addTransferArrival` 5 088, `board` 6 392,
+`HeuristicsProvider.qualify` 3 760, `StopArrivalParetoSet.positionOf` 4 872,
+`PatternRideParetoSet.positionOf` 3 424, `McStopArrivals.addStopArrival` 7 432,
+`TripScheduleBoardSearch.search` 2 176, `boardAndAlightRoute` 15 128. HotSpot does not inline a
+method that is compiled to more than 2 500 bytes (`InlineSmallCode`: "already compiled into a
+big method" in the JIT log, `bench/20261128-232714-step34-vs-step35/B-0.log`), so each of these
+is a call: in a pass 34 M of `transitToStop`, 29 M of `addTransferArrival`, 15.4 M each of
+`search`, `board` and `PatternRideParetoSet.positionOf`, and by the count of entry 32 some 21 M
+of `qualify` and 13 M of `addStopArrival` with `positionOf`. A pass is 5.5e10 instructions and
+1.7e10 cycles (entry 36, a third of the three passes of a fork).
+
 The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `work` (less work,
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
+- raptor, work, count first: a candidate that is kept is a hint for its stop. Of the 13 M
+  candidates that are kept in a pass (entry 32: 21.4 M pass the test of step27, and the pruning
+  rejects 8.5 M of them when they are found), the set of the stop rejects 9.4 M at the commit
+  though `goodElement` did not when they were found: another element rejects them, or a
+  candidate that was committed before them in the same round. Many routes arrive at the same
+  stop in a round, and every candidate is compared with the set as it was before the round.
+  The set of a stop could keep the criteria of a candidate that was kept for it, and a later
+  candidate that is not better than that one in time, round or c1, and has the same c2, is
+  dropped when it is found, before the destination pruning is asked. Why the results stay
+  identical: the kept candidate K is committed before a later candidate Q. If K is accepted, K
+  or the element that dropped K rejects Q (the transitivity in
+  `drafts/stop-set-before-destination-pruning.md`); if an element of the set rejects K, it
+  rejects Q; if the destination pruning rejects K at the commit, it rejects Q, because the
+  probe of Q is not better than that of K in any criterion and has the same c2. The same holds
+  in later rounds and iterations: the sets and the destination arrivals only get better, a later
+  round has more transfers and a later iteration an earlier departure. Not for a set with a
+  listener, and not for a set that compares arrived-on-board (there a candidate by transfer
+  does not reject one by transit). Count first, with temporary counters, how many of the kept
+  candidates such a hint catches, and by which rule for replacing it.
 - raptor, work, small: ask the destination pruning for a found candidate only where it pays.
   Step33 asks it for every candidate that passes the test of step27. For a search with many
   destination arrivals and few candidates that they reject, that is more work: `transit-033`
-  has 11 %% more ops than in step27 (3.6 %% more time in three forks), the four `paging-001`
-  searches 7 to 8 %% more ops (the same time). The test goes over all destination arrivals
+  has 11 % more ops than in step27 (3.6 % more time in three forks), the four `paging-001`
+  searches 7 to 8 % more ops (the same time). The test goes over all destination arrivals
   when none of them rejects the candidate. Two forms: only for a candidate whose stop has no
   set yet, which is the candidate the set can not reject (4.7 M of the 8.5 M that the pruning
   would reject, entry 32; the list must then know which candidates were asked), or switch it
   off for a round when it rejected less than an eighth of the candidates of the round before.
-- raptor, inline, look at a JIT log of the last step first: the calls in the path of a found
-  candidate. In the JIT log of step27 (`bench/20261128-201707-step20-vs-step27/B-0.log`, read
+- raptor, inline: the calls in the path of a found candidate. In step35 `transitToStop` (with
+  `addTransitArrival` inlined in it) is a call from the alighting loop for each of 34 M
+  candidates, and `addTransferArrival` one for each of 29 M, see the sizes above: the test of
+  `goodElement` is compiled for two comparators at two places, with a virtual call of
+  `RelaxFunction.relax` in each, and the rest of the method (the pruning, the growth of the
+  arrays) is in the same compiled code. To be inlined the path of a rejected candidate must be
+  under 2 500 bytes of compiled code, less than half of what it is now. A guess of what a call
+  costs: 20 to 30 instructions, so 63 M calls are 1.3e9 to 1.9e9 of 5.5e10 instructions, 2 to
+  3 %. Look at the compiled size after each change (`nmethods.py`). What was seen in the JIT
+  log of step27 (`bench/20261128-201707-step20-vs-step27/B-0.log`, read
   with `drafts/tools/jitlog.py ... --exact`): `StopArrivalCandidates.addTransferArrival` is
   "already compiled into a big method" and not inlined in `transferToStop`, a call for each of
   29 M transfer candidates, two of three of which the first test in it rejects; step33 added
@@ -216,13 +272,6 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   the nearest debug information: all of the compiled `alight` with what is inlined in it is
   1.6 % of the raptor samples. A `BitSet` of the egress stops answers "not an egress stop"
   first. More ops (`BitSet.get` is 28 bytecodes with its assertions).
-- raptor, work: the route loop counts the stop positions itself. `routeTransit` asks the
-  calculator for an iterator of the stop positions for every visit of a route
-  (`patternStopIterator`: 3.3 % of the allocated bytes of step25, and 0.4 % for the reverse
-  one), and `boardAndAlightRoute`, which is too big to be inlined in its caller, calls
-  `hasNext` and `next` on it for each of the 110 M stop positions (1.5 % of the ops). A loop
-  over an index, with the position taken from the front or from the back by
-  `calculator.searchForward()`, visits the same positions in the same order.
 - raptor, alloc, small: `RaptorRoutingRequestTransitData.routeIndexIterator` allocates a `BitSet`
   of all patterns in every round (61 of the 126 samples of `lambda$routeTransit$0` in step25
   are in it and in `BitSet.set`). The object may be shared between threads: look at that first.
@@ -240,7 +289,9 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+A count for the idea "a candidate that is kept is a hint for its stop" (the first of the list):
+temporary counters are in the tree, applied with `../perf-rig-data/drafts/tools/count_pending_apply.py`.
+They are never committed: `git restore raptor` and delete `PerfCount.java` to go on without them.
 
 ## Owed
 
