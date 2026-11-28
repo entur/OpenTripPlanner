@@ -30,13 +30,13 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26 and 27 are accepted; step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26, 27 and 30 are accepted; step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step27` (985d751e4a). Step27 against step20 is 5.2 % less total time, with no
+build is `step30` (b2055ddede). Step27 against step20 is 5.2 % less total time, with no
 significant difference for a search (entry 28): the long searches gain, the others do not.
-Step25 alone makes the searches below 47 ms 2 to 4 % slower (entry 29); the first idea of the
-list is meant to take that back.
+Step25 alone makes the searches below 47 ms 2 to 4 % slower (entry 29); step30 is meant to take
+that back, and its time check is owed.
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -255,29 +255,18 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-- raptor, memory (and a little work): the test of a candidate when it is found reads one array
-  for all stops, not the set of the stop. Entry 29: reading the set of a stop for every
-  candidate is what makes step25 slower for the searches below 47 ms. Since step27 that read is
-  made when the candidate is found (`McStopArrivals.isRejected` -> the set object and its
-  `goodElement` fields, 62 M times in a pass), and again at the commit for a third of them.
-  Keep the criteria of the `goodElement` of each stop in one `int[]` of `McStopArrivals`, four
-  values for a stop (the round plus one, so zero is "none"), copied from the set whenever the
-  set rejects an arrival at the commit; `isRejected` then reads the array only, 16 bytes for a
-  stop where a set is an object and two arrays somewhere in the heap. A set with a listener or
-  with the arrived-on-board criterion gives no copy. Still exact: the values were those of an
-  element of the set, and a set only gets better. Fewer ops too (no set, no listener test).
-  Accept on the ops; the time check must show the searches below 47 ms: compare with step27
-  and with step20.
-  Tried from 2026-11-28 against `step27`: the working tree has changes in `McStopArrivals`,
-  `StopArrivalParetoSet`, `StopArrivalCandidates` and their tests for it, and nothing else.
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: none. Build `step27` (985d751e4a), which has step26, gives the record for
-  all 539 cases (record `check-step27`, 2026-11-28), and so did `step25` (`check-step25`).
-- the time: none. Step27 against step20 is entry 28, and the steps 25 and 27 alone entry 29.
+- all `norway` cases: step30 (b2055ddede): `python perf-rig/rig.py --dataset norway check --build
+  step30 --tests none --name check-step30` (with `--resume` if it was stopped). Build `step27`
+  (985d751e4a) gives the record for all 539 cases (`check-step27`), and so did `step25`.
+- the time: step30 against step27: `python perf-rig/rig.py bench --quick --levels raptor --forks 5
+  --counters --baseline step27 --candidate step30`, and look at the items by their time as in
+  entry 29. Step27 against step20 is entry 28, and the steps 25 and 27 alone entry 29.
   Step20 against base is entry 21. The fixes of the entries 22 and 23 came after it; what the
   first costs is in its entry.
 
@@ -971,3 +960,25 @@ What waits for a decision of the user.
   For the next ideas: fewer ops in exchange for a read of a set, a ride or an arrival from
   memory is no gain; the ops of a time-neutral step can hide a loss for the shorter searches,
   so look at the classes, not only at the totals.
+
+### 30. accepted: a stop arrival that is found is tested against one array for all stops
+- where: raptor, `McStopArrivals.isRejected` and `addStopArrival`,
+  `StopArrivalParetoSet.copyDominatingCriteria`, `StopArrivalCandidates`
+- result: ops raptor 0.9855 against step27 (0.6759 against base, the product of the steps),
+  results identical; `accept`: 550 results identical, also repeated and on 8 threads, every 4th
+  norway case, and all 9708 OTP tests pass
+- commit: b2055ddede on perf/raptor-1, build step30
+- note: the idea of entry 29. Since step27 every candidate that is found is tested against the
+  `goodElement` of the set of its stop, which is a read of the set object for each of 62 M
+  candidates. `McStopArrivals` now keeps a copy of the criteria of that element for each stop in
+  one `int[]` (arrival-time, round plus one, c1 and c2: 16 bytes for a stop, zero for "none"),
+  and `isRejected` reads the array only. The copy is made whenever a set rejects an arrival at
+  the commit, the only time its `goodElement` changes, so the test answers as in step27 for a
+  set without a listener. A set that compares the arrived-on-board criterion (the stops of a
+  via connection) gives no copy now, and its candidates are all kept. The ops that are gone are
+  those of reaching the set and its fields (`isDominatedByGoodElement`, `goodElementIsBetter`
+  and `newValueIsBetterThanGoodElement` -5.0 % of the ops of step27, the old `isRejected`
+  -1.3 %; the new one +4.5 %, the copy +0.4 %).
+  It is accepted on the ops, but what it is for is the time of the searches below 47 ms, which
+  the ops do not show: the time check against step27 is owed. A search allocates 16 bytes more
+  for each stop of the graph: look at the shortest searches there.
