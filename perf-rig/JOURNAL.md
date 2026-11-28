@@ -125,19 +125,20 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   candidates. The arrivals could be read once for a from-stop into arrays of the worker state.
   The order of the candidates must stay as it is (transfer by transfer): the order they are
   committed in decides which of two equal arrivals at the destination is kept.
-- raptor, work: reject a candidate when it is found, not when it is committed. `transitToStop`
-  and `transferToStop` could ask the set of the stop (`StopArrivalParetoSet.positionOf` of the
-  patch of entry 12) before they add a candidate to the `StopArrivalCandidates`: an arrival the
-  set rejects now is rejected at the commit too, since a set only gets better. Four of five
-  candidates would never be stored (a guess: the ops of `StopArrivalCandidates.nextIndex` in a
-  round of `try` count the candidates that are stored), about 3 % of the instructions. It holds
-  only if the dominance is transitive, and not at stops with a listener. Check all norway cases.
-  Two forms to compare on the ops: ask `positionOf` (the loop over the set, done again at the
-  commit for the candidates that pass), or only test the `goodElement` of the set (a few
-  comparisons with fields of the set, no loop: `goodElement` dominates the candidate, and it is
-  in the set or was dropped for an element that dominates it). The argument for the dominance
-  being transitive, with the relaxed cost and the transit group priority, is worked out in
-  `../perf-rig-data/drafts/stop-set-before-destination-pruning.md` ("Transitivity").
+- raptor, work: a candidate that its stop is known to reject is not kept. `transitToStop` and
+  `transferToStop` add every candidate to a `StopArrivalCandidates`, and `commit()` reads it back
+  and asks the set of its stop. The test `positionOf` starts with, whether `goodElement`
+  dominates the candidate, can be done when the candidate is found: `goodElement` is in the set
+  or was dropped for an element that dominates it, so the candidate is rejected at the commit
+  too (the transitivity in `../perf-rig-data/drafts/stop-set-before-destination-pruning.md`).
+  Not at a stop with a listener, which must be told of every rejected arrival. Counted with the
+  ops of the profile of step25: 62 M candidates, 56 M tests of `goodElement`, 48 M turns of the
+  loop of the 60 M calls of `positionOf`. A guess from that: two of three candidates are not
+  kept, 200 ops each, less 45 ops for the test of every candidate: 5 % fewer ops. The draft is
+  `../perf-rig-data/drafts/reject-candidate-when-found.md`. Check all norway cases.
+- raptor, work: the route loop counts the stop positions itself: the draft
+  `../perf-rig-data/drafts/route-loop-counts-stop-positions/apply.py` makes the change (see the
+  idea further down).
 - raptor, inline: the stop arrival sets, 17 % of the time. `StopArrivalParetoSet.add` is 362
   bytecodes, and the JIT compiler does not inline it in the commit loop ("hot method too big" in
   the log of entry 9), a call with seven arguments for each of 39 M candidates. Most are rejected
