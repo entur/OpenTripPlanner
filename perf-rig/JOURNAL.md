@@ -117,7 +117,9 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   282 samples are in `findFirstBoardingInTripOrder`; a step of the binary search is a branch
   the processor can not predict and a row of the times that is far from the last one. Only the
   board search: every search of the cases runs forward, and the heuristic search does one
-  search without a trip index bound in a visit, which has no trip found before it.
+  search without a trip index bound in a visit, which has no trip found before it. The draft is
+  `../perf-rig-data/drafts/trip-search-from-last-trip.md`, and `trip-search-from-last-trip/apply.py`
+  makes the change with a test.
 - raptor, work, small: `transferToStop` reads every new arrival of the from-stop again for every
   transfer (an iterator, the arrival time, the round, c1 and a virtual call for c2): 29 M
   candidates. The arrivals could be read once for a from-stop into arrays of the worker state.
