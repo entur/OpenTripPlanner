@@ -37,6 +37,16 @@ TIME_JVM = ["-Xbatch"]
 # or if the slowest fork takes this much longer than the fastest
 OTHER_CPU_LIMIT = 0.5
 UNEVEN_FORKS = 1.15
+# After a build or the tests, which keep all cores busy for minutes, this laptop ran a benchmark at
+# 3.6 GHz, and at 4.1 GHz a quarter of an hour later (2026-11-28): the first forks were 10 % slower
+# than the last, and the benchmark gave no result. A time benchmark waits until a core runs at this
+# share of the best speed measured on the machine, but not longer than COOL_WAIT seconds.
+COOL_ENOUGH = 0.95
+COOL_WAIT = 25 * 60
+COOL_POLL = 30
+SPEED_LOOP = 3_000_000
+# What a JVM uses besides its heap: classes, compiled code and what the collector keeps
+JVM_OVERHEAD = 1 << 30
 CASES_DIR = REPO / "perf-rig" / "cases"
 MAIN = "org.opentripplanner.perfrig.RigMain"
 WORKTREE_BUILD = "wt"
@@ -88,7 +98,7 @@ def run_logged(cmd, logfile, cwd=REPO, echo=None, high_priority=False):
 
 # The commands that only read results. All other commands build or run OTP, one at a time: two
 # would share the build directories and disturb each other's measurements.
-READ_ONLY = {"builds", "diff", "report", "graph-diff"}
+READ_ONLY = {"builds", "diff", "report", "graph-diff", "preflight"}
 # Commands that run while another command holds the lock: they touch neither the OTP sources nor
 # the builds; 'journal' commits the journal, which is not an OTP source
 UNLOCKED = READ_ONLY | {"journal"}
@@ -449,6 +459,70 @@ def graph_file(dataset, build):
     die(f"No graph for dataset {dataset}. Run: rig.py graph")
 
 
+def heap_bytes(heap):
+    """The bytes of a JVM heap size like 12g or 6000m."""
+    m = re.fullmatch(r"(\d+)([kmg]?)", heap.strip().lower())
+    if not m:
+        die(f"Not a heap size: {heap}")
+    return int(m.group(1)) * {"": 1, "k": 1 << 10, "m": 1 << 20, "g": 1 << 30}[m.group(2)]
+
+
+def free_memory():
+    """
+    The memory a new process can get, in bytes: 'physical' is free or only holds cached files,
+    'commit' is what Windows still lets a process reserve (memory and page file). None where it is
+    not known.
+    """
+    if os.name != "nt":
+        try:
+            for line in Path("/proc/meminfo").read_text().splitlines():
+                if line.startswith("MemAvailable:"):
+                    available = int(line.split()[1]) * 1024
+                    return {"physical": available, "commit": available}
+        except OSError:
+            pass
+        return None
+    import ctypes
+
+    class MemoryStatus(ctypes.Structure):
+        _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong),
+                    ("totalPhysical", ctypes.c_ulonglong), ("availablePhysical", ctypes.c_ulonglong),
+                    ("totalCommit", ctypes.c_ulonglong), ("availableCommit", ctypes.c_ulonglong),
+                    ("totalVirtual", ctypes.c_ulonglong), ("availableVirtual", ctypes.c_ulonglong),
+                    ("availableExtendedVirtual", ctypes.c_ulonglong)]
+
+    status = MemoryStatus()
+    status.length = ctypes.sizeof(MemoryStatus)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+        return None
+    return {"physical": status.availablePhysical, "commit": status.availableCommit}
+
+
+def memory_shortfall(heap, free):
+    """What a JVM with this heap lacks of the free memory, as a text; None if it fits, or is not known."""
+    if not free:
+        return None
+    need = heap_bytes(heap) + JVM_OVERHEAD
+    gb = 1 << 30
+    for kind, name in (("physical", "memory"), ("commit", "memory and page file")):
+        if free[kind] < need:
+            return f"a {heap} heap needs {need / gb:.1f} GB of free {name}, and {free[kind] / gb:.1f} GB is free"
+    return None
+
+
+def require_memory(heap):
+    """
+    Stop before a JVM is started that the machine has no memory for: Windows would page, and a
+    process that fills the memory is stopped from outside, with the work it had done.
+    """
+    if os.environ.get("RIG_IGNORE_MEMORY"):
+        return
+    short = memory_shortfall(heap, free_memory())
+    if short:
+        die(f"Not enough memory: {short}. Close programs, or give a smaller heap with --heap if the dataset "
+            f"fits in it (RIG_IGNORE_MEMORY=1 starts it all the same).")
+
+
 def java_cmd(build, heap, extra_jvm=(), fixed_heap=True):
     require_current(build)
     entries = read_classpath(build)
@@ -459,8 +533,13 @@ def java_cmd(build, heap, extra_jvm=(), fixed_heap=True):
     return ["java", *heap_args, "-XX:+UseG1GC", *extra_jvm, f"@{win(argfile)}"]
 
 
-def run_rig(build, rig_args, logfile, heap, extra_jvm=(), high_priority=False):
-    cmd = java_cmd(build, heap, extra_jvm) + [MAIN] + [str(a) for a in rig_args]
+def run_rig(build, rig_args, logfile, heap, extra_jvm=(), high_priority=False, fixed_heap=False):
+    """
+    Run a command of the Java side. A measurement has a heap of a fixed size, which does not grow
+    while it is measured; the other commands take the memory they use, at most the heap.
+    """
+    require_memory(heap)
+    cmd = java_cmd(build, heap, extra_jvm, fixed_heap) + [MAIN] + [str(a) for a in rig_args]
     return run_logged(cmd, logfile, echo=r"^\[rig\]|Exception|Error:", high_priority=high_priority)
 
 
@@ -499,6 +578,7 @@ def cmd_graph(args):
     for step in steps:
         logfile = DATA / "logs" / f"graph-{args.dataset}-{now()}.log"
         log(f"Building the {args.dataset} graph with build '{build}' ({' '.join(step)}), log: {logfile}")
+        require_memory(heap)
         cmd = java_cmd(build, heap, fixed_heap=False) + ["org.opentripplanner.standalone.OTPMain", *step, win(ds)]
         code = run_logged(cmd, logfile, echo=r"ERROR|Exception|Graph building took|Graph written")
         if code != 0:
@@ -602,10 +682,12 @@ def cmd_gen_cases(args):
 
 
 def record(build, dataset, out_dir, args):
+    """
+    Run the cases with a build and write the results to the directory. The Java side writes each
+    case when it is done, so a record that was stopped (the machine ran out of memory, the session
+    ended) has the cases it had done: with --resume those are not run again.
+    """
     require_current(build)
-    if out_dir.exists():
-        retry(lambda: shutil.rmtree(out_dir))
-    out_dir.mkdir(parents=True)
     graph = graph_file(dataset, build)
     rig_args = ["record", "--dataset", win(dataset_dir(dataset)), "--graph", win(graph),
                 "--cases", win(cases_file(dataset)), "--out", win(out_dir)] + selection_args(args)
@@ -615,7 +697,15 @@ def record(build, dataset, out_dir, args):
         rig_args += ["--threads", args.threads]
     meta = {"build": build, "buildInfo": describe_build(build), "dataset": dataset, "graph": str(graph),
             "graphStamp": f"{graph.stat().st_size} bytes, written {int(graph.stat().st_mtime)}",
-            "casesSha": cases_sha(dataset), "selection": selection_args(args), "time": now()}
+            "casesSha": cases_sha(dataset), "selection": selection_args(args), "rigSources": rig_sources_hash(),
+            "time": now()}
+    if getattr(args, "resume", False) and resumable(out_dir, meta):
+        rig_args.append("--resume")
+        log(f"Going on with the record that was stopped: {len(done_cases(out_dir))} cases are done")
+    else:
+        if out_dir.exists():
+            retry(lambda: shutil.rmtree(out_dir))
+        out_dir.mkdir(parents=True)
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     log(f"Recording build '{build}' ({meta['buildInfo']}) to {out_dir}")
     code = run_rig(build, rig_args, out_dir / "run.log", args.heap)
@@ -630,6 +720,29 @@ def record(build, dataset, out_dir, args):
 
 def record_dir(dataset, name):
     return DATA / "records" / dataset / name
+
+
+def done_cases(record):
+    """
+    The cases a record had done when it was stopped, in the order they ran. None for a record that
+    is complete, and for one that has no results at all.
+    """
+    done = record / "done.txt"
+    if (record / "summary.json").exists() or not done.exists():
+        return None
+    return [line for line in done.read_text(encoding="utf-8").split("\n") if line]
+
+
+def resumable(out_dir, meta):
+    """
+    Is the record in the directory one that was stopped, and of the same build, graph, cases and
+    rig as the one that is asked for? Then the cases it had done are not run again.
+    """
+    f = out_dir / "meta.json"
+    if not f.exists() or done_cases(out_dir) is None:
+        return False
+    old = json.loads(f.read_text(encoding="utf-8"))
+    return {k: v for k, v in old.items() if k != "time"} == {k: v for k, v in meta.items() if k != "time"}
 
 
 def cmd_record(args):
@@ -832,7 +945,15 @@ def cmd_unit(args):
 
 
 def cmd_diff(args):
-    same = diff_records(record_dir(args.dataset, args.a), record_dir(args.dataset, args.b), args.max_diffs)
+    a, b = record_dir(args.dataset, args.a), record_dir(args.dataset, args.b)
+    for name, directory in ((args.a, a), (args.b, b)):
+        if not any((directory / f"{layer}.txt").exists() for layer in LAYERS):
+            die(f"Record '{name}' has no results")
+    if done_cases(a) is not None:
+        die(f"Record '{args.a}' was stopped before it was complete: compare it as the second of the two")
+    # A record that was stopped is compared for the cases it had done
+    done = done_cases(b)
+    same = diff_records(a, b, args.max_diffs, only_cases=None if done is None else set(done))
     sys.exit(0 if same else 1)
 
 
@@ -983,12 +1104,14 @@ def mutation_sites(lines, ranges):
     return sites
 
 
-def run_self(args, command, timeout=None):
+def run_self(args, command, timeout=None, dataset=None):
     """
-    Run another command of this script, with the same dataset and heap; returns its exit code,
-    or 124 if it is stopped after the timeout (seconds) with the processes it started.
+    Run another command of this script, with the same dataset and heap, or with another dataset
+    and the heap of its settings; returns its exit code, or 124 if it is stopped after the timeout
+    (seconds) with the processes it started.
     """
-    me = [sys.executable, str(Path(__file__).resolve()), "--dataset", args.dataset, "--heap", args.heap]
+    options = ["--dataset", dataset] if dataset else ["--dataset", args.dataset, "--heap", args.heap]
+    me = [sys.executable, str(Path(__file__).resolve()), *options]
     process = subprocess.Popen(me + command, cwd=REPO)
     try:
         return process.wait(timeout)
@@ -1003,12 +1126,27 @@ def run_self(args, command, timeout=None):
 
 
 def run_steps(args, steps):
-    """Run the commands one after the other, and stop at the first that fails."""
+    """
+    Run the commands one after the other, and stop at the first that fails. A step is a command,
+    or (dataset, command) for a command on another dataset.
+    """
     for step in steps:
-        log("=== rig.py " + " ".join(step))
-        if run_self(args, step) != 0:
-            die(f"'{step[0]}' failed; the steps after it were not run", 1)
+        dataset, command = step if isinstance(step, tuple) else (None, step)
+        log("=== rig.py " + (f"--dataset {dataset} " if dataset else "") + " ".join(command))
+        if run_self(args, command, dataset=dataset) != 0:
+            die(f"'{command[0]}' failed; the steps after it were not run", 1)
     log("=== all steps passed")
+
+
+def baseline_datasets():
+    """The datasets that have a baseline: a record 'base' of all their cases."""
+    root = DATA / "datasets"
+    names = []
+    for d in sorted(root.iterdir()) if root.exists() else []:
+        meta = record_dir(d.name, "base") / "meta.json"
+        if d.is_dir() and meta.exists() and not json.loads(meta.read_text(encoding="utf-8"))["selection"]:
+            names.append(d.name)
+    return names
 
 
 def cmd_try(args):
@@ -1024,9 +1162,13 @@ def cmd_try(args):
 def cmd_accept(args):
     """
     What a change must pass before it is committed: a full build, and all tests: every case of the
-    rig gives the recorded result, also repeated and on 8 threads, and every OTP test passes.
+    dataset gives the recorded result, also repeated and on 8 threads, every OTP test passes, and
+    every 4th case of each other dataset that has a baseline gives the recorded result too.
+    Another graph has other timetables and longer searches: a change that passed every oslo case
+    and every OTP test gave another result for a norway case (2026-11-28, entry 12 of the journal).
     """
-    run_steps(args, [["build"], ["check", "--repeat", "--threads", "8", "--tests", "all"]])
+    others = [(d, ["check", "--quick", "--tests", "none"]) for d in baseline_datasets() if d != args.dataset]
+    run_steps(args, [["build"], ["check", "--repeat", "--threads", "8", "--tests", "all"]] + others)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1219,7 +1361,8 @@ def read_blocks(path):
     blocks = {}
     current = None
     lines = []
-    with open(path, encoding="utf-8") as f:
+    # A record that was stopped can end in the middle of a character
+    with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             if line.startswith("### "):
                 if current is not None:
@@ -1233,15 +1376,22 @@ def read_blocks(path):
     return blocks
 
 
-def diff_records(a_dir, b_dir, max_diffs=10, subset=False):
-    """Compare the layers of two records; with subset, B may have only some of the results of A."""
+def diff_records(a_dir, b_dir, max_diffs=10, subset=False, only_cases=None):
+    """
+    Compare the layers of two records; with subset, B may have only some of the results of A. With
+    only_cases, B is a record that was stopped: the cases it had done are compared and nothing
+    else of it, and the two are never the same, since the other cases of A were not run.
+    """
     import difflib
     report = []
     total = 0
     for layer in LAYERS:
         a = read_blocks(a_dir / f"{layer}.txt")
         b = read_blocks(b_dir / f"{layer}.txt")
-        if subset:
+        if only_cases is not None:
+            a = {k: v for k, v in a.items() if k.split("/")[0] in only_cases}
+            b = {k: v for k, v in b.items() if k.split("/")[0] in only_cases}
+        elif subset:
             # Every result of the cases B ran: a page of a case is "case/next1"
             cases = {k.split("/")[0] for k in b}
             a = {k: v for k, v in a.items() if k.split("/")[0] in cases}
@@ -1267,10 +1417,14 @@ def diff_records(a_dir, b_dir, max_diffs=10, subset=False):
         if len(changed) > max_diffs:
             report.append(f"  ... and {len(changed) - max_diffs} more changed: " + " ".join(changed[max_diffs:max_diffs + 50]))
     text = f"Comparing {a_dir.name} (A) with {b_dir.name} (B)\n" + "\n".join(report) + "\n"
-    text += "RESULT: IDENTICAL\n" if total == 0 else f"RESULT: {total} DIFFERENCES\n"
+    if only_cases is not None:
+        text += (f"RESULT: INCOMPLETE: {b_dir.name} was stopped when {len(only_cases)} cases were done; those "
+                 + ("are IDENTICAL\n" if total == 0 else f"have {total} DIFFERENCES\n"))
+    else:
+        text += "RESULT: IDENTICAL\n" if total == 0 else f"RESULT: {total} DIFFERENCES\n"
     print(text, end="")
     (b_dir / f"diff-vs-{a_dir.name}.txt").write_text(text, encoding="utf-8")
-    return total == 0
+    return total == 0 and only_cases is None
 
 
 def differing_layers(report_file):
@@ -1382,6 +1536,78 @@ def pin_to_cpus(spec):
     return cpus
 
 
+def cpu_speed(rounds=5):
+    """
+    How fast a core runs now: the iterations of a small loop in a second, the best of a few
+    rounds. The loop only computes, so its speed follows the clock frequency of the core.
+    """
+    import time
+    best = 0.0
+    for _ in range(rounds):
+        started = time.perf_counter()
+        x = 0
+        for i in range(SPEED_LOOP):
+            x += i & 7
+        best = max(best, SPEED_LOOP / (time.perf_counter() - started))
+    return best
+
+
+def speed_key(cpus):
+    """What a measured speed can be compared with: the same loop, Python and processors."""
+    return f"loop {SPEED_LOOP}, python {sys.version.split()[0]}, processors {cpus or 'all'}"
+
+
+def best_speed(key, speed=0.0):
+    """The best speed measured on this machine so far, this one included: it is kept in the data directory."""
+    f = DATA / "speed.json"
+    known = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    if speed > known.get(key, 0.0):
+        known[key] = speed
+        DATA.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(known, indent=2), encoding="utf-8")
+    return known.get(key, speed)
+
+
+def relative_speed(key, measure=cpu_speed):
+    """The speed of a core now, as a share of the best speed measured on this machine."""
+    speed = measure()
+    return speed / best_speed(key, speed)
+
+
+def wait_until_cool(key, limit=COOL_WAIT, measure=cpu_speed, sleep=None, clock=None):
+    """
+    Wait until a core runs at COOL_ENOUGH of the best speed measured on this machine, at most the
+    limit in seconds. Returns the share when the wait ended; a machine that is measured for the
+    first time has nothing to compare with and is at 1.0.
+    """
+    import time
+    sleep, clock = sleep or time.sleep, clock or time.monotonic
+    started = clock()
+    while True:
+        share = relative_speed(key, measure)
+        waited = clock() - started
+        if share >= COOL_ENOUGH or waited >= limit:
+            return share
+        log(f"The machine runs at {share:.0%} of its best speed: waiting for it to cool "
+            f"({waited / 60:.0f} of at most {limit / 60:.0f} min)")
+        sleep(COOL_POLL)
+
+
+def speed_lines(out):
+    """Report lines on the speed of the machine before and after a time benchmark."""
+    f = out / "meta.json"
+    speed = json.loads(f.read_text(encoding="utf-8")).get("speed") if f.exists() else None
+    if not speed:
+        return []
+    lines = ["Speed of a core, of the best speed measured on this machine: "
+             + ", ".join(f"{speed[when]:.2f} {when} the benchmark" for when in ("before", "after") if when in speed)]
+    if speed["before"] < COOL_ENOUGH:
+        lines.append("WARNING: the machine was still slow when the benchmark started (a build or the tests ran just "
+                     "before, or it runs on the battery); the first forks may be slower than the last, run the "
+                     "benchmark again")
+    return lines
+
+
 def cmd_bench(args):
     a, b = args.baseline, args.candidate
     if args.ops and args.alloc:
@@ -1421,6 +1647,9 @@ def cmd_bench(args):
     for f in range(forks):
         order += [(a, "A", f), (b, "B", f)] if f % 2 == 0 else [(b, "B", f), (a, "A", f)]
     builds["machine"] = {}
+    if kind == "time" and args.cool_wait:
+        builds["speed"] = {"before": wait_until_cool(speed_key(cpus), args.cool_wait)}
+        log(f"A core runs at {builds['speed']['before']:.0%} of the best speed measured on this machine")
     if args.counters:
         start_recorder(out)
         jvm = jvm + ["--enable-native-access=ALL-UNNAMED"]  # the id of the thread is read from Windows
@@ -1447,7 +1676,7 @@ def cmd_bench(args):
             started, cpu_before = datetime.datetime.now(), machine_cpu_seconds()
             code = run_rig(build, common + record + ["--out", win(result), "--graph", win(graph_file(args.dataset, build)),
                                                      "--label", f"{side}{f}:{build}"],
-                           out / f"{side}-{f}.log", args.heap, jvm, high_priority=kind != "alloc")
+                           out / f"{side}-{f}.log", args.heap, jvm, high_priority=kind != "alloc", fixed_heap=True)
             if code != 0:
                 print(tail(out / f"{side}-{f}.log"))
                 die(f"Fork {side}{f} failed")
@@ -1475,6 +1704,9 @@ def cmd_bench(args):
             shutil.copyfile(result, known)
     for answer in ("ready", "started", "stopped"):  # of the recorder
         (out / answer).unlink(missing_ok=True)
+    if "speed" in builds:
+        builds["speed"]["after"] = relative_speed(speed_key(cpus))
+        (out / "meta.json").write_text(json.dumps(builds, indent=2), encoding="utf-8")
     print(bench_report(out, args.metric))
     append_history(out)
 
@@ -1603,7 +1835,7 @@ def bench_report(out, metric="wall"):
     for side in "AB":
         gc = [(r["meta"]["gcCountMeasure"], r["meta"]["gcMillisMeasure"]) for r in forks[side]]
         lines.append(f"  {side}: GC during measurement (count, ms) per fork, incl. forced GCs: {gc}")
-    lines += other_cpu_use(out, forks) + [""]
+    lines += other_cpu_use(out, forks) + speed_lines(out) + [""]
     lines.append(f"{'level':7} {'items':>5} {'A total':>9} {'B total':>9} {'B/A total':>9} "
                  f"{'B/A geomean [99% CI]':>25} {'alloc B/A':>9} {'mismatch':>8}  verdict")
     details, summary = [], {}
@@ -1854,7 +2086,7 @@ def cmd_profile(args):
     for name, run_args, jvm in runs:
         log(f"Measuring {name}")
         code = run_rig(args.build, common + run_args + ["--out", win(out / f"{name}.json")], out / f"{name}.log",
-                       args.heap, jvm, high_priority=True)
+                       args.heap, jvm, high_priority=True, fixed_heap=True)
         if code != 0:
             print(tail(out / f"{name}.log"))
             die(f"The {name} run failed")
@@ -2073,17 +2305,101 @@ def counter_lines(forks, level, summary):
     b = [r["counters"][level] for r in forks["B"] if level in r.get("counters", {})]
     if not a or not b:
         return []
-    lines = [f"{level}: what the measured thread used of the CPU: A, B, B/A [99% CI]"]
+    lines = [f"{level}: what the measured thread used of the CPU: A, B, B/A [99% CI], verdict"]
     summary["counters"] = {}
+    summary["counterVerdicts"] = {}
     for name in a[0]:
         ratio, lo, hi = log_interval([math.log(f[name]) for f in a], [math.log(f[name]) for f in b])
+        verdict = counter_verdict(ratio, lo, hi)
         lines.append(f"  {COUNTERS.get(name, name):22} {median([f[name] for f in a]):10.4g} "
-                     f"{median([f[name] for f in b]):10.4g}  {ratio:.4f} [{lo:.4f}, {hi:.4f}]")
+                     f"{median([f[name] for f in b]):10.4g}  {ratio:.4f} [{lo:.4f}, {hi:.4f}]  {verdict}")
         summary["counters"][name] = ratio
+        summary["counterVerdicts"][name] = verdict
     if "TotalCycles" in a[0] and "InstructionRetired" in a[0]:
         per_instruction = [median([f["TotalCycles"] / f["InstructionRetired"] for f in side]) for side in (a, b)]
         lines.append(f"  cycles for an instruction: A {per_instruction[0]:.3f}, B {per_instruction[1]:.3f}")
     return lines
+
+
+def counter_verdict(ratio, lo, hi):
+    """The verdict of a CPU counter, as for the time: B uses less or more of it only if the whole interval says so."""
+    if math.isnan(lo):
+        return "no verdict (1 fork)"
+    if lo > 1:
+        return f"B more ({(ratio - 1) * 100:.1f}%)"
+    if hi < 1:
+        return f"B less ({(1 - ratio) * 100:.1f}%)"
+    return "no significant difference"
+
+
+# ---------------------------------------------------------------------------------------------
+# Preflight: what a night of work needs from the machine, and only its user can give
+
+
+def is_administrator():
+    """Was this process started with administrator rights? None where that is not known."""
+    if os.name != "nt":
+        return None
+    import ctypes
+    return bool(ctypes.windll.shell32.IsUserAnAdmin())
+
+
+def on_mains_power():
+    """Is the machine plugged in? None where that is not known."""
+    if os.name != "nt":
+        return None
+    import ctypes
+
+    class PowerStatus(ctypes.Structure):
+        _fields_ = [("acLine", ctypes.c_ubyte), ("batteryFlag", ctypes.c_ubyte), ("batteryPercent", ctypes.c_ubyte),
+                    ("systemStatusFlag", ctypes.c_ubyte), ("batteryLifeTime", ctypes.c_ulong),
+                    ("batteryFullLifeTime", ctypes.c_ulong)]
+
+    status = PowerStatus()
+    if not ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(status)) or status.acLine > 1:
+        return None
+    return status.acLine == 1
+
+
+def preflight_checks(administrator, mains, free, disk_free, heaps):
+    """
+    The (ok, text) of each thing a night of work needs. heaps: the heap of each dataset that has a
+    baseline; disk_free: the free bytes of the data directory. A value that is not known (None) is
+    not checked.
+    """
+    gb = 1 << 30
+    checks = []
+    if administrator is not None:
+        checks.append((administrator, "administrator rights: bench --counters records the CPU counters" if administrator
+                       else "no administrator rights: bench --counters asks for them in a dialog that nobody answers. "
+                            "Start the session as administrator"))
+    if mains is not None:
+        checks.append((mains, "on mains power" if mains
+                       else "on the battery: the processor is slower, and the machine shuts down when it is empty. "
+                            "Plug it in"))
+    for dataset, heap in heaps.items():
+        short = memory_shortfall(heap, free)
+        if short:
+            checks.append((False, f"memory for dataset {dataset}: {short}. Close programs"))
+        elif free:
+            checks.append((True, f"memory for dataset {dataset} (heap {heap}): {free['physical'] / gb:.1f} GB is free"))
+    low = disk_free < 20 * gb
+    checks.append((not low, f"disk: {disk_free / gb:.0f} GB free in the data directory"
+                   + (": a build is 0.3 GB and a benchmark with counters writes traces. Make room" if low else "")))
+    return checks
+
+
+def cmd_preflight(args):
+    """
+    Check what a night of work needs from the machine and only its user can give, so it is said
+    while the user is still there: exit code 1 if something is missing.
+    """
+    heaps = {d: dataset_settings(d).get("heap", "6g") for d in baseline_datasets()}
+    DATA.mkdir(parents=True, exist_ok=True)
+    checks = preflight_checks(is_administrator(), on_mains_power(), free_memory(), shutil.disk_usage(DATA).free, heaps)
+    for ok, text in checks:
+        print(("OK      " if ok else "NOT OK  ") + text)
+    sys.exit(0 if all(ok for ok, _ in checks) else 1)
 
 
 def fmt_ns(ns):
@@ -2160,6 +2476,9 @@ def main():
         s.add_argument("--every")
         s.add_argument("--repeat", action="store_true", help="run again in the same JVM and compare")
         s.add_argument("--threads", help="run again on N threads and compare")
+        s.add_argument("--resume", action="store_true",
+                       help="go on with a record of the same name that was stopped: the cases it had done "
+                            "are not run again")
         s.set_defaults(func=func)
 
     s = sub.add_parser("test", help="run the OTP tests: every test must pass")
@@ -2194,8 +2513,13 @@ def main():
     s.add_argument("--alloc", action="store_true", help="compare the allocated bytes too (bench --alloc --quick)")
     s.set_defaults(func=cmd_try)
 
-    s = sub.add_parser("accept", help="before a commit: build, then all tests (check --repeat --threads 8 --tests all)")
+    s = sub.add_parser("accept", help="before a commit: build, then all tests (check --repeat --threads 8 --tests "
+                                      "all, and check --quick of each other dataset with a baseline)")
     s.set_defaults(func=cmd_accept)
+
+    s = sub.add_parser("preflight", help="what a night of work needs from the machine: administrator rights, "
+                                         "mains power, memory, disk")
+    s.set_defaults(func=cmd_preflight)
 
     s = sub.add_parser("journal", help="commit perf-rig/JOURNAL.md on this branch and on branch 'perf-rig'")
     s.add_argument("message")
@@ -2233,6 +2557,9 @@ def main():
     s.add_argument("--cpus", default="fast",
                    help="the logical processors a time benchmark runs on: fast (default: the fastest cores, the "
                         "P-cores of a hybrid CPU), slow (the others), all, or a list like 4-11")
+    s.add_argument("--cool-wait", type=int, default=COOL_WAIT,
+                   help=f"a time benchmark waits until the machine runs at its usual speed, at most this many "
+                        f"seconds (default {COOL_WAIT}); 0: it does not wait")
     s.add_argument("--quick", action="store_true")
     s.add_argument("--only")
     s.add_argument("--every")

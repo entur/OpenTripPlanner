@@ -6,7 +6,9 @@ upstream.
 
 A change is valid when all tests pass and it makes OTP faster, nothing else. The tests are the
 OTP tests, every one of which must pass, and the cases of the rig: each case is a test whose
-expected result is the result of the baseline build, also when run again and on 8 threads.
+expected result is the result of the baseline build, also when run again and on 8 threads. The
+cases are those of two datasets, `oslo` and `norway`: a change has passed every `oslo` case and
+every OTP test and still given another result for a `norway` case.
 
 ## What it does
 
@@ -21,6 +23,9 @@ expected result is the result of the baseline build, also when run again and on 
   - `--repeat` runs everything again in the same JVM (caches), `--threads N` runs it concurrently
     (thread safety); both must give the same results as the first run. The requests must leave
     the graph as it was: a temporary edge that stays is a difference.
+  - The results of a case are written when the case is done. A check that is stopped (the machine
+    ran out of memory, the session ended) keeps them, and `--resume` goes on with the cases that
+    are left.
 - **Coverage (`coverage`)**: a check says nothing about code that no case runs. `coverage` lists
   the methods changed since the baseline that no case executes, and how much of each package the
   cases execute.
@@ -39,13 +44,16 @@ expected result is the result of the baseline build, also when run again and on 
   iterations: wall time and allocated bytes per item. A fork is one sample of a build: the
   confidence interval is the 99 % t-interval of the difference between the forks of A and of B.
   Two JVM runs of the same code differ by 1-2 %, so time confirms a gain of a few percent, not a
-  small one, see Notes.
+  small one, see Notes. A laptop that has just built or run the tests is hot and runs slower for
+  a quarter of an hour: the benchmark first waits until a core is back at its usual speed.
 - **CPU counters (`bench --counters`)**, with the time: the instructions, cycles, cache misses
   (last level) and branch mispredictions that the measured thread used while the items of a level
-  were measured, with the same interval over the forks as the time. They are the counters of the
+  were measured, with the same interval over the forks as the time, and a verdict for each
+  (`B less`, `B more`). They are the counters of the
   processor at every context switch of the machine (Windows Performance Recorder, a part of
   Windows), so they leave out what other threads did on the core. For an idea about memory layout:
-  fewer cache misses and cycles for the same instructions. Recording needs administrator rights:
+  fewer cache misses and cycles for the same instructions. For a call that the JIT compiler now
+  inlines: fewer instructions, which the ops do not show. Recording needs administrator rights:
   Windows asks for them once in a benchmark, and only the recorder (`counters.py`) gets them.
 - **Profile (`profile`)**: the methods of a build with the most time samples, allocated bytes and
   ops, per level: where to look for a gain.
@@ -80,28 +88,36 @@ the work done with `base` (`bench --ops --quick`): are the results identical, ho
 in which methods. Repeat until the change does what was intended. For an idea about allocation,
 `try --alloc` compares the allocated bytes too (8 min more, and as much for a new baseline).
 
-**3. Accept, then commit** (25 min): `rig.py accept` does a full build (Dagger, changed
+**3. Accept, then commit** (27 min): `rig.py accept` does a full build (Dagger, changed
 signatures), and runs all cases,
 also repeated and on 8 threads, with all OTP tests (`check --repeat --threads 8 --tests all`): the
-tests of the changed module alone would not notice what breaks in a module that uses it. One idea
-per commit.
+tests of the changed module alone would not notice what breaks in a module that uses it. Then it
+checks every 4th case of each other dataset that has a baseline (`--dataset norway check
+--quick`, 2 min): another graph has other timetables and longer searches. All cases of the other
+dataset are a command of its own, for several accepted changes at once:
+`rig.py --dataset norway check --build step<N> --tests none` (5 min). One idea per commit.
 
 **4. Compound**: `rig.py freeze step1` after an accepted change. The next
 `rig.py try --against step1` shows what the next change gains alone, `--against base` the total;
 the results are always checked against the record of `base`. Each benchmark adds a line per level
 to `bench/history.tsv`.
 
-**5. The time check**: only when the machine does nothing else, which is the idle mode of the
-skill, or when it is asked for.
+**5. The time check**: only when the machine does nothing else, which is when the skill runs, or
+when it is asked for.
 
 ```bash
-python perf-rig/rig.py bench --quick --levels raptor --forks 5 --counters   # the levels the steps changed; half an hour
+python perf-rig/rig.py bench --quick --levels raptor --forks 5 --counters \
+  --baseline step8 --candidate step11   # the levels the steps changed; half an hour
 ```
 
-The benchmark compares `base` with the working tree. Without `--quick` a fork takes 8 min, not 3.
+Without `--baseline` and `--candidate` the benchmark compares `base` with the working tree; two
+frozen builds leave the working tree free for the next change. Without `--quick` a fork takes
+8 min, not 3. The benchmark starts when a core runs at 95 % of the best speed measured on the
+machine, or after 25 min (`--cool-wait SECONDS`, 0: at once).
 
 - `B faster`: the gain is confirmed.
-- A warning about other processes or uneven forks: no result, run it again.
+- A warning about other processes, a machine that was still slow, or uneven forks: no result, run
+  it again.
 - `no significant difference` with the ops ratio inside the interval: time can not show a gain
   that small. More forks make the interval narrower.
 - `B slower`, or an interval that lies above the ops ratio: a step may cost time that the ops do
@@ -125,14 +141,18 @@ goes in `<dataset>.extra.json` (rule 4).
 - `perf-rig/JOURNAL.md` on branch `perf-rig` has every idea that was tried on any branch, accepted
   or not, the ideas not tried yet, and the idea that is being tried: work can be interrupted at
   any time, and the next session goes on from the journal. Before working on a branch, get it:
-  `git checkout perf-rig -- perf-rig/JOURNAL.md`, and read it before picking an idea.
+  `git checkout perf-rig -- perf-rig/JOURNAL.md`, and read it before picking an idea. It also has
+  the checks that are owed (the accepted steps that all `norway` cases, or the time, have not
+  been checked for) and what waits for a decision of the user.
 - The result of an idea is written there, also when the idea is rejected and its code is thrown
   away, and committed with `rig.py journal "<message>"`: on the branch worked on and, without a
   checkout, on `perf-rig`.
 - A series is a branch `perf/<name>` off `perf-rig`, with one commit for each accepted idea. Stay
   on it: the gains add up, and the profile after a gain shows the next one.
-- An idea is accepted on the work done (ops), which a busy machine does not change. The time is
-  measured only while nobody uses the machine: that is the time check (5).
+- Most ideas are accepted on the work done (ops), which a busy machine does not change, and the
+  time of several accepted steps is checked together (5). An idea that the ops do not show is
+  accepted on what does show it: the allocated bytes, the instructions of the CPU (a call that is
+  inlined now), or the time (memory layout).
 - Start a new branch off `perf-rig` for another design of code the series already changed (the
   two are then compared with `base`), for a rewrite that later ideas should not build on yet, or
   when several ideas in a row gave nothing.
@@ -148,7 +168,9 @@ goes in `<dataset>.extra.json` (rule 4).
    (`raptor`, `street`, `link`): in the loop, less work (`bench --ops`, `B/A total` 0.999 or
    lower); a time `bench` with the verdict "B faster" confirms it on a quiet machine, and a
    verdict "B slower" takes the change out again. Less work is not always less time, and a gain
-   from memory layout does not show in the ops at all: such a change needs "B faster".
+   from memory layout does not show in the ops at all: such a change needs "B faster". Nor does a
+   call that the JIT compiler inlines after the change: it needs fewer instructions of the CPU
+   (`bench --counters`, the verdict "B less" and 0.995 or lower).
 3. A change of graph building or of the serialized graph: build a graph per build
    (`rig.py graph --build base`, `rig.py graph`) and compare them with `graph-fingerprint` and
    `graph-diff`, then `check` on the new graph: the fingerprint does not include the transfers.
@@ -206,6 +228,21 @@ goes in `<dataset>.extra.json` (rule 4).
   than a build has: a machine that stays in use is not waited for. The report gives the time of
   each fork, and warns if a fork was uneven or other processes used the CPU. Both kinds of
   benchmark write `summary.json` next to the report.
+- The speed of the machine: before its first fork a time benchmark measures how fast a core runs
+  a small loop, and waits until that is 95 % of the best it has measured on the machine
+  (`speed.json` in the data directory), 25 min at most. The report has the speed before and after
+  the benchmark, and a warning if it started slow.
+- Memory: a JVM is not started if its heap and 1 GB more are not free (`Not enough memory`); a
+  process that fills the memory of the machine is stopped from outside, with the work it had
+  done. A benchmark and a profile have a heap of a fixed size (`-Xms`), so it does not grow while
+  time is measured; the other commands take what they use, at most the heap. `--heap 9g` before
+  the command gives another heap than that of the dataset.
+- `rig.py check --resume` (and `record --resume`) goes on with a record of the same name that was
+  stopped, if it is of the same build, graph, cases and rig: the cases it had done are not run
+  again. `rig.py diff base <a stopped record>` compares the cases it had done.
+- `rig.py preflight`: what a night of work needs from the machine and only its user can give:
+  administrator rights (the CPU counters), mains power, free memory for the heap of each dataset
+  with a baseline, and disk. Exit code 1 if something is missing.
 - Windows does not go to sleep while a rig command runs (but it does when the lid is closed).
 - `rig.py mutate FILE... [--count N]`: needs `coverage [--quick]` first, and checks each bug with
   the same cases. "found: the run fails" is a bug that makes a request fail.
@@ -294,6 +331,14 @@ inputs are hard links to the `otp-data` files. A new dataset: `rig.py --dataset 
   and 2.9 % fewer instructions (2.4 to 3.5), and no difference in cycles or time that the
   benchmark could show. The cycles for an instruction went from 0.339 to 0.349: the instructions
   that were removed were cheap ones.
+- Heat, measured 2026-11-28: a time benchmark that started right after `accept` ran its first
+  forks at 3.6 to 3.8 GHz and its last at 4.0 to 4.2 GHz (cycles for a second of the measured
+  thread), a quarter of an hour apart, and was UNEVEN. The same benchmark ten minutes later gave
+  a result. So a time benchmark waits for the speed of a core, see Commands.
+- Memory, measured 2026-11-28: a check of all `norway` cases (heap 12 GB, on a laptop with 32 GB)
+  was stopped by the session after 500 of 539 cases, because the machine was low on memory, and
+  nothing of it was written. The check of every 4th
+  case had passed five minutes earlier with the same heap.
 - Thread CPU time on Windows has 15.6 ms ticks, so the reports use wall time.
 - `mutate` with 40 bugs in 16 core files (Raptor, A*, street edges, linking, transfer optimization,
   itinerary mapping), 2026-11-27: `check --quick` found 26. Of the others, 6 can not change a

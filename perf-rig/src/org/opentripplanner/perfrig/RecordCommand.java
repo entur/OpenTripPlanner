@@ -1,9 +1,6 @@
 package org.opentripplanner.perfrig;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -16,9 +13,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 /**
- * Runs all cases and writes every layer of the results to text files, one block per result.
- * Optionally runs the cases again in the same JVM, and concurrently, and checks that the results
- * are the same as the first time.
+ * Runs all cases and writes every layer of the results to text files, one block per result, as
+ * each case is done. A record that was stopped is taken up again with {@code --resume}: the cases
+ * it had done are not run again. Optionally runs the cases again in the same JVM, and
+ * concurrently, and checks that the results are the same as the first time.
  */
 final class RecordCommand {
 
@@ -30,20 +28,36 @@ final class RecordCommand {
     var outDir = args.file("out");
     outDir.mkdirs();
     var runner = new CaseRunner(server);
-    log("Graph loaded in " + server.loadMillis() + " ms. Running " + cases.size() + " cases.");
+    var done = args.flag("resume") ? RecordWriter.readDone(outDir) : RecordWriter.Done.NONE;
+    requireSelected(done, cases);
+    int left = cases.size() - done.cases().size();
+    log(
+      "Graph loaded in " +
+        server.loadMillis() +
+        " ms. Running " +
+        left +
+        " cases" +
+        (done.cases().isEmpty()
+          ? "."
+          : ": " + done.cases().size() + " were done when the record was stopped.")
+    );
     long edgesBefore = edgesOfGraph(server);
 
     long start = System.currentTimeMillis();
-    var first = runSequential(runner, cases);
+    List<CaseRunner.Result> first;
+    try (var writer = new RecordWriter(outDir, done)) {
+      first = runAndWrite(runner, cases, done, writer);
+    }
     long millis = System.currentTimeMillis() - start;
-    writeLayers(outDir, first);
-    writeTimings(outDir, first, cases);
 
     var summary = new LinkedHashMap<String, Object>();
     summary.put("cases", cases.size());
     summary.put("results", first.size());
     summary.put("loadMillis", server.loadMillis());
     summary.put("runMillis", millis);
+    if (!done.cases().isEmpty()) {
+      summary.put("casesDoneWhenItWasStopped", done.cases().size());
+    }
     summary.put("graphqlErrors", countGraphqlErrors(first));
     int problems = 0;
 
@@ -100,6 +114,44 @@ final class RecordCommand {
       result.add(c);
     }
     return result;
+  }
+
+  /**
+   * Run the cases that are not done, one after the other, and write the results of each when it
+   * is done. Returns the results of all cases, those that were done first.
+   */
+  private static List<CaseRunner.Result> runAndWrite(
+    CaseRunner runner,
+    List<RigCase> cases,
+    RecordWriter.Done done,
+    RecordWriter writer
+  ) throws Exception {
+    var results = new ArrayList<>(done.results());
+    for (int i = 0; i < cases.size(); i++) {
+      var c = cases.get(i);
+      if (!done.cases().contains(c.id())) {
+        var caseResults = runner.run(c, false);
+        writer.write(c.id(), caseResults);
+        results.addAll(caseResults);
+      }
+      if ((i + 1) % 50 == 0) {
+        log((i + 1) + "/" + cases.size());
+      }
+    }
+    return results;
+  }
+
+  /**
+   * A record is taken up again with the cases it was started with: the cases that are done are
+   * then the first of the selected ones, and the results stay in the order of the cases.
+   */
+  static void requireSelected(RecordWriter.Done done, List<RigCase> cases) {
+    var first = cases.stream().limit(done.cases().size()).map(RigCase::id).toList();
+    if (!first.equals(List.copyOf(done.cases()))) {
+      throw new IllegalArgumentException(
+        "The record that was stopped ran other cases than the selected ones; record it from the start"
+      );
+    }
   }
 
   static List<CaseRunner.Result> runSequential(CaseRunner runner, List<RigCase> cases) {
@@ -165,9 +217,12 @@ final class RecordCommand {
         continue;
       }
       for (String layer : CaseRunner.LAYERS) {
+        // As blocks: the results of a record that was taken up again are read from its files
+        var expectedText = RecordWriter.block(e.layer(layer));
+        var actualText = RecordWriter.block(a.layer(layer));
         var d = concurrent
-          ? firstDifference(withoutOrder(e.layer(layer)), withoutOrder(a.layer(layer)))
-          : firstDifference(e.layer(layer), a.layer(layer));
+          ? firstDifference(withoutOrder(expectedText), withoutOrder(actualText))
+          : firstDifference(expectedText, actualText);
         if (d != null) {
           diffs.add(e.id() + " " + layer + ": " + d);
         }
@@ -194,31 +249,6 @@ final class RecordCommand {
       }
     }
     return "length " + e.length + " != " + a.length;
-  }
-
-  private static void writeLayers(File outDir, List<CaseRunner.Result> results)
-    throws IOException {
-    for (String layer : CaseRunner.LAYERS) {
-      var text = new StringBuilder();
-      for (var r : results) {
-        text.append("### ").append(r.id()).append('\n');
-        var block = r.layer(layer);
-        text.append(block);
-        if (!block.endsWith("\n")) {
-          text.append('\n');
-        }
-      }
-      Files.writeString(new File(outDir, layer + ".txt").toPath(), text, StandardCharsets.UTF_8);
-    }
-  }
-
-  private static void writeTimings(File outDir, List<CaseRunner.Result> results, List<RigCase> cases)
-    throws IOException {
-    var text = new StringBuilder("id\tmillis\n");
-    for (var r : results) {
-      text.append(r.id()).append('\t').append(r.nanos() / 1_000_000).append('\n');
-    }
-    Files.writeString(new File(outDir, "timings.tsv").toPath(), text, StandardCharsets.UTF_8);
   }
 
   private static int countGraphqlErrors(List<CaseRunner.Result> results) {

@@ -78,6 +78,227 @@ class DiffRecordsTest(TempDirTest):
         extra = {layer: dict(self.BLOCKS, **{"case-3": ["x"]}) for layer in rig.LAYERS}
         self.assertFalse(quiet(rig.diff_records, self.write("a"), self.write("b", extra), subset=True))
 
+    def test_a_record_that_was_stopped_is_compared_for_the_cases_it_had_done(self):
+        # Stopped while it wrote case-2: the block is not complete, and ends in half a character
+        b = self.write("b", {layer: {"case-1": ["line a", "line b"]} for layer in rig.LAYERS})
+        with open(b / "api.txt", "ab") as f:
+            f.write(b"### case-2\nline \xc3")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            same = rig.diff_records(self.write("a"), b, only_cases={"case-1"})
+        self.assertFalse(same, "the cases that were not run are not known to be the same")
+        self.assertIn("RESULT: INCOMPLETE: b was stopped when 1 cases were done; those are IDENTICAL", out.getvalue())
+
+    def test_a_difference_in_a_record_that_was_stopped(self):
+        changed = {layer: {"case-1": ["line a", "line B"]} for layer in rig.LAYERS}
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rig.diff_records(self.write("a"), self.write("b", changed), only_cases={"case-1"})
+        self.assertIn("those have 3 DIFFERENCES", out.getvalue())
+
+
+class StoppedRecordTest(TempDirTest):
+    META = {"build": "wt", "buildInfo": "perf/x 123, built 1", "casesSha": "c", "selection": [], "rigSources": "r"}
+
+    def record(self, done=None, complete=False, **meta):
+        (self.tmp / "meta.json").write_text(json.dumps(dict(self.META, time="20261128-010000", **meta)))
+        if done is not None:
+            (self.tmp / "done.txt").write_text("".join(c + "\n" for c in done))
+        if complete:
+            (self.tmp / "summary.json").write_text("{}")
+        return self.tmp
+
+    def test_the_cases_a_stopped_record_had_done(self):
+        self.assertEqual(["a", "b"], rig.done_cases(self.record(done=["a", "b"])))
+
+    def test_a_complete_record_and_one_without_results_have_no_cases_to_go_on_from(self):
+        self.assertIsNone(rig.done_cases(self.record(done=["a"], complete=True)))
+        (self.tmp / "done.txt").unlink()
+        (self.tmp / "summary.json").unlink()
+        self.assertIsNone(rig.done_cases(self.tmp))
+
+    def test_a_stopped_record_of_the_same_build_cases_and_rig_is_taken_up_again(self):
+        now = dict(self.META, time="20261128-020000")
+        self.assertTrue(rig.resumable(self.record(done=["a"]), now))
+
+    def test_a_record_of_another_build_or_rig_is_made_from_the_start(self):
+        self.record(done=["a"])
+        for key in ("buildInfo", "casesSha", "selection", "rigSources"):
+            self.assertFalse(rig.resumable(self.tmp, dict(self.META, time="t", **{key: "other"})), key)
+
+    def test_a_complete_record_and_no_record_are_made_from_the_start(self):
+        self.assertFalse(rig.resumable(self.tmp / "none", dict(self.META, time="t")))
+        self.assertFalse(rig.resumable(self.record(done=["a"], complete=True), dict(self.META, time="t")))
+
+
+class MemoryTest(unittest.TestCase):
+    GB = 1 << 30
+
+    def test_heap_sizes(self):
+        self.assertEqual(12 * self.GB, rig.heap_bytes("12g"))
+        self.assertEqual(6000 << 20, rig.heap_bytes("6000M"))
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            rig.heap_bytes("much")
+
+    def test_a_heap_that_fits(self):
+        self.assertIsNone(rig.memory_shortfall("12g", {"physical": 13 * self.GB, "commit": 20 * self.GB}))
+
+    def test_a_heap_and_what_the_jvm_uses_besides_it_must_be_free(self):
+        short = rig.memory_shortfall("12g", {"physical": int(12.5 * self.GB), "commit": 20 * self.GB})
+        self.assertEqual("a 12g heap needs 13.0 GB of free memory, and 12.5 GB is free", short)
+
+    def test_memory_that_can_not_be_committed(self):
+        short = rig.memory_shortfall("6g", {"physical": 16 * self.GB, "commit": 5 * self.GB})
+        self.assertIn("7.0 GB of free memory and page file, and 5.0 GB is free", short)
+
+    def test_free_memory_that_is_not_known_stops_nothing(self):
+        self.assertIsNone(rig.memory_shortfall("12g", None))
+
+    def test_the_free_memory_of_this_machine(self):
+        free = rig.free_memory()
+        if free is not None:
+            self.assertGreater(free["physical"], 0)
+            self.assertGreater(free["commit"], 0)
+
+
+class DataDirTest(TempDirTest):
+    def setUp(self):
+        super().setUp()
+        self.data, rig.DATA = rig.DATA, self.tmp
+
+    def tearDown(self):
+        rig.DATA = self.data
+        super().tearDown()
+
+
+class AcceptTest(DataDirTest):
+    def dataset(self, name, selection=None):
+        (self.tmp / "datasets" / name).mkdir(parents=True)
+        if selection is not None:
+            record = self.tmp / "records" / name / "base"
+            record.mkdir(parents=True)
+            (record / "meta.json").write_text(json.dumps({"selection": selection}))
+
+    def test_the_datasets_with_a_baseline_of_all_cases(self):
+        self.dataset("norway", [])
+        self.dataset("oslo", [])
+        self.dataset("part", ["--every", "4"])
+        self.dataset("new")
+        self.assertEqual(["norway", "oslo"], rig.baseline_datasets())
+
+    def test_no_datasets(self):
+        self.assertEqual([], rig.baseline_datasets())
+
+    def test_accept_checks_every_4th_case_of_the_other_datasets(self):
+        self.dataset("norway", [])
+        self.dataset("oslo", [])
+        steps = []
+        saved, rig.run_steps = rig.run_steps, lambda args, s: steps.extend(s)
+        try:
+            rig.cmd_accept(type("Args", (), {"dataset": "oslo"}))
+        finally:
+            rig.run_steps = saved
+        self.assertEqual([["build"], ["check", "--repeat", "--threads", "8", "--tests", "all"],
+                          ("norway", ["check", "--quick", "--tests", "none"])], steps)
+
+
+class CoolDownTest(DataDirTest):
+    """A time benchmark waits until the machine runs at its usual speed."""
+
+    def wait(self, speeds, limit=600):
+        speeds, self.slept, now = iter(speeds), [], [0]
+
+        def sleep(seconds):
+            self.slept.append(seconds)
+            now[0] += seconds
+        return quiet(rig.wait_until_cool, "k", limit, lambda: next(speeds), sleep, lambda: now[0])
+
+    def test_the_first_measurement_of_a_machine_is_its_best(self):
+        self.assertEqual(1.0, self.wait([100]))
+        self.assertEqual([], self.slept)
+        self.assertEqual(100, rig.best_speed("k"))
+
+    def test_a_machine_at_its_usual_speed_is_not_waited_for(self):
+        rig.best_speed("k", 100)
+        self.assertEqual(0.96, self.wait([96]))
+        self.assertEqual([], self.slept)
+
+    def test_a_hot_machine_is_waited_for_until_it_is_fast_again(self):
+        rig.best_speed("k", 100)
+        self.assertEqual(0.99, self.wait([88, 90, 99]))
+        self.assertEqual([rig.COOL_POLL] * 2, self.slept)
+
+    def test_a_machine_that_stays_slow_is_not_waited_for_longer_than_the_limit(self):
+        rig.best_speed("k", 100)
+        self.assertEqual(0.88, self.wait([88] * 10, limit=3 * rig.COOL_POLL))
+        self.assertEqual(3, len(self.slept))
+
+    def test_a_faster_measurement_is_the_new_best(self):
+        rig.best_speed("k", 100)
+        self.assertEqual(1.0, self.wait([110]))
+        self.assertEqual(110, rig.best_speed("k"))
+        self.assertEqual(0.0, rig.best_speed("other processors"))
+
+    def test_the_speed_of_this_machine(self):
+        self.assertGreater(rig.cpu_speed(rounds=1), 0)
+
+    def test_the_report_warns_when_the_benchmark_started_on_a_slow_machine(self):
+        (self.tmp / "meta.json").write_text(json.dumps({"speed": {"before": 0.88, "after": 0.99}}))
+        lines = rig.speed_lines(self.tmp)
+        self.assertIn("0.88 before the benchmark, 0.99 after the benchmark", lines[0])
+        self.assertIn("WARNING: the machine was still slow", lines[1])
+
+    def test_no_warning_at_the_usual_speed_and_nothing_without_a_measurement(self):
+        (self.tmp / "meta.json").write_text(json.dumps({"speed": {"before": 0.97}}))
+        self.assertEqual(1, len(rig.speed_lines(self.tmp)))
+        (self.tmp / "meta.json").write_text(json.dumps({}))
+        self.assertEqual([], rig.speed_lines(self.tmp))
+
+
+class PreflightTest(unittest.TestCase):
+    GB = 1 << 30
+    FREE = {"physical": 20 * GB, "commit": 30 * GB}
+
+    def checks(self, administrator=True, mains=True, free=FREE, disk=100 * GB, heaps=None):
+        return rig.preflight_checks(administrator, mains, free, disk, heaps or {"norway": "12g", "oslo": "6g"})
+
+    def test_a_machine_that_is_ready(self):
+        checks = self.checks()
+        self.assertEqual([True] * 5, [ok for ok, _ in checks])
+        self.assertIn("memory for dataset norway (heap 12g): 20.0 GB is free", [text for _, text in checks])
+
+    def test_a_session_without_administrator_rights(self):
+        ok, text = self.checks(administrator=False)[0]
+        self.assertFalse(ok)
+        self.assertIn("Start the session as administrator", text)
+
+    def test_on_the_battery(self):
+        ok, text = self.checks(mains=False)[1]
+        self.assertFalse(ok)
+        self.assertIn("Plug it in", text)
+
+    def test_memory_for_the_small_dataset_only(self):
+        checks = self.checks(free={"physical": 8 * self.GB, "commit": 30 * self.GB})
+        self.assertEqual([True, True, False, True, True], [ok for ok, _ in checks])
+        self.assertIn("memory for dataset norway: a 12g heap needs 13.0 GB", checks[2][1])
+
+    def test_a_full_disk(self):
+        ok, text = self.checks(disk=5 * self.GB)[-1]
+        self.assertFalse(ok)
+        self.assertIn("5 GB free", text)
+
+    def test_what_is_not_known_is_not_checked(self):
+        checks = self.checks(administrator=None, mains=None, free=None)
+        self.assertEqual([(True, "disk: 100 GB free in the data directory")], checks)
+
+
+class CounterVerdictTest(unittest.TestCase):
+    def test_less_and_more_only_when_the_whole_interval_says_so(self):
+        self.assertEqual("B less (5.8%)", rig.counter_verdict(0.942, 0.93, 0.95))
+        self.assertEqual("B more (3.6%)", rig.counter_verdict(1.036, 1.01, 1.06))
+        self.assertEqual("no significant difference", rig.counter_verdict(0.99, 0.97, 1.01))
+        self.assertEqual("no verdict (1 fork)", rig.counter_verdict(0.9, math.nan, math.nan))
+
 
 class FailingTestsTest(unittest.TestCase):
     def test_failures_and_errors_fail_skipped_does_not(self):
@@ -221,7 +442,8 @@ class BenchReportTest(TempDirTest):
                 result["counters"] = {"raptor": {"InstructionRetired": instructions, "TotalCycles": 500}}
                 f.write_text(json.dumps(result))
         report = rig.bench_report(self.tmp, "wall")
-        self.assertRegex(report, r"instructions +1000 +900 +0\.9000 \[0\.9000, 0\.9000\]")
+        self.assertRegex(report, r"instructions +1000 +900 +0\.9000 \[0\.9000, 0\.9000\]  B less \(10\.0%\)")
+        self.assertRegex(report, r"cycles +500 +500 +1\.0000 \[1\.0000, 1\.0000\]  no significant difference")
         self.assertIn("cycles for an instruction: A 0.500, B 0.556", report)
 
     def test_no_interval_from_one_fork_of_each_build(self):
