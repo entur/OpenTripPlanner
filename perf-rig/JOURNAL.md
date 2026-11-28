@@ -200,15 +200,18 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+- not an idea: a count for the idea "a ride that can only give rejected arrivals is not scanned".
+  The working tree has temporary counters (`PerfCount.java`, new, and changes in
+  `AbstractPatternRide`, `McRangeRaptorWorkerState`, `StopArrivalCandidates`, `McStopArrivals`
+  and `MultiCriteriaRoutingStrategy`), for one `check --quick`. Nothing of it is to be kept:
+  `git restore raptor` and delete `PerfCount.java`.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step25 (8c8c49f4ad): `python perf-rig/rig.py --dataset norway check --build
-  step25 --tests none --name check-step25` (with `--resume` if it was stopped). Build `step20`
-  (624603e6b9) gives the record for all 539 cases (record `check-step20`).
+- all `norway` cases: none. Build `step25` (8c8c49f4ad) gives the record for all 539 cases
+  (record `check-step25`, 2026-11-28).
 - the time: step25, against step20. Step20 against base is entry 21. The fixes of the entries 22
   and 23 came after it; what the first costs is in its entry.
 
@@ -775,7 +778,8 @@ What waits for a decision of the user.
   `addAt`), `StopArrivalCandidates.commit`, the new `StopArrivalFilter`
 - result: ops raptor 0.9410 against step20 (0.7138 against base, the product of the steps),
   results identical; `accept`: 550 results identical, also repeated and on 8 threads, every 4th
-  norway case, and all 9696 OTP tests pass
+  norway case, and all 9696 OTP tests pass. All 539 norway cases are identical too
+  (`check-step25`).
 - commit: 8c8c49f4ad on perf/raptor-1, build step25
 - note: the idea of entry 12 again, with its patch as it was: entry 22 removed what made it give
   another result. A candidate is accepted if the destination pruning does not reject it and the
