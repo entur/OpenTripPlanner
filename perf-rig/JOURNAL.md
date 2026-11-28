@@ -33,11 +33,11 @@ State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 
 18, 20, 25, 26, 27, 33, 34 and 35 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step35` (0e64c0007f, a stack of four commits); the branch has step30 and its revert before step33. Step27 against step20
-is 5.2 % less total time, with no significant difference for a search (entry 28): the long
-searches gain, the others do not. Step25 alone makes the searches below 47 ms 2 to 4 % slower
-(entry 29); step33 takes that back and more (entry 33: 5 % for the searches of 10 to 47 ms, in
-a benchmark of three forks).
+build is `step35` (0e64c0007f, a stack of four commits); the branch has step30 and its revert
+before step33. Step27 against step20 is 5.2 % less total time (entry 28), and step35 against
+step27 is 8.1 % faster for a search and 9.9 % less total time (entry 36), in every class of
+searches: the two together are 14.6 % less total time than step20, and with entry 21 the total
+time of the 134 searches is 0.52 of that of base (the product of three benchmarks).
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -246,14 +246,11 @@ Nothing.
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step35 (0e64c0007f), which has step34. Build `step33` (55ee06be6c) gives the
-  record for all 539 cases (record `check-step33`, 2026-11-28), and so did `step27` and `step25`.
-- the time: the steps 33, 34 and 35, against step27, with five forks: `python perf-rig/rig.py bench
-  --quick --levels raptor --forks 5 --counters --baseline step27 --candidate step35`. Three forks
-  of the code of step33 against step27 are in entry 33.
-  Step27 against step20 is entry 28, the steps 25 and 27 alone entry 29, and step30 against
-  step27 entry 31. Step20 against base is entry 21. The fixes of the entries 22 and 23 came
-  after it; what the first costs is in its entry.
+- all `norway` cases: none. Build `step35` (0e64c0007f) gives the record for all 539 cases
+  (record `check-step35`, 2026-11-28), and so did the steps 33, 27 and 25.
+- the time: none. Step35 against step27 is entry 36, step27 against step20 entry 28, the steps
+  25 and 27 alone entry 29, step30 against step27 entry 31, and step20 against base entry 21.
+  The fixes of the entries 22 and 23 came after entry 21; what the first costs is in its entry.
 
 ## For the user
 
@@ -1105,3 +1102,23 @@ What waits for a decision of the user.
   sampled bytes `TripScheduleSearchFactory.create` is 2.5 % lower too, which none of the four
   changes: not looked into (a guess: the JIT compiler removes the allocation of the search in
   some visits now).
+
+### 36. time check: the steps 33, 34 and 35 against step27: faster in every class of searches
+- where: raptor, step35 (0e64c0007f) against step27, `bench --quick --levels raptor --forks 5
+  --counters --baseline step27 --candidate step35` (23:05 to 23:22)
+- result: `B faster (8.1%)`: time B/A 0.919 (99 % interval 0.896 to 0.943), B/A of the total time
+  0.901 (4.58 s to 4.13 s for the 134 searches). Of the CPU: instructions 0.9495 (0.9242 to
+  0.9754), cycles 0.8969 (0.8707 to 0.9239), cache misses 0.9171 (0.8700 to 0.9669), branch
+  mispredictions 0.8173 (0.7952 to 0.8399), each `B less`. Allocated bytes 0.881. Results
+  identical.
+- note: no warning: other processes used 0.11 to 0.21 cores, and a core ran at 0.95 of its best
+  speed before the benchmark and 0.91 after it. By the time of an item in step20, B/A of the
+  total time: below 10 ms 0.936 (37 of the 51 items more than 3 % faster, 3 slower), 10 to
+  47 ms 0.898 (53 of 56 faster, none slower), 47 ms or more 0.900 (26 of 27 faster). With entry
+  28 (the same classes): against step20 the searches below 10 ms are 0.955, those of 10 to
+  47 ms 0.912 and those of 47 ms or more 0.826, so what step25 cost the shorter searches
+  (entry 29) is more than taken back. The ops of the three steps are 0.9938, 0.9808 and 0.9621
+  (0.9378 together) and the instructions 0.9495, but the cycles are 0.897: what was removed was
+  dear, a fifth of the branch mispredictions (144 M to 117 M in a pass) and a twelfth of the
+  cache misses. Which step gives what is not measured; the trip search (step34) is the one
+  that removes branches that can not be predicted, and step35 a tenth of the allocated bytes.
