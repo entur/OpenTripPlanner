@@ -30,10 +30,10 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26, 27 and 33 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26, 27, 33 and 34 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step33` (55ee06be6c); the branch has step30 and its revert before it. Step27 against step20
+build is `step34` (74ff4ed050); the branch has step30 and its revert before step33. Step27 against step20
 is 5.2 % less total time, with no significant difference for a search (entry 28): the long
 searches gain, the others do not. Step25 alone makes the searches below 47 ms 2 to 4 % slower
 (entry 29); step33 takes that back and more (entry 33: 5 % for the searches of 10 to 47 ms, in
@@ -249,32 +249,16 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-- raptor, work: the trip search tries the trip it found last. `TripScheduleBoardSearch` lives for
-  one visit of a route and does 5 searches in it on average (15.4 M boardings in 2.9 M visits),
-  each a binary search over all trips of the pattern: `findFirstBoardingInTripOrder` is 3.1 %
-  of the ops of step20 and `TripPatternForDates.departureTime` 1.6 %. The arrivals at the stops
-  of a route mostly board the same trip or the one next to it, and entry 18 keeps the index of
-  the last trip found. With the departures in trip order the trip to find is the first one that
-  departs late enough, whatever the order of the probes: test the last trip found and the one
-  before it first (two probes when it is the same trip), then trips further away with a step
-  that doubles, and search between the last two probes. Identical by construction. In the
-  profile of step25 the two compiled searches are 9.2 % of the raptor samples, and 158 of their
-  282 samples are in `findFirstBoardingInTripOrder`; a step of the binary search is a branch
-  the processor can not predict and a row of the times that is far from the last one. Only the
-  board search: every search of the cases runs forward, and the heuristic search does one
-  search without a trip index bound in a visit, which has no trip found before it. The draft is
-  `../perf-rig-data/drafts/trip-search-from-last-trip.md`, and `trip-search-from-last-trip/apply.py`
-  makes the change with a test.
-  Tried from 2026-11-28 against `step33`: the working tree has what the `apply.py` of the
-  draft does, formatted, and nothing else.
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: none. Build `step33` (55ee06be6c) gives the record for all 539 cases
-  (record `check-step33`, 2026-11-28), and so did `step27` and `step25`.
-- the time: step33 with five forks. Three forks of its code against step27 are in entry 33.
+- all `norway` cases: step34 (74ff4ed050). Build `step33` (55ee06be6c) gives the record for all 539
+  cases (record `check-step33`, 2026-11-28), and so did `step27` and `step25`.
+- the time: step33 and step34, against step27, with five forks. Three forks of the code of
+  step33 against step27 are in entry 33.
   Step27 against step20 is entry 28, the steps 25 and 27 alone entry 29, and step30 against
   step27 entry 31.
   Step20 against base is entry 21. The fixes of the entries 22 and 23 came after it; what the
@@ -1073,3 +1057,26 @@ What waits for a decision of the user.
   searches that step25 made slower (entry 29: 1.033) gain here what they lost and more, and the
   long ones lose nothing. One fork of step27 was 3 % slower than the other two: five forks
   are owed.
+
+### 34. accepted: the trip search starts at the trip it found last
+- where: raptor (the code is in `application`), `TripScheduleBoardSearch.findFirstBoardingInTripOrder`
+- result: ops raptor 0.9808 against step33 (0.6685 against base, the product of the steps; 118
+  of the 134 searches do less work, to 0.958, and 1 more, to 1.003), results identical;
+  `accept`: 550 results identical, also repeated and on 8 threads, every 4th norway case, and
+  all 9711 OTP tests pass
+- commit: 74ff4ed050 on perf/raptor-1, build step34
+- note: a search object lives for one visit of a route and keeps the index of the last trip it
+  found (entry 18). Before the binary search it now tests that trip, and then the trips at a
+  distance of 1, 2, 4 and so on from it, until the trip to board is between two of them. With
+  the departures in trip order the trip to find is the first one that departs late enough,
+  whatever is tested, so it is the same trip (`TripScheduleBoardSearchTest.
+  tripFoundDoesNotDependOnTheTripFoundBefore`, and a simulation of 120 000 searches against the
+  plain binary search in `../perf-rig-data/drafts/trip-search-from-last-trip.md`). The ops of
+  `findFirstBoardingInTripOrder` are 39 % fewer and those of `TripPatternForDates.departureTime`
+  31 %: 3.5 probes of the timetable for a search where there were 6.6 (the calls of
+  `departureTime` in a pass are 105 M where they were 152 M, of which 50 M read the time of a
+  trip that is boarded; 15.4 M searches). A fifth of the searches are the first of their visit
+  and have no trip to start at; the others take 2.8 probes on average (if a first search takes
+  the 6.6 of before), 2 for the same trip again or the next one, and as many as the binary
+  search or more for a trip far from the last. Only the board search: every search of the cases runs forward. What it gives in time
+  is for the time check: a probe is a branch the processor can not predict.
