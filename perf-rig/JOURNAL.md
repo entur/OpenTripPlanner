@@ -140,6 +140,31 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
+- raptor, inline, a stack, after the JIT log of step38 (`bench/20261129-002350-step38-vs-step38/B-0.log`
+  and `logs/logcompilation-step38.xml`):
+  (1) The test of the expected arrival (step38) rejects 70 % of the found candidates (entry
+  39), but it is inside `StopArrivalCandidates.addTransitArrival` and `addTransferArrival`,
+  which are compiled to 5 512 and 6 872 bytes (the rest of each method: `goodElement`, the
+  pruning, the new set of a stop, the growth of the arrays) and so are called, not inlined:
+  34 M and 29 M calls in a pass. A small method with the test alone, which calls the rest for
+  the candidates that pass, could be inlined in the alighting loop and in `transferToStop`.
+  Whether the JIT compiler then inlines the rest into it again depends on the share of calls
+  it sees when it compiles (below a quarter it does not): look at the log of a few forks.
+  (2) The trip search of the multi-criteria search is called through a call site that all
+  routing strategies share (`TimeBasedBoardingSupport.searchForRegularBoarding`). Its profile
+  is 95 % `TripScheduleAlightSearch`, the search of the reverse heuristic that runs first
+  (`[5120/5385 TripScheduleAlightSearch]` in the log), so the JIT compiler inlines that one and
+  the board search of the multi-criteria search is an interface call, 15.4 M in a pass. If
+  `MultiCriteriaRoutingStrategy` called `search` itself, the site would have its two classes
+  only (`TripScheduleBoardSearch` and `TripScheduleExactMatchSearch`).
+  (3) `MultiCriteriaRoutingStrategy.board` calls `prevArrival.c2()` through `rideC2` as a
+  virtual call (15.4 M): the arrivals with a c2 are of three classes, which all have the final
+  `AbstractStopArrivalC2.c2()`.
+  Each is a few tenths of a percent to 2 % of the instructions, and five forks tell 3 % apart
+  at best (the interval of entry 36 is 2.6 % wide each way): try them as one stack.
+- raptor, work, small, counted in entry 39: a second expected arrival for a stop would catch
+  3.4 to 3.6 M of the 18.8 M candidates that pass the first, 1.0 M of which are kept now, for
+  four more comparisons for each of the 18.8 M.
 - raptor, work, small: ask the destination pruning for a found candidate only where it pays.
   Step33 asks it for every candidate that passes the test of step27. For a search with many
   destination arrivals and few candidates that they reject, that is more work: `transit-033`
@@ -269,11 +294,14 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-A count on the code of step38: what the expected arrival catches of the found candidates, what
-`goodElement` still catches after it, what a second expected arrival would catch, and how the
-answers of the destination pruning are decided. Temporary counters are in the tree, applied
-with `../perf-rig-data/drafts/tools/count_step38_apply.py`. They are never committed: `git
-restore raptor` and delete `PerfCount.java` to go on without them.
+raptor, work: the destination pruning answers without the set for an arrival with fewer
+transfers, or a lower cost, than every destination arrival (counted in entry 39).
+`DestinationArrivalPaths.qualify` already does so for the arrival time (step6). The number of
+transfers is a criterion of every destination comparator, and the cost of the comparators that
+compare it (a relaxed cost is not lower than the cost): an arrival that is better than every
+arrival accepted so far in one criterion is rejected by none of them. The bounds are of all
+arrivals accepted so far, also the dropped ones, because `goodElement` of the set can be one of
+those.
 
 ## Owed
 
@@ -1213,3 +1241,30 @@ What waits for a decision of the user.
   and in `StopArrivalParetoSetTest` `anArrivalThatIsNotBetterThanAnExpectedOneIsRejected`
   (random sequences, the three comparators), `expectsAnArrivalUntilItIsForgotten` and
   `aSetWithAListenerOrTheArrivedOnBoardCriterionExpectsNoArrival`.
+
+### 39. count: the candidates of step38, a second expected arrival, and how the destination pruning answers
+- where: raptor, `StopArrivalCandidates`, `McStopArrivals` and `DestinationArrivalPaths.qualify`,
+  temporary counters in the code of step38 (`../perf-rig-data/drafts/tools/count_step38_apply.py`,
+  never committed), one pass of `check --quick --tests none`; results identical
+- result: `../perf-rig-data/drafts/count-step38.txt`. Of the 63.2 M candidates found in a pass,
+  the expected arrival of step38 catches 44.4 M (70 %), `goodElement` 2.9 M of the 18.8 M that
+  are left, the destination pruning 7.9 M of the 15.9 M after that, and 8.1 M are kept (13.0 M
+  in step35); the set rejects 3.0 M of them at the commit (7.8 M in step35).
+- note: a second expected arrival would catch 3.4 to 3.6 M more, 1.0 M of which are kept now.
+  The destination pruning: 13.5 M calls of `DestinationArrivalPaths.qualify`, 6.4 M answered
+  `true`: 4.1 M by the best arrival time (step6) and 2.3 M by the set, which compares an arrival
+  that no element dominates with every element in both directions; the set has 25 arrivals on
+  average at those calls. 1.57 M of the 2.3 M have a cost (0.62 M) or a number of transfers
+  (0.94 M more) below that of every destination arrival accepted so far. None of the 7.1 M
+  that are answered `false` has. In the ops of step38 `ParetoSet.qualify` is 2.1 % and the
+  comparator of the destination arrivals with what it calls 5 % or more (`lambda$paretoComparator$13`
+  1.65 %, `iterDepartLate` 1.24 %, `iterationDepartureTime()` 1.00 %, `arriveEarly` 0.73 %,
+  `arrivalTime()` 0.58 %).
+  Also seen in the profile and the JIT log of step38 (`profile/20261129-001835-step38`, 2 444
+  raptor samples where step35 had 2 724): the alighting loop is a compiled method of its own
+  now (10.0 % of the multi-criteria samples) with `transitToStop` inlined in it, and it calls
+  `addTransitArrival` (5.2 %); `positionOf` 9.0 %, `HeuristicsProvider.qualify` 6.7 %, the trip
+  search 5.7 %, `board` 5.1 %, `addTransferArrival` 5.0 %, `transferToStop` 3.8 %. `goodElement`
+  of a stop set is mostly not set any more (`goodElementIsBetter` is "too big" to inline in
+  `isDominatedByGoodElement`: the call is made for less than a quarter of the calls of that
+  method), because the candidates that set it at the commit are caught before they get there.
