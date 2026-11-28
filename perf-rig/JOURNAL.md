@@ -121,22 +121,6 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   set yet, which is the candidate the set can not reject (4.7 M of the 8.5 M that the pruning
   would reject, entry 32; the list must then know which candidates were asked), or switch it
   off for a round when it rejected less than an eighth of the candidates of the round before.
-- raptor, work: the trip search tries the trip it found last. `TripScheduleBoardSearch` lives for
-  one visit of a route and does 5 searches in it on average (15.4 M boardings in 2.9 M visits),
-  each a binary search over all trips of the pattern: `findFirstBoardingInTripOrder` is 3.1 %
-  of the ops of step20 and `TripPatternForDates.departureTime` 1.6 %. The arrivals at the stops
-  of a route mostly board the same trip or the one next to it, and entry 18 keeps the index of
-  the last trip found. With the departures in trip order the trip to find is the first one that
-  departs late enough, whatever the order of the probes: test the last trip found and the one
-  before it first (two probes when it is the same trip), then trips further away with a step
-  that doubles, and search between the last two probes. Identical by construction. In the
-  profile of step25 the two compiled searches are 9.2 % of the raptor samples, and 158 of their
-  282 samples are in `findFirstBoardingInTripOrder`; a step of the binary search is a branch
-  the processor can not predict and a row of the times that is far from the last one. Only the
-  board search: every search of the cases runs forward, and the heuristic search does one
-  search without a trip index bound in a visit, which has no trip found before it. The draft is
-  `../perf-rig-data/drafts/trip-search-from-last-trip.md`, and `trip-search-from-last-trip/apply.py`
-  makes the change with a test.
 - raptor, a stack of four small ideas, each identical by construction and in files of its own,
   each drafted as `../perf-rig-data/drafts/<name>/apply.py` (run from the repo root):
   - work, `route-loop-counts-stop-positions`: the route loop counts the stop positions itself
@@ -265,15 +249,31 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+- raptor, work: the trip search tries the trip it found last. `TripScheduleBoardSearch` lives for
+  one visit of a route and does 5 searches in it on average (15.4 M boardings in 2.9 M visits),
+  each a binary search over all trips of the pattern: `findFirstBoardingInTripOrder` is 3.1 %
+  of the ops of step20 and `TripPatternForDates.departureTime` 1.6 %. The arrivals at the stops
+  of a route mostly board the same trip or the one next to it, and entry 18 keeps the index of
+  the last trip found. With the departures in trip order the trip to find is the first one that
+  departs late enough, whatever the order of the probes: test the last trip found and the one
+  before it first (two probes when it is the same trip), then trips further away with a step
+  that doubles, and search between the last two probes. Identical by construction. In the
+  profile of step25 the two compiled searches are 9.2 % of the raptor samples, and 158 of their
+  282 samples are in `findFirstBoardingInTripOrder`; a step of the binary search is a branch
+  the processor can not predict and a row of the times that is far from the last one. Only the
+  board search: every search of the cases runs forward, and the heuristic search does one
+  search without a trip index bound in a visit, which has no trip found before it. The draft is
+  `../perf-rig-data/drafts/trip-search-from-last-trip.md`, and `trip-search-from-last-trip/apply.py`
+  makes the change with a test.
+  Tried from 2026-11-28 against `step33`: the working tree has what the `apply.py` of the
+  draft does, formatted, and nothing else.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step33 (55ee06be6c): `python perf-rig/rig.py --dataset norway check --build
-  step33 --tests none --name check-step33` (with `--resume` if it was stopped). Build `step27`
-  (985d751e4a) gives the record for all 539 cases (`check-step27`), and so did `step25`.
+- all `norway` cases: none. Build `step33` (55ee06be6c) gives the record for all 539 cases
+  (record `check-step33`, 2026-11-28), and so did `step27` and `step25`.
 - the time: step33 with five forks. Three forks of its code against step27 are in entry 33.
   Step27 against step20 is entry 28, the steps 25 and 27 alone entry 29, and step30 against
   step27 entry 31.
