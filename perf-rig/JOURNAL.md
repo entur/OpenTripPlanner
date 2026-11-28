@@ -256,7 +256,11 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+- not an idea: a count of where the candidates for stop arrivals are rejected, for entry 31. The
+  working tree has temporary counters (`PerfCount.java`, new, and changes in
+  `StopArrivalCandidates` and `McStopArrivals`, made by
+  `../perf-rig-data/drafts/tools/count_candidates_apply.py`), for a few `check --quick --only`.
+  Nothing of it is to be kept: `git restore raptor` and delete `PerfCount.java`.
 
 ## Owed
 
