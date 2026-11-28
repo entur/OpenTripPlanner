@@ -30,10 +30,10 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20 and 25 are accepted; step13 against base is 25.8 % faster for a search and 36 % in total
-time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in total time
-(entry 21), both measured before the baselines of the entries 22 and 23. The last build is
-`step25` (8c8c49f4ad); the time of step25 is not measured yet, see "Owed".
+18, 20, 25 and 26 are accepted; step13 against base is 25.8 % faster for a search and 36 % in
+total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in total
+time (entry 21), both measured before the baselines of the entries 22 and 23. The last build is
+`step26` (d260a2f54e); the time of the steps after step20 is not measured yet, see "Owed".
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -108,17 +108,6 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
-- raptor, work: a candidate that its stop is known to reject is not kept. `transitToStop` and
-  `transferToStop` add every candidate to a `StopArrivalCandidates`, and `commit()` reads it back
-  and asks the set of its stop. The test `positionOf` starts with, whether `goodElement`
-  dominates the candidate, can be done when the candidate is found: `goodElement` is in the set
-  or was dropped for an element that dominates it, so the candidate is rejected at the commit
-  too (the transitivity in `../perf-rig-data/drafts/stop-set-before-destination-pruning.md`).
-  Not at a stop with a listener, which must be told of every rejected arrival. Counted with the
-  ops of the profile of step25: 62 M candidates, 56 M tests of `goodElement`, 48 M turns of the
-  loop of the 60 M calls of `positionOf`. A guess from that: two of three candidates are not
-  kept, 200 ops each, less 45 ops for the test of every candidate: 5 % fewer ops. The draft is
-  `../perf-rig-data/drafts/reject-candidate-when-found.md`. Check all norway cases.
 - raptor, work: the trip search tries the trip it found last. `TripScheduleBoardSearch` lives for
   one visit of a route and does 5 searches in it on average (15.4 M boardings in 2.9 M visits),
   each a binary search over all trips of the pattern: `findFirstBoardingInTripOrder` is 3.1 %
@@ -263,32 +252,29 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-- raptor, alloc and inline: a pareto set of its own for the pattern rides, as entry 8 made for
-  the stop arrivals. A ride is created for every boarding and then offered to the pareto set of
-  the rides: 15.4 M rides in a pass, of which the set rejects 11.2 M (counted with the ops of the
-  profile of step13: `AbstractPatternRide.<init>` and `ParetoSet.notifyElementRejected`). The
-  rides are a third of the allocated bytes of step18 (0.75 GB of 2.44 GB). And `ParetoSet.add`
-  calls the comparator of the rides without inlining it: the JIT log of step9 has "failed to
-  inline: virtual call" for `ParetoComparator::leftDominanceExist` in `ParetoSet::add` inlined
-  in `MultiCriteriaRoutingStrategy::board` (the profile of the call is shared with the
-  destination arrivals and the paths), and the comparator is a compiled method of its own with
-  1.7 % of the samples of step13. A set that keeps the criteria of the rides (trip sort index,
-  relative c1, c2) in an int array compares them at call sites of its own, and the ride is
-  created when the set accepts it. Identical by construction. Accept on the allocated bytes
-  (expected: a fifth less); the time check shows the calls. The draft is
-  `../perf-rig-data/drafts/pattern-ride-pareto-set.md`, with the new files complete in
-  `pattern-ride-pareto-set/`.
-  Tried from 2026-11-28 against `step25`: the working tree has what
-  `../perf-rig-data/drafts/pattern-ride-pareto-set/apply.py` does, and nothing else.
+- raptor, work: a candidate that its stop is known to reject is not kept. `transitToStop` and
+  `transferToStop` add every candidate to a `StopArrivalCandidates`, and `commit()` reads it back
+  and asks the set of its stop. The test `positionOf` starts with, whether `goodElement`
+  dominates the candidate, can be done when the candidate is found: `goodElement` is in the set
+  or was dropped for an element that dominates it, so the candidate is rejected at the commit
+  too (the transitivity in `../perf-rig-data/drafts/stop-set-before-destination-pruning.md`).
+  Not at a stop with a listener, which must be told of every rejected arrival. Counted with the
+  ops of the profile of step25: 62 M candidates, 56 M tests of `goodElement`, 48 M turns of the
+  loop of the 60 M calls of `positionOf`. A guess from that: two of three candidates are not
+  kept, 200 ops each, less 45 ops for the test of every candidate: 5 % fewer ops. The draft is
+  `../perf-rig-data/drafts/reject-candidate-when-found.md`. Check all norway cases.
+  Tried from 2026-11-28 against `step26`: the working tree has what
+  `../perf-rig-data/drafts/reject-candidate-when-found/apply.py` does, formatted with the
+  prettier helper, and nothing else.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: none. Build `step25` (8c8c49f4ad) gives the record for all 539 cases
-  (record `check-step25`, 2026-11-28).
-- the time: step25, against step20. Step20 against base is entry 21. The fixes of the entries 22
-  and 23 came after it; what the first costs is in its entry.
+- all `norway` cases: step26 (d260a2f54e). Build `step25` (8c8c49f4ad) gives the record for all
+  539 cases (record `check-step25`, 2026-11-28).
+- the time: step25 and step26, against step20. Step20 against base is entry 21. The fixes of the
+  entries 22 and 23 came after it; what the first costs is in its entry.
 
 ## For the user
 
@@ -872,3 +858,27 @@ What waits for a decision of the user.
   the argument, with the relaxed cost and the transit group priority, is in
   `../perf-rig-data/drafts/stop-set-before-destination-pruning.md` ("Transitivity"). It needs a
   relax function that is monotone and never lowers a cost, which is true since entry 22.
+
+### 26. accepted: the pattern rides have a pareto set of their own, which creates a ride when it accepts it
+- where: raptor, `MultiCriteriaRoutingStrategy.board`, the new `PatternRideParetoSet` and
+  `PatternRideCriteriaComparator`, `PatternRideFactory.rideC2`, `McRangeRaptorConfig`
+- result: `B allocates less (21.8%)` against step25 (2.438 GB to 1.906 GB in a pass; each of
+  the three forks of a build allocates the same to four digits), ops raptor 0.9950 (0.7103
+  against base, the product of the steps). Results identical; `accept`: 550 results identical,
+  also repeated and on 8 threads, every 4th norway case, and all 9700 OTP tests pass
+- commit: d260a2f54e on perf/raptor-1, build step26
+- note: a ride was created for every boarding and offered to a `ParetoSet`, which rejected 11.2 M
+  of the 15.4 M in a pass (counted with the ops of the profile of step13, and again with
+  counters in step25: 15.38 M offered, 4.28 M accepted). `board` now asks the set with the
+  criteria of the ride (`positionOf`: trip sort index, relative c1, and the c2 the factory
+  would give the ride), and creates the ride when the set accepts it, or when it is rejected
+  and the set has a listener (the debugger). The set does what `ParetoSet.add` does, in the
+  same order and with the same events, on a copy of the criteria of each element in an `int[]`;
+  `PatternRideParetoSetTest` adds random rides to it and to a `ParetoSet` with the comparator
+  of the rides and compares the elements and the events after each. The two `ParetoComparator`
+  methods of the rides are only used by tests now.
+  The comparator of the rides was called through `ParetoSet.add`, whose call sites see the
+  comparators of the destination arrivals and the paths too (in the JIT log of step9 it was
+  "failed to inline: virtual call", and a compiled method of its own with 1.5 % of the samples
+  of step25). The new set has call sites of its own. What that gives is for the time check to
+  show: the ops do not count a call.
