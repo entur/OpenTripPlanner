@@ -30,14 +30,14 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26 and 27 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26, 27 and 33 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step27` (985d751e4a): the branch has step30 and its revert after it (3bc5bee27e), with
-the sources of step27. Step27 against step20 is 5.2 % less total time, with no significant
-difference for a search (entry 28): the long searches gain, the others do not. Step25 alone
-makes the searches below 47 ms 2 to 4 % slower (entry 29), and that is not taken back yet:
-step30 was meant to and did not (entry 31).
+build is `step33` (55ee06be6c); the branch has step30 and its revert before it. Step27 against step20
+is 5.2 % less total time, with no significant difference for a search (entry 28): the long
+searches gain, the others do not. Step25 alone makes the searches below 47 ms 2 to 4 % slower
+(entry 29); step33 takes that back and more (entry 33: 5 % for the searches of 10 to 47 ms, in
+a benchmark of three forks).
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -112,6 +112,15 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
+- raptor, work, small: ask the destination pruning for a found candidate only where it pays.
+  Step33 asks it for every candidate that passes the test of step27. For a search with many
+  destination arrivals and few candidates that they reject, that is more work: `transit-033`
+  has 11 %% more ops than in step27 (3.6 %% more time in three forks), the four `paging-001`
+  searches 7 to 8 %% more ops (the same time). The test goes over all destination arrivals
+  when none of them rejects the candidate. Two forms: only for a candidate whose stop has no
+  set yet, which is the candidate the set can not reject (4.7 M of the 8.5 M that the pruning
+  would reject, entry 32; the list must then know which candidates were asked), or switch it
+  off for a round when it rejected less than an eighth of the candidates of the round before.
 - raptor, work: the trip search tries the trip it found last. `TripScheduleBoardSearch` lives for
   one visit of a route and does 5 searches in it on average (15.4 M boardings in 2.9 M visits),
   each a binary search over all trips of the pattern: `findFirstBoardingInTripOrder` is 3.1 %
@@ -256,34 +265,18 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-- raptor, work: the destination pruning is asked when a candidate is found, too. Counted on
-  2026-11-28 in build step27 (`../perf-rig-data/drafts/count-candidates-step27.txt`): of the
-  63.2 M candidates of a pass the test of step27 rejects 41.8 M when they are found; of the
-  21.4 M that are kept, the destination pruning would reject 8.5 M right then, and it rejects
-  7.0 M of them at the commit (the set of the stop rejects 9.4 M first), 5.0 M are accepted. In
-  the 21 medium searches that are slower since step25 (entry 28) the test rejects 29 % (1.2 M
-  of 4.1 M) and the pruning would reject 77 % of the 2.9 M that are kept; in 8 long searches
-  the test rejects 77 % and the pruning 22 % of the rest. So ask the pruning for a candidate
-  that passes the test, and keep it only if it passes both. At the commit the pruning is asked
-  again only if a destination arrival was added since the first candidate of the list was
-  found (a counter in `DestinationArrivalPaths`): until then its answer can not have changed.
-  Still exact: a candidate the pruning rejects is rejected by it at the commit too, since the
-  destination arrivals only get better (the transitivity of entry 25), and a rejected candidate
-  has no effect, also at a stop with a listener (the pruning is asked before the listener is
-  told of anything). Not when the stop arrivals are debugged: the debugger logs what the
-  pruning rejects, with the arrival. Check all norway cases.
-  Tried from 2026-11-28 against `step27`: the working tree has changes in
-  `StopArrivalCandidates`, `HeuristicsProvider`, `DestinationArrivalPaths`, `StopArrivalFilter`
-  and tests for it, and nothing else.
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: none. Build `step27` (985d751e4a), the last step, gives the record for all
-  539 cases (record `check-step27`, 2026-11-28), and so did `step25` and the reverted `step30`.
-- the time: none. Step27 against step20 is entry 28, the steps 25 and 27 alone entry 29, and
-  step30 against step27 entry 31.
+- all `norway` cases: step33 (55ee06be6c): `python perf-rig/rig.py --dataset norway check --build
+  step33 --tests none --name check-step33` (with `--resume` if it was stopped). Build `step27`
+  (985d751e4a) gives the record for all 539 cases (`check-step27`), and so did `step25`.
+- the time: step33 with five forks. Three forks of its code against step27 are in entry 33.
+  Step27 against step20 is entry 28, the steps 25 and 27 alone entry 29, and step30 against
+  step27 entry 31.
   Step20 against base is entry 21. The fixes of the entries 22 and 23 came after it; what the
   first costs is in its entry.
 
@@ -1048,3 +1041,35 @@ What waits for a decision of the user.
   commit before the pruning rejects it, where step20 asked the pruning first. Whether that is
   the 2 to 4 % of entry 29 is for the idea that follows from it to show: the pruning when the
   candidate is found.
+
+### 33. accepted: the destination pruning is asked when a candidate is found
+- where: raptor, `StopArrivalCandidates` (`isPruned`, `commit`),
+  `HeuristicsProvider.rejectDestinationArrivalEarly`, `DestinationArrivalPaths.numberOfArrivalsAdded`,
+  `StopArrivalFilter.none`
+- result: ops raptor 0.9938 against step27 (0.6816 against base, the product of the steps;
+  geometric mean of the searches 0.987: 79 do less work, to 0.913, and 35 more, to 1.112),
+  results identical; `accept`: 550 results identical, also repeated and on 8 threads, every 4th
+  norway case, and all 9710 OTP tests pass
+- commit: 55ee06be6c on perf/raptor-1, build step33
+- note: the idea that entry 32 gave. A candidate that passes the test of step27 is now tested
+  against the destination too when it is found, and kept only if it passes. The answer of the
+  heuristics for a candidate can only change when a destination arrival is added, so `commit()`
+  asks them again only if `numberOfArrivalsAdded` of the destination arrivals is another one
+  than when the first candidate of the list passed; else it passes a filter that rejects
+  nothing. Exact: a candidate the pruning rejects when it is found is rejected by it at the
+  commit, since the destination arrivals only get better, and before step25 the pruning was
+  asked first for every candidate, with no event for a listener; a candidate that is kept is
+  tested again whenever its answer could have changed. Not when stop arrivals are debugged
+  (`canRejectArrivalsEarly`): the debugger logs what the heuristics reject, with the arrival.
+  `StopArrivalCandidatesTest.aCandidateTheHeuristicsRejectIsNotKept` has a candidate found
+  before and one after the destination is reached.
+- time, three forks of the code of the step (build `try33`) against step27, `bench --quick
+  --levels raptor --forks 3 --counters` (21:41 to 21:51), no warning: `no significant
+  difference`, time B/A 0.965 (99 % interval 0.923 to 1.009), B/A of the total time 0.967.
+  Instructions 1.004, cycles 0.992, cache misses 1.012, branch mispredictions 0.982, none
+  significant. By the time of an item in step20, B/A of the total time: below 10 ms 0.954 (29
+  of the 51 items more than 3 % faster, 4 slower), 10 to 47 ms 0.948 (40 of 56 faster, none
+  slower; their ops 0.977), 47 ms or more 0.976 (8 of 27 faster, 1 slower; ops 0.999). So the
+  searches that step25 made slower (entry 29: 1.033) gain here what they lost and more, and the
+  long ones lose nothing. One fork of step27 was 3 % slower than the other two: five forks
+  are owed.
