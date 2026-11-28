@@ -108,6 +108,17 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
+- raptor, work: a candidate that its stop is known to reject is not kept. `transitToStop` and
+  `transferToStop` add every candidate to a `StopArrivalCandidates`, and `commit()` reads it back
+  and asks the set of its stop. The test `positionOf` starts with, whether `goodElement`
+  dominates the candidate, can be done when the candidate is found: `goodElement` is in the set
+  or was dropped for an element that dominates it, so the candidate is rejected at the commit
+  too (the transitivity in `../perf-rig-data/drafts/stop-set-before-destination-pruning.md`).
+  Not at a stop with a listener, which must be told of every rejected arrival. Counted with the
+  ops of the profile of step25: 62 M candidates, 56 M tests of `goodElement`, 48 M turns of the
+  loop of the 60 M calls of `positionOf`. A guess from that: two of three candidates are not
+  kept, 200 ops each, less 45 ops for the test of every candidate: 5 % fewer ops. The draft is
+  `../perf-rig-data/drafts/reject-candidate-when-found.md`. Check all norway cases.
 - raptor, work: the trip search tries the trip it found last. `TripScheduleBoardSearch` lives for
   one visit of a route and does 5 searches in it on average (15.4 M boardings in 2.9 M visits),
   each a binary search over all trips of the pattern: `findFirstBoardingInTripOrder` is 3.1 %
@@ -124,17 +135,6 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   search without a trip index bound in a visit, which has no trip found before it. The draft is
   `../perf-rig-data/drafts/trip-search-from-last-trip.md`, and `trip-search-from-last-trip/apply.py`
   makes the change with a test.
-- raptor, work: a candidate that its stop is known to reject is not kept. `transitToStop` and
-  `transferToStop` add every candidate to a `StopArrivalCandidates`, and `commit()` reads it back
-  and asks the set of its stop. The test `positionOf` starts with, whether `goodElement`
-  dominates the candidate, can be done when the candidate is found: `goodElement` is in the set
-  or was dropped for an element that dominates it, so the candidate is rejected at the commit
-  too (the transitivity in `../perf-rig-data/drafts/stop-set-before-destination-pruning.md`).
-  Not at a stop with a listener, which must be told of every rejected arrival. Counted with the
-  ops of the profile of step25: 62 M candidates, 56 M tests of `goodElement`, 48 M turns of the
-  loop of the 60 M calls of `positionOf`. A guess from that: two of three candidates are not
-  kept, 200 ops each, less 45 ops for the test of every candidate: 5 % fewer ops. The draft is
-  `../perf-rig-data/drafts/reject-candidate-when-found.md`. Check all norway cases.
 - raptor, a stack of four small ideas, each identical by construction and in files of its own,
   each drafted as `../perf-rig-data/drafts/<name>/apply.py` (run from the repo root):
   - work, `route-loop-counts-stop-positions`: the route loop counts the stop positions itself
@@ -156,11 +156,13 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
     the empty event itself, with a test.
   Try the stack on the ops and with `--alloc` (the three forks of a build allocate the same
   bytes to four digits now, so a percent shows).
-- raptor, inline: the stop arrival sets, 17 % of the time. `StopArrivalParetoSet.add` is 362
-  bytecodes, and the JIT compiler does not inline it in the commit loop ("hot method too big" in
-  the log of entry 9), a call with seven arguments for each of 39 M candidates. Most are rejected
-  by `goodElement`: a small method with only that test, calling the rest, would be inlined. No
-  ops change, and a gain of a percent or two that 5 forks do not show in time.
+- raptor, inline: the stop arrival sets. Since step25 `positionOf` (199 bytecodes) is a compiled
+  method of its own with 14.3 % of the samples, called from `McStopArrivals.addStopArrival` for
+  each of 60 M candidates; two of three are rejected by its first test, `goodElement`. A small
+  method with only that test, calling the rest, would be inlined. No ops change. If "a
+  candidate that its stop is known to reject is not kept" is accepted, that test is done when
+  the candidate is found, and what is left for this idea is a third of the calls: look at a JIT
+  log and a profile again first.
 - raptor, memory: the sets of the stops are an object and two arrays for each stop, somewhere in
   the heap; every candidate that reaches a set reads it. One `int[]` for all stops with a fixed
   block for each (the size, the criteria of `goodElement` and of the first elements), and the
@@ -206,9 +208,13 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   via connection continues with the rejected arrivals, the debugger logs them). The time limit
   does not depend on the iteration (`ForwardRaptorTransitCalculator.exceedsTimeLimit`).
   What it promises: a guess, 140 instructions for a candidate (found and committed) is 3e9 of
-  6.7e10 instructions in a pass, 4 %, less the lookup for 4.3 M rides. Not designed: where the
-  memory is kept (a map from pattern and trip index to a few rides, for a search), and how the
-  alighting skips a silent ride.
+  6.7e10 instructions in a pass, 4 %, less the lookup for 4.3 M rides. Less if "a candidate that
+  its stop is known to reject is not kept" is accepted: most candidates of a silent ride are
+  then dropped when they are found, for about half the instructions. Not designed: where the
+  memory is kept (a map from pattern and trip index to a few rides, for a search; a lookup must
+  cost far less than the 50 ns that 21 M candidates for 4.3 M rides save for each ride), and how
+  the alighting skips a silent ride. A count to do first: what a memory of a few rides for each
+  route (a fixed block in an array by route index, no hashing) would silence.
 - raptor, work, count first: start the scan of a route at the first stop position that was
   reached in the round before (the queue of the RAPTOR paper keeps the earliest marked stop of
   each route). `boardAndAlightRoute` visits every stop position of the pattern, and until the
