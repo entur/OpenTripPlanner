@@ -102,6 +102,20 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   (expected: a fifth less); the time check shows the calls. The draft is
   `../perf-rig-data/drafts/pattern-ride-pareto-set.md`, with the new files complete in
   `pattern-ride-pareto-set/`.
+- raptor, work: the trip search tries the trip it found last. `TripScheduleBoardSearch` lives for
+  one visit of a route and does 5 searches in it on average (15.4 M boardings in 2.9 M visits),
+  each a binary search over all trips of the pattern: `findFirstBoardingInTripOrder` is 3.1 %
+  of the ops of step20 and `TripPatternForDates.departureTime` 1.6 %. The arrivals at the stops
+  of a route mostly board the same trip or the one next to it, and entry 18 keeps the index of
+  the last trip found. With the departures in trip order the trip to find is the first one that
+  departs late enough, whatever the order of the probes: test the last trip found and the one
+  before it first (two probes when it is the same trip), and search only the half that is left
+  if not. Identical by construction. The alight search is the mirror image.
+- raptor, work, small: `transferToStop` reads every new arrival of the from-stop again for every
+  transfer (an iterator, the arrival time, the round, c1 and a virtual call for c2): 29 M
+  candidates. The arrivals could be read once for a from-stop into arrays of the worker state.
+  The order of the candidates must stay as it is (transfer by transfer): the order they are
+  committed in decides which of two equal arrivals at the destination is kept.
 - raptor, work: reject a candidate when it is found, not when it is committed. `transitToStop`
   and `transferToStop` could ask the set of the stop (`StopArrivalParetoSet.positionOf` of the
   patch of entry 12) before they add a candidate to the `StopArrivalCandidates`: an arrival the
