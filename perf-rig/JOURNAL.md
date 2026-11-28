@@ -854,7 +854,7 @@ What waits for a decision of the user.
 - where: raptor, `MultiCriteriaRoutingStrategy.board`, the new `PatternRideParetoSet` and
   `PatternRideCriteriaComparator`, `PatternRideFactory.rideC2`, `McRangeRaptorConfig`
 - result: `B allocates less (21.8%)` against step25 (2.438 GB to 1.906 GB in a pass; each of
-  the three forks of a build allocates the same to four digits), ops raptor 0.9950 (0.7103
+  the three forks of a build allocates the same to four digits), ops raptor 0.9950 (0.7102
   against base, the product of the steps). Results identical; `accept`: 550 results identical,
   also repeated and on 8 threads, every 4th norway case, and all 9700 OTP tests pass
 - commit: d260a2f54e on perf/raptor-1, build step26
@@ -877,7 +877,7 @@ What waits for a decision of the user.
 ### 27. accepted: a stop arrival that its stop is known to reject is not kept as a candidate
 - where: raptor, `StopArrivalCandidates.addTransitArrival` and `addTransferArrival`,
   `McStopArrivals.isRejected`, `StopArrivalParetoSet.isDominatedByGoodElement`
-- result: ops raptor 0.9657 against step26 (0.6860 against base, the product of the steps),
+- result: ops raptor 0.9657 against step26 (0.6859 against base, the product of the steps),
   results identical; `accept`: 550 results identical, also repeated and on 8 threads, every 4th
   norway case, and all 9708 OTP tests pass
 - commit: 985d751e4a on perf/raptor-1, build step27
