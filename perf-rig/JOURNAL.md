@@ -87,21 +87,6 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
-- raptor, alloc and inline: a pareto set of its own for the pattern rides, as entry 8 made for
-  the stop arrivals. A ride is created for every boarding and then offered to the pareto set of
-  the rides: 15.4 M rides in a pass, of which the set rejects 11.2 M (counted with the ops of the
-  profile of step13: `AbstractPatternRide.<init>` and `ParetoSet.notifyElementRejected`). The
-  rides are a third of the allocated bytes of step18 (0.75 GB of 2.44 GB). And `ParetoSet.add`
-  calls the comparator of the rides without inlining it: the JIT log of step9 has "failed to
-  inline: virtual call" for `ParetoComparator::leftDominanceExist` in `ParetoSet::add` inlined
-  in `MultiCriteriaRoutingStrategy::board` (the profile of the call is shared with the
-  destination arrivals and the paths), and the comparator is a compiled method of its own with
-  1.7 % of the samples of step13. A set that keeps the criteria of the rides (trip sort index,
-  relative c1, c2) in an int array compares them at call sites of its own, and the ride is
-  created when the set accepts it. Identical by construction. Accept on the allocated bytes
-  (expected: a fifth less); the time check shows the calls. The draft is
-  `../perf-rig-data/drafts/pattern-ride-pareto-set.md`, with the new files complete in
-  `pattern-ride-pareto-set/`.
 - raptor, work: the trip search tries the trip it found last. `TripScheduleBoardSearch` lives for
   one visit of a route and does 5 searches in it on average (15.4 M boardings in 2.9 M visits),
   each a binary search over all trips of the pattern: `findFirstBoardingInTripOrder` is 3.1 %
@@ -215,7 +200,23 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+- raptor, alloc and inline: a pareto set of its own for the pattern rides, as entry 8 made for
+  the stop arrivals. A ride is created for every boarding and then offered to the pareto set of
+  the rides: 15.4 M rides in a pass, of which the set rejects 11.2 M (counted with the ops of the
+  profile of step13: `AbstractPatternRide.<init>` and `ParetoSet.notifyElementRejected`). The
+  rides are a third of the allocated bytes of step18 (0.75 GB of 2.44 GB). And `ParetoSet.add`
+  calls the comparator of the rides without inlining it: the JIT log of step9 has "failed to
+  inline: virtual call" for `ParetoComparator::leftDominanceExist` in `ParetoSet::add` inlined
+  in `MultiCriteriaRoutingStrategy::board` (the profile of the call is shared with the
+  destination arrivals and the paths), and the comparator is a compiled method of its own with
+  1.7 % of the samples of step13. A set that keeps the criteria of the rides (trip sort index,
+  relative c1, c2) in an int array compares them at call sites of its own, and the ride is
+  created when the set accepts it. Identical by construction. Accept on the allocated bytes
+  (expected: a fifth less); the time check shows the calls. The draft is
+  `../perf-rig-data/drafts/pattern-ride-pareto-set.md`, with the new files complete in
+  `pattern-ride-pareto-set/`.
+  Tried from 2026-11-28 against `step25`: the working tree has what
+  `../perf-rig-data/drafts/pattern-ride-pareto-set/apply.py` does, and nothing else.
 
 ## Owed
 
