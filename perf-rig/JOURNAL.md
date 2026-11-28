@@ -111,19 +111,6 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
-- raptor, memory (and a little work): the test of a candidate when it is found reads one array
-  for all stops, not the set of the stop. Entry 29: reading the set of a stop for every
-  candidate is what makes step25 slower for the searches below 47 ms. Since step27 that read is
-  made when the candidate is found (`McStopArrivals.isRejected` -> the set object and its
-  `goodElement` fields, 62 M times in a pass), and again at the commit for a third of them.
-  Keep the criteria of the `goodElement` of each stop in one `int[]` of `McStopArrivals`, four
-  values for a stop (the round plus one, so zero is "none"), copied from the set whenever the
-  set rejects an arrival at the commit; `isRejected` then reads the array only, 16 bytes for a
-  stop where a set is an object and two arrays somewhere in the heap. A set with a listener or
-  with the arrived-on-board criterion gives no copy. Still exact: the values were those of an
-  element of the set, and a set only gets better. Fewer ops too (no set, no listener test).
-  Accept on the ops; the time check must show the searches below 47 ms: compare with step27
-  and with step20.
 - raptor, work: the trip search tries the trip it found last. `TripScheduleBoardSearch` lives for
   one visit of a route and does 5 searches in it on average (15.4 M boardings in 2.9 M visits),
   each a binary search over all trips of the pattern: `findFirstBoardingInTripOrder` is 3.1 %
@@ -268,7 +255,21 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+- raptor, memory (and a little work): the test of a candidate when it is found reads one array
+  for all stops, not the set of the stop. Entry 29: reading the set of a stop for every
+  candidate is what makes step25 slower for the searches below 47 ms. Since step27 that read is
+  made when the candidate is found (`McStopArrivals.isRejected` -> the set object and its
+  `goodElement` fields, 62 M times in a pass), and again at the commit for a third of them.
+  Keep the criteria of the `goodElement` of each stop in one `int[]` of `McStopArrivals`, four
+  values for a stop (the round plus one, so zero is "none"), copied from the set whenever the
+  set rejects an arrival at the commit; `isRejected` then reads the array only, 16 bytes for a
+  stop where a set is an object and two arrays somewhere in the heap. A set with a listener or
+  with the arrived-on-board criterion gives no copy. Still exact: the values were those of an
+  element of the set, and a set only gets better. Fewer ops too (no set, no listener test).
+  Accept on the ops; the time check must show the searches below 47 ms: compare with step27
+  and with step20.
+  Tried from 2026-11-28 against `step27`: the working tree has changes in `McStopArrivals`,
+  `StopArrivalParetoSet`, `StopArrivalCandidates` and their tests for it, and nothing else.
 
 ## Owed
 
