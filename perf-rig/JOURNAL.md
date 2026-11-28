@@ -294,7 +294,15 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+raptor, work: `ParetoSet.qualify` asks the comparator once for an element, not twice. It is
+only called by the destination pruning. Two changes, each identical by the transitivity the
+method relies on already: (a) `goodElement` rejects a new value that is not better than it in
+any criterion (the element dominates it or equals it; if the element was dropped, the one that
+dropped it rejects the value too), which is one call where there were two; (b) the loop goes on
+to the next element when the new value is better than the element in a criterion, and asks the
+other direction only when it is not. It no longer returns at an element that the new value
+dominates: then no other element rejects the value, and the loop finds that. After step40 the
+loop is mostly run for the 0.75 M values in a pass that qualify, 25 elements each (entry 39).
 
 ## Owed
 
