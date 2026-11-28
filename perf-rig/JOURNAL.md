@@ -141,25 +141,6 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
-- raptor, work, count first: a candidate that is kept is a hint for its stop. Of the 13 M
-  candidates that are kept in a pass (entry 32: 21.4 M pass the test of step27, and the pruning
-  rejects 8.5 M of them when they are found), the set of the stop rejects 9.4 M at the commit
-  though `goodElement` did not when they were found: another element rejects them, or a
-  candidate that was committed before them in the same round. Many routes arrive at the same
-  stop in a round, and every candidate is compared with the set as it was before the round.
-  The set of a stop could keep the criteria of a candidate that was kept for it, and a later
-  candidate that is not better than that one in time, round or c1, and has the same c2, is
-  dropped when it is found, before the destination pruning is asked. Why the results stay
-  identical: the kept candidate K is committed before a later candidate Q. If K is accepted, K
-  or the element that dropped K rejects Q (the transitivity in
-  `drafts/stop-set-before-destination-pruning.md`); if an element of the set rejects K, it
-  rejects Q; if the destination pruning rejects K at the commit, it rejects Q, because the
-  probe of Q is not better than that of K in any criterion and has the same c2. The same holds
-  in later rounds and iterations: the sets and the destination arrivals only get better, a later
-  round has more transfers and a later iteration an earlier departure. Not for a set with a
-  listener, and not for a set that compares arrived-on-board (there a candidate by transfer
-  does not reject one by transit). Count first, with temporary counters, how many of the kept
-  candidates such a hint catches, and by which rule for replacing it.
 - raptor, work, small: ask the destination pruning for a found candidate only where it pays.
   Step33 asks it for every candidate that passes the test of step27. For a search with many
   destination arrivals and few candidates that they reject, that is more work: `transit-033`
@@ -289,9 +270,14 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-A count for the idea "a candidate that is kept is a hint for its stop" (the first of the list):
-temporary counters are in the tree, applied with `../perf-rig-data/drafts/tools/count_pending_apply.py`.
-They are never committed: `git restore raptor` and delete `PerfCount.java` to go on without them.
+raptor, work: a candidate that is kept is a hint for its stop (counted in entry 37). The set of
+a stop keeps the criteria of the last candidate that was kept for it, the arrival it expects.
+A later candidate that is not better than it in time, round or c1 and has the same c2 is
+dropped when it is found, before the destination pruning is asked. The set is created when the
+first candidate for it is kept. No hint for a set with a listener or with the arrived-on-board
+criterion. The hint is forgotten when the destination pruning rejects a candidate of the stop
+at the commit, and when candidates are dropped without a commit. The design and why the results
+stay identical: `../perf-rig-data/drafts/kept-candidate-is-a-hint.md`.
 
 ## Owed
 
@@ -1173,3 +1159,23 @@ What waits for a decision of the user.
   dear, a fifth of the branch mispredictions (144 M to 117 M in a pass) and a twelfth of the
   cache misses. Which step gives what is not measured; the trip search (step34) is the one
   that removes branches that can not be predicted, and step35 a tenth of the allocated bytes.
+
+### 37. count: what a hint from the candidates that are kept would catch
+- where: raptor, `StopArrivalCandidates` and `McStopArrivals`, temporary counters in the code of
+  step35 (`../perf-rig-data/drafts/tools/count_pending_apply.py`, never committed), one pass of
+  `check --quick --tests none`; the hint was counted, not used, and the results were identical
+- result: `../perf-rig-data/drafts/count-pending-step35.txt`. In a pass 63.2 M candidates are
+  found (34.2 M by transit, 29.0 M by transfer), 22.7 M pass the test of `goodElement`, the
+  destination pruning rejects 9.7 M of those when they are found, and 13.0 M are kept (4.6 M by
+  transit, 8.4 M by transfer). At the commit the set of the stop rejects 7.8 M of the kept ones
+  and the destination pruning 55 357; 5.1 M are accepted.
+- note: the hint of a stop is the criteria of a candidate that was kept for it; a candidate is
+  caught when it is not better than the hint in time, round or c1 and has the same c2. With
+  "the last candidate kept" as the hint, 8.04 M of the 22.7 M candidates are caught before the
+  destination pruning is asked (35 %), and 5.06 M of them would have been kept (39 % of the
+  kept ones, 64 % of what the set rejects at the commit). The other rules catch less: "the one
+  with the earliest time" 7.89 M (4.86 M kept), "the first, until one is not worse in any
+  criterion" 5.19 M (2.68 M), "the one with the lowest cost" 4.44 M (2.42 M). 1.28 M of the
+  8.04 M are for a stop that has no set when the candidate is found. Why so many: the routes of
+  a round arrive at the same stops one after the other, and each candidate is compared with the
+  set as it was before the round, so only an element from an earlier round can reject it.
