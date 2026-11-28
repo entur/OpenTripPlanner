@@ -3,8 +3,9 @@
 Every idea that was tried, accepted or not, and the ideas not tried yet, so no session tries the
 same thing twice. How it is used: "A series of experiments" in the README.
 
-Baseline: build `base` is `perf-rig` 479537253a (on dev-2.x 9dcae85fe9), datasets `oslo` and
-`norway` as in the README.
+Baseline: build `base` is `perf-rig` 361eefe0df (on dev-2.x 9dcae85fe9), datasets `oslo` and
+`norway` as in the README. Until entry 22 it was `perf-rig` 479537253a, which is kept as the builds
+`base-before-fix` and `step20-before-fix` and the records `base-before-fix`.
 
 An entry, numbered in the order the ideas were tried, on any branch:
 
@@ -23,15 +24,19 @@ The idea a session works on is under "Being tried" from before it changes the co
 is written: a session that was interrupted leaves changes behind, and the next one must know whose
 they are.
 
+"Owed" has the accepted steps that all `norway` cases, or the time, are not checked for yet, and
+"For the user" what waits for a decision that is the user's.
+
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
 18 and 20 are accepted; step13 against base is 25.8 % faster for a search and 36 % in total
 time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in total time
-(entry 21). The last build is `step20`.
+(entry 21), both measured before the baselines of the entries 22 and 23. The last build is
+`step20`, frozen again with the fixes of those entries (624603e6b9).
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
-raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 18 came after it, so profile
+raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
 again before trusting a share. A percentage is the share of the time samples, unless it says ops.
 In that profile: the pareto sets of the stop arrivals 17 % (`compareC1Relaxed` 10.0 %,
 `StopArrivalParetoSet.add` 4.8 %), the alighting of the two standard (heuristic) searches 12.7 %,
@@ -41,81 +46,104 @@ entry 16), the alighting of the multi-criteria search 6.7 %, the first reads of 
 7.1 %, the trip search 4.9 %, `ArrivalView.arrivedBy` 2.2 %. A pass over the cases visits 2.9 M
 routes and 110 M stop positions, makes 62 M candidates for stop arrivals and accepts 6.3 M.
 
-What was learnt about choosing: the ops show less than half of the gains (the series is 0.78 in
-ops and 0.64 in time). The two things the ops do not show are calls that the JIT compiler does
-not inline because several uses share one piece of code (entries 8 and 10, found with
+What was learnt about choosing: the ops show less than half of the gains (the series is 0.76 in
+ops and 0.605 in total time). The two things the ops do not show are calls that the JIT compiler
+does not inline because several uses share one piece of code (entries 8 and 10, found with
 `RIG_JAVA_OPTS="-XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining"` and one fork of `bench`:
 look for "failed to inline" in the fork log), and memory (entries 9, 13, 17). A guess about
 memory is worth a benchmark only if the reads it removes can be counted beforehand (entries 14
-and 19 could not, and gave nothing). `accept` checks the oslo cases only; an idea that is not
-identical by construction needs the norway cases too (entry 12).
+and 19 could not, and gave nothing). An idea that passes every oslo case and every OTP test can
+still change a norway result (entry 12): `accept` checks every 4th norway case since entry 22.
+A check of all norway cases can only be trusted since entry 23.
 
-A decision for the owner of the rig, before the two ideas that promise most:
-`GeneralizedCostRelaxFunction.relax` overflows `int` (`value * normalizedRatio`) for a cost above
-21 hours with the ratio 1.10 of the datasets, and above 5.8 hours with 4.0. Fixing it (the product
-in `long`) changes results of long journeys, so it needs a new baseline. Not verified by a run
-that it is what made entry 12 differ; see that entry.
+The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `work` (less work,
+the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
+the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
-- raptor, blocked on that decision: ask the pareto set of the stop before the destination pruning
-  (entry 12, ops 0.9422 against step11). The patch is
-  `../perf-rig-data/drafts/stop-set-before-destination-pruning.patch` (against step11), the
-  design and the argument in `stop-set-before-destination-pruning.md`. It needs `--dataset norway
-  check` besides `accept`.
-- raptor, blocked for the same reason: reject a candidate when it is found, not when it is
-  committed. `transitToStop` and `transferToStop` could ask the set of the stop
-  (`StopArrivalParetoSet.positionOf` of the patch of entry 12) before they add a candidate to the
-  `StopArrivalCandidates`: an arrival the set rejects now is rejected at the commit too, since a
-  set only gets better. Four of five candidates would never be stored, about 3 % of the
-  instructions. It holds only if the dominance is transitive, and not at stops with a listener.
-- raptor, the stop arrival sets, 17 % of the time: `StopArrivalParetoSet.add` is 362 bytecodes,
-  and the JIT compiler does not inline it in the commit loop ("hot method too big" in the log of
-  entry 9), a call with seven arguments for each of 39 M candidates. Most are rejected by
-  `goodElement`: a small method with only that test, calling the rest, would be inlined. No ops
-  change, and a gain of a percent or two that 5 forks do not show in time: look at the
-  instructions of `--counters`, with more forks.
+- raptor, work: ask the pareto set of the stop before the destination pruning (entry 12, ops
+  0.9422 against step11). It was rejected because the norway case `transit-069` differed.
+  With the fix of entry 22 it gives the recorded raptor results for all 539 norway cases,
+  `transit-069` too (the patch on 886ecc2312, record `check-idea12-with-fix`): the overflow was
+  the cause. It is not accepted: try it as a round again.
+  The patch is `../perf-rig-data/drafts/stop-set-before-destination-pruning.patch`; it applies to
+  624603e6b9 as it is. The design and the argument are in
+  `stop-set-before-destination-pruning.md`. Check all norway cases after `accept`, not every 4th.
+- raptor, work: reject a candidate when it is found, not when it is committed. `transitToStop`
+  and `transferToStop` could ask the set of the stop (`StopArrivalParetoSet.positionOf` of the
+  patch of entry 12) before they add a candidate to the `StopArrivalCandidates`: an arrival the
+  set rejects now is rejected at the commit too, since a set only gets better. Four of five
+  candidates would never be stored, about 3 % of the instructions. It holds only if the
+  dominance is transitive, and not at stops with a listener. Check all norway cases.
+- raptor, inline: the stop arrival sets, 17 % of the time. `StopArrivalParetoSet.add` is 362
+  bytecodes, and the JIT compiler does not inline it in the commit loop ("hot method too big" in
+  the log of entry 9), a call with seven arguments for each of 39 M candidates. Most are rejected
+  by `goodElement`: a small method with only that test, calling the rest, would be inlined. No
+  ops change, and a gain of a percent or two that 5 forks do not show in time.
 - raptor, memory: the sets of the stops are an object and two arrays for each stop, somewhere in
   the heap; every candidate that reaches a set reads it. One `int[]` for all stops with a fixed
   block for each (the size, the criteria of `goodElement` and of the first elements), and the
   objects only for what does not fit, would make it one cache line for a stop. A rewrite of
   `StopArrivalParetoSet` and `McStopArrivals`; not designed. The oslo arrays would be 1 MB for a
   search, the norway ones 7 MB.
-- raptor, `MultiCriteriaRoutingStrategy.board`: `prevArrival.arrivedBy(ACCESS)` is an interface
-  call that is not inlined (2.2 %, 13 M boardings). Only an access arrival has no previous
-  arrival, so `prevArrival.previous() == null && prevArrival.arrivedBy(ACCESS)` asks the same and
-  makes the call for access arrivals only. Ops 0.07 % less: too small for the ops rule and for
-  the time of 5 forks.
-- raptor, memory: `TransitGroupPriorityRideFactory.createPatternRide` is a third of the allocated
+- raptor, inline, small: `MultiCriteriaRoutingStrategy.board`: `prevArrival.arrivedBy(ACCESS)` is
+  an interface call that is not inlined (2.2 %, 13 M boardings). Only an access arrival has no
+  previous arrival, so `prevArrival.previous() == null && prevArrival.arrivedBy(ACCESS)` asks the
+  same and makes the call for access arrivals only. Ops 0.07 % less.
+- raptor, alloc: `TransitGroupPriorityRideFactory.createPatternRide` is a third of the allocated
   bytes of step18 (0.75 GB of 2.44 GB in a pass): a ride is created for every boarding and then
   offered to the pareto set of the rides, which keeps a few. Create it when the set accepts it,
   as for the stop arrivals (entry 9): the criteria of a ride are the trip sort index, the
   relative c1 and c2. Needs a set that compares values, as entry 8, for the two ride comparators.
-- raptor, the destination pruning: the comparator of the destination arrivals is one of 18
-  lambdas (`DestinationArrivalParetoSetComparators`), a class of its own for each configuration.
-  A JVM that serves several configurations (depart after and arrive by, with and without transit
-  group priority) has several of them at the call sites of `ParetoSet.qualify`, and the JIT
-  compiler inlines none if no one has 90 % of the calls. One comparator class with the
-  configuration in fields has no such limit; it is a rewrite of the 18 lambdas into one method,
-  to be checked with `DestinationArrivalParetoSetComparatorsTest`. The cases of the rig are 96 %
-  one configuration, so the rig shows no gain of it; it is for production.
-- raptor, the standard (heuristic) searches, a fifth of the time: their alighting is 12.7 % with
-  0.4 % of the ops. They visit every route that can be reached once in a round, and for every
-  stop read the trip time and `BestTimes` (two `int[]` of all stops). Nothing is designed; ask
-  first what of the two searches the multi-criteria search uses, and if a search can stop early.
-- raptor, `StdTransferEarlyPruning.updateArrival`: `IntIntHashMap.getOrDefault` for every
+- raptor, inline: the destination pruning. The comparator of the destination arrivals is one of
+  18 lambdas (`DestinationArrivalParetoSetComparators`), a class of its own for each
+  configuration. A JVM that serves several configurations (depart after and arrive by, with and
+  without transit group priority) has several of them at the call sites of `ParetoSet.qualify`,
+  and the JIT compiler inlines none if no one has 90 % of the calls. One comparator class with
+  the configuration in fields has no such limit; it is a rewrite of the 18 lambdas into one
+  method, to be checked with `DestinationArrivalParetoSetComparatorsTest`. The cases of the rig
+  are 96 % one configuration, so the rig shows no gain of it; it is for production.
+- raptor, not designed: the standard (heuristic) searches, a fifth of the time. Their alighting
+  is 12.7 % with 0.4 % of the ops. They visit every route that can be reached once in a round,
+  and for every stop read the trip time and `BestTimes` (two `int[]` of all stops). Ask first
+  what of the two searches the multi-criteria search uses, and if a search can stop early.
+- raptor, memory: `StdTransferEarlyPruning.updateArrival`: `IntIntHashMap.getOrDefault` for every
   improved arrival of the standard searches, 1.8 %. A `BitSet` of the egress stops answers "not
   an egress stop" first. More ops (`BitSet.get` is 28 bytecodes with its assertions).
-- raptor, memory: `RaptorRoutingRequestTransitData.routeIndexIterator` allocates a `BitSet` of all
-  patterns in every round (1.4 %), and `patternStopIterator` an iterator for every route visit.
-- raptor, memory (`needs time`): arrival and departure times of a trip interleaved in one array
-  of `TripPatternForDates`, so the departure the trip search finds is in the cache line of the
+- raptor, alloc, small: `RaptorRoutingRequestTransitData.routeIndexIterator` allocates a `BitSet`
+  of all patterns in every round (1.4 %), and `patternStopIterator` an iterator for every route
+  visit. The object may be shared between threads: look at that first.
+- raptor, memory: arrival and departure times of a trip interleaved in one array of
+  `TripPatternForDates`, so the departure the trip search finds is in the cache line of the
   arrivals the ride reads next. At most one cache line for a boarding.
-- raptor, `StopArrivalCandidates.clear` fills the object arrays with `null` (`Arrays.fill`, 1.0 %).
-  Without it the list would keep rides and arrivals of the round before reachable until the next
-  round overwrites them, and until the end of the search at most; not tried because of that.
+- raptor, not tried: `StopArrivalCandidates.clear` fills the object arrays with `null`
+  (`Arrays.fill`, 1.0 %). Without it the list would keep rides and arrivals of the round before
+  reachable until the next round overwrites them, and until the end of the search at most.
 
 ## Being tried
 
 Nothing.
+
+## Owed
+
+The accepted steps that a check is owed for ("The checks that are owed" in the skill).
+
+- all `norway` cases: step20 (624603e6b9), 216 of the 539 cases. The check was stopped at 323
+  cases, and goes on with the rest: `python perf-rig/rig.py --dataset norway check --build step20
+  --tests none --name check-step20 --resume`. It needs 16 GB of free memory; on 2026-11-28 15 GB
+  was free, and `lsass` of Windows held 5.9 GB, which a restart of Windows gives back. The steps
+  themselves are checked for all 539 cases (entries 22 and 24); what is owed is the last build.
+- the time: none. Step20 against base is entry 21. The fixes of the entries 22 and 23 came after
+  it; what the first costs is in its entry.
+
+## For the user
+
+What waits for a decision of the user.
+
+Nothing waits. Seen and not looked into: OTP logs "Cost mismatch" when the cost of a path that
+the mapper calculates is not the cost of the search (`DestinationArrivalPaths`). The logs of the
+baseline have it 45 times for the oslo cases and 85 times for norway, and in the oslo log the
+difference is 600 or 675 cost-seconds every time. The warning is written once a second at most,
+so there are more. It is in `base`, not in the steps of the series.
 
 ## Tried
 
@@ -560,3 +588,96 @@ Nothing.
   cache misses (0.449 to 0.335 of those of base). The searches that gained least are
   `relax-priority-005` (0.92) and the arrive-by searches (0.82); the paging searches gained most
   (0.47 to 0.53).
+
+### 22. baseline: the relaxed generalized cost is calculated with a long product
+- where: raptor, `GeneralizedCostRelaxFunction.relax`
+- what was wrong: `(value * normalizedRatio) / 256 + slack` in `int`. With the 1.10 of the
+  datasets the product passes 2^31 for a cost above 7 615 190 (21.2 hours of generalized cost),
+  and the relaxed cost was negative: the new unit test `relaxHighCost` got -5 689 591 where
+  11 087 625 is right. An arrival that expensive was never beaten on cost by one with a better
+  transit group priority, also not by a cheaper one. Such costs are common: 220 of the 4 849
+  paths of the old norway record are above the limit (in 85 searches), and 44 of the 6 070 oslo
+  paths (in 17).
+- result: `rig.py diff base-before-fix base`. oslo: no result changes (550 results). norway: 74
+  of 596 raptor results change, and 13 of 596 api and routing results. Raptor returns 5 133
+  paths for the norway cases, not 4 849: 333 that it did not return and 49 fewer; 69 searches
+  get more paths, 3 fewer. An example, `transit-004`: 13 paths, not 6, and the cheapest costs
+  4 389 827, not 6 205 239. Its response has no itinerary on the first page now, where it had
+  one (a guess, not checked: the cheaper paths depart after the search window of the page, and
+  an itinerary filter removes the expensive one because of them; the case with
+  `itineraryFilters: {debug: listAll}` would show it).
+- commit: 886ecc2312 on perf/raptor-1 and 5f6dd988ca on perf-rig. Build `base` is `perf-rig`
+  5f6dd988ca, recorded for oslo and norway with `--repeat --threads 8`: no difference between
+  the runs.
+- note: the user decided it on 2026-11-28. Build `step20` was frozen again at 886ecc2312, with
+  the fix. `accept` passed there: 550 oslo results identical, also repeated and on 8 threads,
+  every 4th norway case, all 9 690 OTP tests (the 9 671 of the old baseline and 19 new ones).
+  All 539 norway cases are identical too, also repeated and on 8 threads. Without the fix, build
+  `step20-before-fix` gives the old record for all 539 norway cases: the check that entry 12
+  could not finish is done for every step of the series.
+  The fix costs no work: ops raptor 1.00001 for build `step20` (886ecc2312) against
+  `step20-before-fix`, 134 searches, no mismatch. Its time is not measured.
+  The relaxed cost still does not fit in an `int` above 2^31, which is a cost of 1 490 hours
+  with a ratio of 4: not changed.
+
+### 23. baseline: the routing errors of a request are kept in insertion order
+- where: `RoutingResult.errors` (application), a change for the rig like the other ones for
+  determinism in the README
+- what was wrong: the errors were a `HashSet`, returned with `Set.copyOf`: two errors came in one
+  order or the other from one JVM run to the next. One recorded result has two errors: the norway
+  case `transit-modes-014`, whose origin and destination are outside the graph
+  (`LOCATION_NOT_FOUND` for both). Found when all norway cases were run with the patch of
+  entry 12: its api and routing results differed, and it makes no raptor call. The four runs of
+  all norway cases before that one had given the recorded order, so a check of all norway cases
+  failed by chance, in one run of five so far.
+- result: `rig.py diff` of the records before and after: oslo identical (550 results); norway:
+  only `transit-modes-014`, its two errors in the order they are added (origin, destination).
+- commit: 624603e6b9 on perf/raptor-1 and 361eefe0df on perf-rig. Build `base` is `perf-rig`
+  361eefe0df, recorded for oslo and norway with `--repeat --threads 8`: no difference between
+  the runs.
+- note: build `step20` is frozen again at 624603e6b9. `accept` passed there: 550 oslo results
+  identical, also repeated and on 8 threads, every 4th norway case, all 9 690 OTP tests. The check
+  of all norway cases was stopped by the session at 323 of 539 cases, the machine was low on
+  memory. The 323 are identical (`rig.py --dataset norway diff base check-step20`), with
+  `transit-modes-014` among them; the 216 that are left are under "Owed". The code without this
+  change gave the record of entry 22 for all 539.
+
+### 24. check: the steps 1 to 20 for regressions
+- where: raptor, the 12 steps of `perf/raptor-1`, on 2026-11-28 after the series
+- result: nothing found. What was checked:
+  - all norway cases. Without the fixes (build `step20-before-fix`): the old record for all 539
+    cases. With the fix of entry 22 (886ecc2312): the record for all 539, also repeated and on 8
+    threads.
+  - what the oslo cases execute of the code the series changed (`rig.py coverage`, all cases):
+    all of it but three scanning methods of the trip search, the comparator of c1 and c2 without
+    a relaxed cost (`ofCompareC1AndC2`), `createDestArrivalPathsStdSearch`, and accessors of the
+    tests. The scanning methods run for a pattern whose times are not in trip order, and for the
+    bounded search of a forward standard search: no oslo case has either.
+  - the scanning methods, with `departuresInTripOrder()` and `arrivalsInTripOrder()` of
+    `TripPatternForDates` returning false for the run, so every unbounded search scans: 550 oslo
+    results identical.
+  - `rig.py mutate`, 16 bugs in the executed code of the 13 files the series changed, all oslo
+    cases: 12 found. Two of the others are in lines of upstream that the series did not change
+    (`DestinationArrivalParetoSetComparators:92`, the comparator of a configuration no case
+    uses; `TripScheduleAlightSearch:201`), and two can not change a result
+    (`TripPatternForDates:157`: a pattern with two equal times is scanned;
+    `StopArrivalParetoSet:371`: the shortcut then also rejects an arrival that is equal to
+    `goodElement`, which the loop rejects too).
+  - a bug at the bound of each new binary search: `>=` to `>` in `findFirstBoardingInTripOrder`
+    changes 102 of 550 api results; `<=` to `<` in `findLastAlightingInTripOrder` changes none.
+    Every search of the cases runs forward (497 of 497 raptor calls of the oslo record are
+    `Mc-DP`), so the alight search runs in the reverse heuristic search only, and the cases do
+    not check its bound. The unit tests do
+    (`TripScheduleAlightSearchTest.findLastTripWithTheMinimumPossibleSlack`).
+  - a random test, not kept: the binary search against the scan for 4 000 timetables in trip
+    order (3 485 with equal times), every time and stop, both directions: 7 729 420 searches, the
+    same trip in each.
+  - the OTP tests on the branches without the rig (below): `backup/raptor-perf` 9 689 tests, 2
+    failing, the two config loader tests that fail on Windows without the fix of e0abef8d2b;
+    `backup/raptor-perf-and-fixes` 9 690 tests, none failing.
+- note: the steps as they could go upstream are two branches off dev-2.x 9dcae85fe9, without the
+  rig, the changes for determinism and the bindings for the rig: `backup/raptor-perf`
+  (1a352817e7), the 12 steps as `perf:` commits, and `backup/raptor-perf-and-fixes` (e31a636d9e),
+  with two `fix:` commits on top: the config loader tests on Windows, and the relaxed cost of
+  entry 22. The rig can not check them as they are: a result of OTP without the changes for
+  determinism is not the same in every run.
