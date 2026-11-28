@@ -43,6 +43,8 @@ UNEVEN_FORKS = 1.15
 # share of the best speed measured on the machine, but not longer than COOL_WAIT seconds.
 COOL_ENOUGH = 0.95
 COOL_WAIT = 25 * 60
+# A machine this far below its best speed is not hot: it saves power, or something else is wrong
+SLOW_MACHINE = 0.8
 COOL_POLL = 30
 SPEED_LOOP = 3_000_000
 # What a JVM uses besides its heap: classes, compiled code and what the collector keeps
@@ -2361,11 +2363,12 @@ def on_mains_power():
     return status.acLine == 1
 
 
-def preflight_checks(administrator, mains, free, disk_free, heaps):
+def preflight_checks(administrator, mains, free, disk_free, heaps, speed=None):
     """
     The (ok, text) of each thing a night of work needs. heaps: the heap of each dataset that has a
-    baseline; disk_free: the free bytes of the data directory. A value that is not known (None) is
-    not checked.
+    baseline; disk_free: the free bytes of the data directory; speed: how fast a core runs, as a
+    share of the best speed measured on the machine. A value that is not known (None) is not
+    checked.
     """
     gb = 1 << 30
     checks = []
@@ -2386,17 +2389,26 @@ def preflight_checks(administrator, mains, free, disk_free, heaps):
     low = disk_free < 20 * gb
     checks.append((not low, f"disk: {disk_free / gb:.0f} GB free in the data directory"
                    + (": a build is 0.3 GB and a benchmark with counters writes traces. Make room" if low else "")))
+    if speed is not None:
+        slow = speed < SLOW_MACHINE
+        checks.append((not slow, f"speed: a core runs at {speed:.0%} of the best speed measured on this machine"
+                       + (": is a power-saving mode on? A time benchmark waits for "
+                          f"{COOL_ENOUGH:.0%}, {COOL_WAIT // 60} min each time" if slow else "")))
     return checks
 
 
 def cmd_preflight(args):
     """
     Check what a night of work needs from the machine and only its user can give, so it is said
-    while the user is still there: exit code 1 if something is missing.
+    while the user is still there: exit code 1 if something is missing. The speed of a core is
+    measured as a time benchmark measures it, on the same processors: the machine has not built
+    anything yet, so this is the speed the benchmarks of the night wait for.
     """
     heaps = {d: dataset_settings(d).get("heap", "6g") for d in baseline_datasets()}
     DATA.mkdir(parents=True, exist_ok=True)
-    checks = preflight_checks(is_administrator(), on_mains_power(), free_memory(), shutil.disk_usage(DATA).free, heaps)
+    speed = relative_speed(speed_key(pin_to_cpus("fast")))
+    checks = preflight_checks(is_administrator(), on_mains_power(), free_memory(), shutil.disk_usage(DATA).free, heaps,
+                              speed)
     for ok, text in checks:
         print(("OK      " if ok else "NOT OK  ") + text)
     sys.exit(0 if all(ok for ok, _ in checks) else 1)
@@ -2518,7 +2530,7 @@ def main():
     s.set_defaults(func=cmd_accept)
 
     s = sub.add_parser("preflight", help="what a night of work needs from the machine: administrator rights, "
-                                         "mains power, memory, disk")
+                                         "mains power, memory, disk, and its speed")
     s.set_defaults(func=cmd_preflight)
 
     s = sub.add_parser("journal", help="commit perf-rig/JOURNAL.md on this branch and on branch 'perf-rig'")

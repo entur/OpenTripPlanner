@@ -291,6 +291,14 @@ class PreflightTest(unittest.TestCase):
         checks = self.checks(administrator=None, mains=None, free=None)
         self.assertEqual([(True, "disk: 100 GB free in the data directory")], checks)
 
+    def test_a_machine_that_is_warm_is_in_order_and_one_that_saves_power_is_not(self):
+        check = lambda speed: rig.preflight_checks(None, None, None, 100 * self.GB, {}, speed)[-1]
+        self.assertEqual((True, "speed: a core runs at 90% of the best speed measured on this machine"), check(0.9))
+        ok, text = check(0.6)
+        self.assertFalse(ok)
+        self.assertIn("a core runs at 60%", text)
+        self.assertIn("power-saving mode", text)
+
 
 class CounterVerdictTest(unittest.TestCase):
     def test_less_and_more_only_when_the_whole_interval_says_so(self):

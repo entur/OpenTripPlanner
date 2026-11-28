@@ -242,7 +242,9 @@ goes in `<dataset>.extra.json` (rule 4).
   again. `rig.py diff base <a stopped record>` compares the cases it had done.
 - `rig.py preflight`: what a night of work needs from the machine and only its user can give:
   administrator rights (the CPU counters), mains power, free memory for the heap of each dataset
-  with a baseline, and disk. Exit code 1 if something is missing.
+  with a baseline, and disk. Exit code 1 if something is missing. It also measures the speed of a
+  core, before anything was built: the speed the time benchmarks of the night wait for. A machine
+  below 80 % of its best speed is in a power-saving mode, or something else is wrong.
 - Windows does not go to sleep while a rig command runs (but it does when the lid is closed).
 - `rig.py mutate FILE... [--count N]`: needs `coverage [--quick]` first, and checks each bug with
   the same cases. "found: the run fails" is a bug that makes a request fail.

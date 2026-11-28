@@ -36,12 +36,13 @@ can give is checked before anything else, and said in the first message:
    processes this session runs in (the parents of your shell), the security software, or Windows
    itself.
 2. `python perf-rig/rig.py preflight`: administrator rights, mains power, memory for each
-   dataset, disk. For each `NOT OK`, tell the user at once what to do, and what the night loses
-   without it:
+   dataset, disk, and the speed of a core. For each `NOT OK`, tell the user at once what to do,
+   and what the night loses without it:
    - no administrator rights: no CPU counters (`--counters` is left out), so no idea about
      inlining can be accepted;
    - no memory for `norway`: `accept` stops at the norway cases, so nothing can be accepted;
-   - on the battery: the times mean nothing, and the laptop shuts down.
+   - on the battery, or a core far below its best speed (a power-saving mode): the times mean
+     nothing, and on the battery the laptop shuts down.
 
 Then go on with what works. Do not wait for an answer.
 
