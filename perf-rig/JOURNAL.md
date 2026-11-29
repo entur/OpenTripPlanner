@@ -30,15 +30,17 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26, 27, 33, 34, 35, 38, 40, 41 and 44 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26, 27, 33, 34, 35, 38, 40 and 41 are accepted (30 and 44 were, and are reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step44` (2c214dc70d); the branch has step30 and its revert before step33. Step27 against step20 is 5.2 % less total time (entry 28), step35 against
-step27 is 8.1 % faster for a search and 9.9 % less total time (entry 36), and step44 against
-step35 is 6.0 % faster for a search and 9.5 % less total time (entry 45): the three together are
-22.7 % less total time than step20, and with entry 21 the total time of the 134 searches is
-0.47 of that of base (the product of four benchmarks). Step44 alone gives no time: fewer
-instructions, more cache misses (entry 45).
+build is `step41` (c6a4030c15); the branch has step30 and its revert before step33, and step44
+and its revert (e01580fa16) after step41, so its sources are those of step41. Step27 against
+step20 is 5.2 % less total time (entry 28), step35 against step27 is 8.1 % faster for a search
+and 9.9 % less total time (entry 36), and step44 against step35 is 6.0 % faster for a search
+and 9.5 % less total time (entry 45), all of which is of the steps 38, 40 and 41: step44 alone
+gives no time (entries 45 and 46). The three together are 22.7 % less total time than step20,
+and with entry 21 the total time of the 134 searches is 0.47 of that of base (the product of
+four benchmarks).
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -60,6 +62,18 @@ memory is worth a benchmark only if the reads it removes can be counted beforeha
 and 19 could not, and gave nothing). An idea that passes every oslo case and every OTP test can
 still change a norway result (entry 12): `accept` checks every 4th norway case since entry 22.
 A check of all norway cases can only be trusted since entry 23.
+
+What the silent rides taught (entries 43 to 46, 2026-11-29): instructions that are saved are not
+all worth the same. The candidates that step44 no longer made were the cheap ones (a tight
+loop, each rejected by four comparisons that the processor predicts), and what it added was
+dear for its number of instructions: a lookup for every ride with a branch on what it finds,
+which the processor can not predict. 4.3 % fewer instructions gave no time. The count of the
+cache misses did not say where the cost was: it was 6 to 11 % more in every form that was
+tried, whatever was done to the memory (smaller, kept together, read less often, hardly
+allocated), so it does not come from the reads of that memory; a guess, not measured, is that
+loads on a mispredicted path are counted too. Before an idea adds a lookup or a branch for
+every ride, boarding or candidate, estimate the cycles and not the instructions, and try the
+time before the tests are written.
 
 How to read a profile, found 2026-11-28 in the second session: the method and line that the
 report gives for a time sample is the debug information nearest to the instruction, and that can
@@ -252,41 +266,20 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, an experiment on the time, to find what step44 costs: the table of the scanned rides
-with 2^11 entries (49 kB) where step44 has 2^14 (393 kB). One line differs from step44 in the
-tree (`N_ENTRIES` of `ScannedPatternRides`); it is not an idea to accept, the table catches far
-less at that size.
-Step44 saves 4.3 % of the instructions and no time, with 9.5 % more cache misses (entry 45).
-Three guesses about what misses were tried against step41, five forks each, and all were
-wrong; each is a draft with its report, none is in the tree:
-(1) the rides of a pattern kept together in a block of 12 rides, in the order the patterns got
-their first ride (`../perf-rig-data/drafts/scanned-rides-one-block/`): cache misses 1.0934
-(1.0445 to 1.1446), branch mispredictions 1.19 (the scan of the block), cycles 1.0371 (`B
-more`), instructions 0.9692, time 1.015 (0.993 to 1.038);
-(2) the table of step44, with a bit for each stop that has a listener, so `hasArrivalListener`
-does not read the set of the stop (`drafts/stops-with-listener-bits/`): cache misses 1.0876
-(1.0521 to 1.1243), cycles 0.9941, instructions 0.9644, time 1.006 (0.991 to 1.020);
-(3) the table of step44, with 2^18 bits beside it that tell that a ride was never added, so
-the table is not read for it, which is 71 % of the reads (`drafts/scanned-rides-bit-filter/`):
-cache misses 1.1143 (1.0772 to 1.1526), cycles 1.0044, instructions 0.9617, time 1.003 (0.985
-to 1.021).
-So the misses are not where the table is read. What the four have in common besides the
-silent rides themselves: each allocates about 400 kB for a search (allocated bytes 1.034 to
-1.037). If the small table has the misses too, they come from not scanning the silent rides,
-by a way not understood, and step44 is taken out; if it has not, the size of the table is the
-cost.
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: none. Build `step44` (2c214dc70d) gives the record for all 539 cases
-  (record `check-step44`, 2026-11-29), and so did the steps 41, 35, 33, 27 and 25.
-- the time: none. Step44 against step35 and step44 against step41 are entry 45, the steps 38 to
-  41 against step35 with a warning entry 42, step35 against step27 entry 36, step27 against
-  step20 entry 28, the steps 25 and 27 alone entry 29, step30 against step27 entry 31, and
-  step20 against base entry 21. The fixes of the entries 22 and 23 came after entry 21; what
-  the first costs is in its entry.
+- all `norway` cases: none. Build `step41` (c6a4030c15) gives the record for all 539 cases
+  (record `check-step41`, 2026-11-29), and so did the steps 44, 35, 33, 27 and 25.
+- the time: none. Step44 against step35 and step44 against step41 are entry 45: the first is
+  6.0 % faster and the second no difference, so the steps 38, 40 and 41 are what is faster
+  (a benchmark of step41 against step35 itself is entry 42, with a warning: 0.935). Step35
+  against step27 is entry 36, step27 against step20 entry 28, the steps 25 and 27 alone entry
+  29, step30 against step27 entry 31, and step20 against base entry 21. The fixes of the
+  entries 22 and 23 came after entry 21; what the first costs is in its entry.
 
 ## For the user
 
@@ -1424,3 +1417,47 @@ What waits for a decision of the user.
   in entry 44. The idea being tried next keeps the rides of a visit together. The steps 38, 40
   and 41 are the 6 % (the report with the warning of entry 42 had 0.935 for them, and cache
   misses 0.956).
+
+### 46. time check: step44 in four more forms against step41: no time in any, and step44 is reverted
+- where: raptor, the silent rides of step44 (entry 44), each form frozen as `try46` and run with
+  `bench --quick --levels raptor --forks 5 --counters --baseline step41 --candidate try46`
+  (04:32 to 06:00); no warning in any report
+- result, B/A against step41 (99 % interval), with step44 itself from entry 45:
+
+  | form | time | instructions | cache misses | cycles | branch mispredictions | allocated |
+  |---|---|---|---|---|---|---|
+  | step44: a table of 2^14 rides, read at the hash of each ride | 1.005 (0.975 to 1.035) | 0.9568 | 1.0953 | 1.0030 | 1.0138 | 1.034 |
+  | the rides of a pattern together in a block of 12, the blocks in the order the patterns got their first ride | 1.015 (0.993 to 1.038) | 0.9692 | 1.0934 | 1.0371, `B more` | 1.1907 | 1.036 |
+  | step44, and a bit for each stop with a listener | 1.006 (0.991 to 1.020) | 0.9644 | 1.0876 | 0.9941 | 1.0140 | 1.035 |
+  | step44, and 2^18 bits that tell that a ride was never added, so the table is not read for it | 1.003 (0.985 to 1.021) | 0.9617 | 1.1143 | 1.0044 | 1.0312 | 1.037 |
+  | step44 with a table of 2^11 rides (49 kB) | 0.993 (0.973 to 1.013) | 0.9861 | 1.0582 | 1.0053 | 1.0151 | 1.004 |
+
+  The time and the cycles show no significant difference in any form but the second, where the
+  cycles are more. The instructions are `B less` and the cache misses `B more` in every one.
+- commit: e01580fa16 reverts 2c214dc70d on perf/raptor-1; the sources are those of step41 again
+  (`git diff c6a4030c15 e01580fa16 -- raptor application` is empty), and the last build is step41
+- note: step44 was accepted on the ops (0.9740) and passed every test; it is taken out because
+  it gives no time in five benchmarks and costs a table of 393 kB for a search, 3.4 % more
+  allocated bytes and 250 lines in the routing strategy, as step30 was taken out in entry 31.
+  The forms are drafts with their reports: `../perf-rig-data/drafts/silent-rides.md` and
+  `silent-rides/` (step44 and the sizes of its table), `scanned-rides-one-block/`,
+  `stops-with-listener-bits/`, `scanned-rides-bit-filter/`. Each was a guess about where the
+  cache misses came from, and each was wrong: not the place of the rides in memory (the second
+  form), not the read of the stop's set for its listener (the third), not the number of reads
+  of the table (the fourth reads it for 29 % of the rides and has the most misses), not the
+  bytes allocated (the fifth allocates 0.4 % more and has 5.8 % more misses). What is left in
+  common is the silent rides themselves: a lookup and a branch for every ride that is added
+  (4.3 M in a pass), a tag to test for every ride at every stop where a silent ride is on
+  board, and 14 M candidates that are not made. Why that gives more cache misses is not
+  understood. A guess that was not measured: the branch on the tag of a ride is one the
+  processor can not predict (the mispredictions are 1.4 to 3.1 % more where the block is not
+  scanned), and the loads it starts on the wrong path, for the timetable of a ride that is
+  silent and so not in the cache, are counted as misses.
+  Why there is no time: the candidates of a silent ride are the cheapest of all (11.4 M of the
+  15 M that a full memory silences are rejected by the four comparisons with the expected
+  arrival of step38, in a loop the processor predicts well), so 4.3 % of the instructions are
+  less than 4.3 % of the cycles, and the lookup for each ride and the mispredictions cost what
+  is left. It was worth more before step38: this idea and step38 remove the same work.
+  The rule of entry 43 that silences more (a board position that is not higher) is not exact;
+  no form of this idea is left to try unless the memory of a ride can be found without a
+  lookup of its own.
