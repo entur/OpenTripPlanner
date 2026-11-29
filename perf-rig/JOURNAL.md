@@ -256,7 +256,11 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+raptor, a count for the idea "the routes without boarding are all forgotten when one access
+arrival differs" (what is left of round 1 after step49): temporary counters in the working
+tree, `../perf-rig-data/drafts/tools/count_round1_step49_apply.py`. They are never committed:
+undo with `git restore raptor` and delete
+`raptor/router/src/main/java/org/opentripplanner/raptor/rangeraptor/multicriteria/arrivals/PerfCount.java`.
 
 ## Owed
 
