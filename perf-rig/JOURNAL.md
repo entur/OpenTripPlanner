@@ -252,24 +252,29 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, memory, `needs time`: a bit tells that a ride was never remembered, so the table of the
-scanned rides (step44) is only read when it may have the ride. Step44 saves 4.3 % of the
-instructions and no time, with 9.5 % more cache misses (entry 45). Two guesses about what
-misses were tried on the time against step41 and were wrong, each a draft that is not in the
-tree: (1) the rides of a pattern kept together in a block of 12 rides, in the order the
-patterns got their first ride (`../perf-rig-data/drafts/scanned-rides-one-block/`): cache
-misses 1.0934 (1.0445 to 1.1446), branch mispredictions 1.19 (the scan of the block), cycles
-1.0371 (`B more`), instructions 0.9692, time 1.015 (0.993 to 1.038); (2) the table of step44,
-with a bit for each stop that has a listener, so `hasArrivalListener` does not read the set of
-the stop (`drafts/stops-with-listener-bits/`): cache misses 1.0876 (1.0521 to 1.1243), cycles
-0.9941 (0.9776 to 1.0109), instructions 0.9644, time 1.006 (0.991 to 1.020). What all three
-have is one read of the memory for every ride that is added to a ride set, 4.3 M in a pass,
-and by then an iteration of the search has passed since the place was read last: a guess that
-fits the 6.5 M more misses in a pass, not measured apart. 71 % of those reads find nothing. In
-the tree now, on the code of step44: 2^18 bits (32 kB) beside the table, one for a hash of the
-ride; a ride whose bit is not set was never added, and the table is not read for it. To be
-accepted on the cycles or the time against step41; if they are not less, step44 is taken out:
-it then costs a table and 250 lines for no time.
+raptor, an experiment on the time, to find what step44 costs: the table of the scanned rides
+with 2^11 entries (49 kB) where step44 has 2^14 (393 kB). One line differs from step44 in the
+tree (`N_ENTRIES` of `ScannedPatternRides`); it is not an idea to accept, the table catches far
+less at that size.
+Step44 saves 4.3 % of the instructions and no time, with 9.5 % more cache misses (entry 45).
+Three guesses about what misses were tried against step41, five forks each, and all were
+wrong; each is a draft with its report, none is in the tree:
+(1) the rides of a pattern kept together in a block of 12 rides, in the order the patterns got
+their first ride (`../perf-rig-data/drafts/scanned-rides-one-block/`): cache misses 1.0934
+(1.0445 to 1.1446), branch mispredictions 1.19 (the scan of the block), cycles 1.0371 (`B
+more`), instructions 0.9692, time 1.015 (0.993 to 1.038);
+(2) the table of step44, with a bit for each stop that has a listener, so `hasArrivalListener`
+does not read the set of the stop (`drafts/stops-with-listener-bits/`): cache misses 1.0876
+(1.0521 to 1.1243), cycles 0.9941, instructions 0.9644, time 1.006 (0.991 to 1.020);
+(3) the table of step44, with 2^18 bits beside it that tell that a ride was never added, so
+the table is not read for it, which is 71 % of the reads (`drafts/scanned-rides-bit-filter/`):
+cache misses 1.1143 (1.0772 to 1.1526), cycles 1.0044, instructions 0.9617, time 1.003 (0.985
+to 1.021).
+So the misses are not where the table is read. What the four have in common besides the
+silent rides themselves: each allocates about 400 kB for a search (allocated bytes 1.034 to
+1.037). If the small table has the misses too, they come from not scanning the silent rides,
+by a way not understood, and step44 is taken out; if it has not, the size of the table is the
+cost.
 
 ## Owed
 
