@@ -17,6 +17,8 @@ import org.opentripplanner.raptor.util.paretoset.ParetoSetEventListener;
  * asked with the criteria of a ride, before the ride is created: {@link #positionOf} tells if the
  * ride is pareto-optimal, and {@link #addAt} adds it. The set keeps a copy of the criteria of each
  * element in one array, and compares a new ride with the copies.
+ * <p>
+ * A ride is added with a tag, a value that is kept with the ride. The set does not use it.
  *
  * @param <R> The type of the rides.
  */
@@ -40,6 +42,9 @@ public final class PatternRideParetoSet<R extends AbstractPatternRide<?>> {
 
   /** The criteria of element {@code i} start at index {@code i * N_CRITERIA}. */
   private int[] criteria = new int[INITIAL_CAPACITY * N_CRITERIA];
+
+  /** The tag of each element. */
+  private int[] tags = new int[INITIAL_CAPACITY];
 
   private int size = 0;
 
@@ -79,6 +84,11 @@ public final class PatternRideParetoSet<R extends AbstractPatternRide<?>> {
     return elements[index];
   }
 
+  /** The tag the element at the given index was added with, see {@link #addAt}. */
+  public int tag(int index) {
+    return tags[index];
+  }
+
   public Stream<R> stream() {
     return Arrays.stream(elements, 0, size);
   }
@@ -97,8 +107,8 @@ public final class PatternRideParetoSet<R extends AbstractPatternRide<?>> {
   }
 
   /**
-   * Add the ride if it is pareto-optimal, and drop the elements it dominates. The listener is
-   * notified if the ride is rejected.
+   * Add the ride if it is pareto-optimal, with the tag zero, and drop the elements it dominates.
+   * The listener is notified if the ride is rejected.
    *
    * @return {@code true} if the ride is added.
    */
@@ -109,7 +119,7 @@ public final class PatternRideParetoSet<R extends AbstractPatternRide<?>> {
       notifyRejected(ride);
       return false;
     }
-    addAt(position, ride);
+    addAt(position, ride, 0);
     return true;
   }
 
@@ -196,8 +206,10 @@ public final class PatternRideParetoSet<R extends AbstractPatternRide<?>> {
   /**
    * Add a ride at the position {@link #positionOf} returned for its criteria, and drop the
    * elements it dominates.
+   *
+   * @param tag a value to keep with the ride, see {@link #tag(int)}.
    */
-  public void addAt(int position, R ride) {
+  public void addAt(int position, R ride, int tag) {
     final int tripSortIndex = ride.tripSortIndex();
     final int relativeC1 = ride.relativeC1();
     final int c2 = ride.c2();
@@ -205,7 +217,7 @@ public final class PatternRideParetoSet<R extends AbstractPatternRide<?>> {
     if (position == size) {
       assertEnoughSpaceInSet();
       notifyElementAccepted(ride);
-      setElement(size, ride, tripSortIndex, relativeC1, c2);
+      setElement(size, ride, tripSortIndex, relativeC1, c2, tag);
       ++size;
     } else {
       removeDominatedElementsFromRestOfSetAndAddNewElement(
@@ -213,6 +225,7 @@ public final class PatternRideParetoSet<R extends AbstractPatternRide<?>> {
         tripSortIndex,
         relativeC1,
         c2,
+        tag,
         position
       );
     }
@@ -244,6 +257,7 @@ public final class PatternRideParetoSet<R extends AbstractPatternRide<?>> {
     final int tripSortIndex,
     final int relativeC1,
     final int c2,
+    final int tag,
     final int index
   ) {
     final int[] v = criteria;
@@ -261,7 +275,7 @@ public final class PatternRideParetoSet<R extends AbstractPatternRide<?>> {
         !comparator.leftDominanceExist(tripSortIndex, relativeC1, c2, v[k], v[k + 1], v[k + 2]) ||
         comparator.leftDominanceExist(v[k], v[k + 1], v[k + 2], tripSortIndex, relativeC1, c2)
       ) {
-        setElement(i, elements[j], v[k], v[k + 1], v[k + 2]);
+        setElement(i, elements[j], v[k], v[k + 1], v[k + 2], tags[j]);
         ++i;
       } else {
         notifyElementDropped(elements[j], newValue);
@@ -270,22 +284,24 @@ public final class PatternRideParetoSet<R extends AbstractPatternRide<?>> {
       ++j;
     }
     notifyElementAccepted(newValue);
-    setElement(i, newValue, tripSortIndex, relativeC1, c2);
+    setElement(i, newValue, tripSortIndex, relativeC1, c2, tag);
     size = i + 1;
   }
 
-  private void setElement(int index, R value, int tripSortIndex, int relativeC1, int c2) {
+  private void setElement(int index, R value, int tripSortIndex, int relativeC1, int c2, int tag) {
     final int k = index * N_CRITERIA;
     elements[index] = value;
     criteria[k] = tripSortIndex;
     criteria[k + 1] = relativeC1;
     criteria[k + 2] = c2;
+    tags[index] = tag;
   }
 
   private void assertEnoughSpaceInSet() {
     if (size == elements.length) {
       elements = Arrays.copyOf(elements, elements.length * 2);
       criteria = Arrays.copyOf(criteria, criteria.length * 2);
+      tags = Arrays.copyOf(tags, tags.length * 2);
     }
   }
 

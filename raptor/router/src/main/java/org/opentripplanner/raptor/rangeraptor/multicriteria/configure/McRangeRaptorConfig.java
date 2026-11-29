@@ -33,6 +33,7 @@ import org.opentripplanner.raptor.rangeraptor.multicriteria.ride.PatternRideC2;
 import org.opentripplanner.raptor.rangeraptor.multicriteria.ride.PatternRideCriteriaComparator;
 import org.opentripplanner.raptor.rangeraptor.multicriteria.ride.PatternRideFactory;
 import org.opentripplanner.raptor.rangeraptor.multicriteria.ride.PatternRideParetoSet;
+import org.opentripplanner.raptor.rangeraptor.multicriteria.ride.ScannedPatternRides;
 import org.opentripplanner.raptor.rangeraptor.multicriteria.ride.TransitGroupPriorityRideFactory;
 import org.opentripplanner.raptor.spi.RaptorTripSchedule;
 import org.opentripplanner.raptor.util.paretoset.ParetoComparator;
@@ -158,8 +159,24 @@ public class McRangeRaptorConfig<T extends RaptorTripSchedule> {
       factory,
       context().costCalculator(),
       context().slackProvider(),
-      createPatternRideParetoSet(patternRideComparator)
+      createPatternRideParetoSet(patternRideComparator),
+      createScannedRides()
     );
+  }
+
+  /**
+   * A search with one iteration boards no trip twice at the same stop in the same round. And when
+   * stop arrivals are debugged, the rejected arrivals of a stop are logged, so the arrivals of
+   * every ride are made.
+   */
+  @Nullable
+  private ScannedPatternRides createScannedRides() {
+    if (
+      context().calculator().oneIterationOnly() || context().debugFactory().isDebugStopArrival()
+    ) {
+      return null;
+    }
+    return new ScannedPatternRides();
   }
 
   private McRangeRaptorWorkerState<T> createState(Heuristics heuristics) {

@@ -87,7 +87,8 @@ class PatternRideParetoSetTest {
   /**
    * A ride can be added in two steps: ask for its position with its criteria, then create it and
    * add it there. The set must do the same as with the ride, and the ride is only needed when it
-   * is added, or when it is rejected and the set has a listener.
+   * is added, or when it is rejected and the set has a listener. The tag a ride is added with
+   * stays with the ride when other rides are dropped.
    */
   @ParameterizedTest(name = "{0}")
   @MethodSource("testCases")
@@ -114,12 +115,14 @@ class PatternRideParetoSetTest {
 
         boolean added = expected.add(ride);
 
-        assertEquals(added, addInTwoSteps(subject, ride), step);
+        assertEquals(added, addInTwoSteps(subject, ride, i), step);
         assertEquals(expectedEvents.events, events.events, step);
         assertEquals(ids(ids, expected.stream()), ids(ids, subject.stream()), step);
+        assertEquals(ids(ids, expected.stream()), tags(subject), step);
 
-        assertEquals(added, addInTwoSteps(subjectWithoutListener, ride), step);
+        assertEquals(added, addInTwoSteps(subjectWithoutListener, ride, i), step);
         assertEquals(ids(ids, expected.stream()), ids(ids, subjectWithoutListener.stream()), step);
+        assertEquals(ids(ids, expected.stream()), tags(subjectWithoutListener), step);
 
         if (random.nextInt(16) == 0) {
           expected.clear();
@@ -130,9 +133,18 @@ class PatternRideParetoSetTest {
     }
   }
 
+  private static List<Integer> tags(PatternRideParetoSet<?> set) {
+    var tags = new ArrayList<Integer>();
+    for (int i = 0; i < set.size(); ++i) {
+      tags.add(set.tag(i));
+    }
+    return tags;
+  }
+
   private static <R extends AbstractPatternRide<TestTripSchedule>> boolean addInTwoSteps(
     PatternRideParetoSet<R> set,
-    R ride
+    R ride,
+    int tag
   ) {
     int position = set.positionOf(ride.tripSortIndex(), ride.relativeC1(), ride.c2());
 
@@ -142,7 +154,7 @@ class PatternRideParetoSetTest {
       }
       return false;
     }
-    set.addAt(position, ride);
+    set.addAt(position, ride, tag);
     return true;
   }
 
