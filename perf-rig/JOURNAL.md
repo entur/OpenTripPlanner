@@ -1555,7 +1555,7 @@ What waits for a decision of the user.
   results identical, also repeated and on 8 threads, every 4th norway case, and all 9758 OTP
   tests pass.
   The time, measured before the tests were written: `bench --quick --levels raptor --forks 5
-  --counters --baseline step47 --candidate try49` (07:38 to 07:56,
+  --counters --baseline step47 --candidate try49` (07:38 to 07:54,
   `bench/20261129-073759-step47-vs-try49`; no warning, other processes 0.13 to 0.25 cores, a
   core at 0.97 of its best speed before and 0.89 after): `B faster (5.2%)`, time B/A 0.948
   (99 % interval 0.932 to 0.963), B/A of the total time 0.970 (3.64 s to 3.53 s). Instructions
