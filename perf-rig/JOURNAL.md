@@ -30,10 +30,10 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26, 27, 33, 34, 35, 38, 40 and 41 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26, 27, 33, 34, 35, 38, 40, 41 and 44 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step41` (c6a4030c15); the branch has step30 and its revert before step33. Step27 against step20 is 5.2 % less total time (entry 28), and step35 against
+build is `step44` (2c214dc70d); the branch has step30 and its revert before step33. Step27 against step20 is 5.2 % less total time (entry 28), and step35 against
 step27 is 8.1 % faster for a search and 9.9 % less total time (entry 36), in every class of
 searches: the two together are 14.6 % less total time than step20, and with entry 21 the total
 time of the 134 searches is 0.52 of that of base (the product of three benchmarks).
@@ -250,26 +250,19 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, work: a ride that can only give rejected arrivals is not scanned (counted in entry 43,
-and first on step25). A range raptor search boards the same trip at the same stop again in every
-iteration, from an arrival that is new because it is earlier, at a higher cost; every arrival
-of that ride down the line is rejected one by one. The search remembers the rides that were in
-the ride set at the end of the visit of their route (pattern, trip, board position, round,
-relative c1, c2). A new ride of the same trip and board position with a round and a relative c1
-that are not lower and the same c2 is silent: it stays in the ride set, but no arrival is made
-for it, except at a stop with a listener. Not when stop arrivals are debugged. The design and
-why the results stay identical: `../perf-rig-data/drafts/silent-rides.md`.
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: none. Build `step41` (c6a4030c15) gives the record for all 539 cases
-  (record `check-step41`, 2026-11-29), and so did the steps 35, 33, 27 and 25.
-- the time: the steps 38, 40 and 41, against step35: `python perf-rig/rig.py bench --quick
-  --levels raptor --forks 5 --counters --baseline step35 --candidate step41`. It was run on
-  2026-11-29 and its report has a warning (entry 42): run it again when no other process uses
-  a core (`efsui.exe`, see "For the user"). Step35 against step27 is entry 36, step27 against
+- all `norway` cases: step44 (2c214dc70d). Build `step41` (c6a4030c15) gives the record for all 539
+  cases (record `check-step41`, 2026-11-29), and so did the steps 35, 33, 27 and 25.
+- the time: the steps 38, 40, 41 and 44, against step35: `python perf-rig/rig.py bench --quick
+  --levels raptor --forks 5 --counters --baseline step35 --candidate step44`, when no other
+  process uses a core (`efsui.exe`, see "For the user"). The steps 38 to 41 were run on
+  2026-11-29 and the report has a warning (entry 42). For step44 look at the allocated bytes
+  too: its memory is 393 kB for a search. Step35 against step27 is entry 36, step27 against
   step20 entry 28, the steps 25 and 27 alone entry 29, step30 against step27 entry 31, and
   step20 against base entry 21. The fixes of the entries 22 and 23 came after entry 21; what
   the first costs is in its entry.
@@ -1336,3 +1329,49 @@ What waits for a decision of the user.
   better than the expected arrival of their stop now, `goodElement` dominates 0.7 M, the
   destination prunes 2.6 M and 0.25 M are kept; 0.42 M are at a stop with a listener, where
   they must still be made.
+
+### 44. accepted: a ride that a scanned ride of the same trip covers is silent, no arrivals are made for it
+- where: raptor, `MultiCriteriaRoutingStrategy` (`prepareForTransitWith`, `board`, the
+  alighting), the new `ScannedPatternRides`, `PatternRideParetoSet` (a tag for each ride),
+  `McStopArrivals.hasArrivalListener`, `McRangeRaptorConfig`
+- result: ops raptor 0.9740 against step41 (0.5107 against base, the product of the steps; 83 of
+  the 134 searches do less work, to 0.916, and 37 more, to 1.013 for `max-transfers-001`),
+  results identical; `accept`: 550 results identical, also repeated and on 8 threads, every 4th
+  norway case, and all 9743 OTP tests pass
+- commit: 2c214dc70d on perf/raptor-1, build step44
+- note: counted in entry 43; the design, why the results stay identical and the forms that were
+  tried are in `../perf-rig-data/drafts/silent-rides.md`. A range raptor search boards the same
+  trip at the same stop again in iteration after iteration, from an arrival that is earlier and
+  costs more, and every arrival of that ride is rejected one by one. The strategy remembers the
+  rides that are in the ride set when the visit of their pattern ends (an arrival was made for
+  them at every stop after their boarding): pattern, trip, board position, round, c2 and
+  relative c1. A ride that is added to the ride set with the same first five and a relative c1
+  that is not lower is silent: it is in the ride set as before, and the alighting skips it,
+  except at a stop with a listener, which is told of rejected arrivals too. Its arrival at a
+  stop has the time, round and c2 of the arrival of the remembered ride and a c1 that is not
+  lower, and what rejected or accepted that one rejects it, in the set of the stop or in the
+  destination pruning: this uses that an arrival has the round it was added in and that the
+  iterations run from the latest departure to the earliest (both read in the code), and that a
+  higher board cost does not give a lower arrival cost (every cost calculator adds the board
+  cost). No memory when stop arrivals are debugged (the debugger logs the rejected arrivals)
+  or when the search has one iteration; a ride that starts on board is not remembered and never
+  silent.
+  The memory is a table of 2^14 entries (393 kB, created with the first ride that is
+  remembered) where a ride takes the place of what is in the entry of its hash. Tried with
+  other keys and sizes, the ops against step41: with "a round that is not higher" and the round
+  not in the key 0.9884 (2^13 entries) and 0.9752 (2^17): a ride of round 2 and one of round 3
+  of the same trip and stop take each other's place in every iteration and neither is ever
+  covered. With the round and the c2 in the key: 0.9827 (2^13), 0.9746 (2^14), 0.9691 (2^15),
+  0.9632 (2^17, 3.1 MB), and 0.9673 for a table that keeps every ride (it would allocate 72 to
+  113 MB in a pass, 5 to 8 % of what a pass allocates, computed from the 0.81 M keys of a
+  pass; a search has 3 500 keys at the median and 40 000 at the most). 2^14 entries for each of
+  the 127 searches that remember a ride are 50 MB in a pass, 3.5 % (computed, not measured: the
+  time check reports the allocated bytes). The rule of entry 43 with "a board position that is
+  not higher" is not used: it is not exact for every cost calculator.
+  What it costs where little is covered: a lookup for each ride that is added (`indexOf` and
+  `covers` 0.5 % of the ops), the tag of each ride in the ride set, and for a visit with a
+  silent ride a question to the stop for each stop position (`hasArrivalListener` 0.2 %).
+  New tests: `ScannedPatternRidesTest`; `PatternRideParetoSetTest` checks that the tag stays
+  with its ride; the module test `O01_ScannedRidesTest` compares the result with that of the
+  same search with a stop arrival listener, which has no memory (a frequent feeder into two
+  infrequent lines; a temporary print showed that the search has silent rides).
