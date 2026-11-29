@@ -30,17 +30,18 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26, 27, 33, 34, 35, 38, 40 and 41 are accepted (30 and 44 were, and are reverted); step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26, 27, 33, 34, 35, 38, 40, 41 and 47 are accepted (30 and 44 were, and are reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step41` (c6a4030c15); the branch has step30 and its revert before step33, and step44
-and its revert (e01580fa16) after step41, so its sources are those of step41. Step27 against
-step20 is 5.2 % less total time (entry 28), step35 against step27 is 8.1 % faster for a search
-and 9.9 % less total time (entry 36), and step44 against step35 is 6.0 % faster for a search
-and 9.5 % less total time (entry 45), all of which is of the steps 38, 40 and 41: step44 alone
-gives no time (entries 45 and 46). The three together are 22.7 % less total time than step20,
-and with entry 21 the total time of the 134 searches is 0.47 of that of base (the product of
-four benchmarks).
+build is `step47` (54b2f1317f); the branch has step30 and its revert before step33, and step44
+and its revert (e01580fa16) after step41. Step27 against step20 is 5.2 % less total time (entry
+28), step35 against step27 is 8.1 % faster for a search and 9.9 % less total time (entry 36),
+and step44 against step35 is 6.0 % faster for a search and 9.5 % less total time (entry 45),
+all of which is of the steps 38, 40 and 41: step44 alone gives no time (entries 45 and 46).
+The three together are 22.7 % less total time than step20, and with entry 21 the total time of
+the 134 searches is 0.47 of that of base (the product of four benchmarks). Step47 against
+step41 is 2.1 % fewer instructions and 1.9 % fewer cycles; its time, 3.3 % less in total, is
+inside the interval of the benchmark (entry 47).
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -156,29 +157,35 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
-- raptor, inline, a stack, `needs time` (not while another process uses a core, see entry 42),
-  after the JIT log of step38 (`bench/20261129-002350-step38-vs-step38/B-0.log`
-  and `logs/logcompilation-step38.xml`):
-  (1) The test of the expected arrival (step38) rejects 70 % of the found candidates (entry
-  39), but it is inside `StopArrivalCandidates.addTransitArrival` and `addTransferArrival`,
-  which are compiled to 5 512 and 6 872 bytes (the rest of each method: `goodElement`, the
-  pruning, the new set of a stop, the growth of the arrays) and so are called, not inlined:
-  34 M and 29 M calls in a pass. A small method with the test alone, which calls the rest for
-  the candidates that pass, could be inlined in the alighting loop and in `transferToStop`.
-  Whether the JIT compiler then inlines the rest into it again depends on the share of calls
-  it sees when it compiles (below a quarter it does not): look at the log of a few forks.
-  (2) The trip search of the multi-criteria search is called through a call site that all
-  routing strategies share (`TimeBasedBoardingSupport.searchForRegularBoarding`). Its profile
-  is 95 % `TripScheduleAlightSearch`, the search of the reverse heuristic that runs first
-  (`[5120/5385 TripScheduleAlightSearch]` in the log), so the JIT compiler inlines that one and
-  the board search of the multi-criteria search is an interface call, 15.4 M in a pass. If
-  `MultiCriteriaRoutingStrategy` called `search` itself, the site would have its two classes
-  only (`TripScheduleBoardSearch` and `TripScheduleExactMatchSearch`).
-  (3) `MultiCriteriaRoutingStrategy.board` calls `prevArrival.c2()` through `rideC2` as a
-  virtual call (15.4 M): the arrivals with a c2 are of three classes, which all have the final
-  `AbstractStopArrivalC2.c2()`.
-  Each is a few tenths of a percent to 2 % of the instructions, and five forks tell 3 % apart
-  at best (the interval of entry 36 is 2.6 % wide each way): try them as one stack.
+- raptor, work, count first: a route is not visited in round 1 of an iteration in which none of
+  its trips can be boarded. Every iteration of the range search adds the access arrivals again,
+  a minute earlier, and round 1 visits every route through an access stop again; in every
+  iteration but the first a trip is then only boarded if it departs within that minute
+  (`TripScheduleExactMatchSearch`), so most of those visits create two search objects, go over
+  the stop positions and search a trip for each access arrival, for nothing. After a visit the
+  route can know the departure time of the next iteration in which one of its searches finds a
+  trip (from the trip before the one each search found), if the trip search tells it: a new
+  method of the SPI. The design, with why the results stay identical, is
+  `../perf-rig-data/drafts/round1-visits-without-boarding.md`. Count first what those visits
+  cost: `../perf-rig-data/drafts/tools/count_round1_apply.py OUT`, then `build --fast` and
+  `check --quick --tests none`. Worth it only if the route scan of round 1 in the later
+  iterations is several percent of the time.
+- raptor, inline, a stack, `needs time`, after the JIT log of step47
+  (`logs/logcompilation-step47.xml`, read with `drafts/tools/inltree.py LOG 'Class method'`, which
+  prints the inline tree of the last C2 compilation): what is still a call for each boarding
+  (15.4 M in a pass) or each candidate that passes the expected arrival (18.8 M).
+  (1) `MultiCriteriaRoutingStrategy.board` (10 432 bytes) is called from the private
+  `boardWithRegularTransfer` (5 984 bytes, the trip search inlined), which is called from the
+  route loop: two calls for a boarding. And `PatternRideParetoSet.positionOf` (271 bytecodes,
+  3 408 bytes) is called from `board`: "already compiled into a big method".
+  (2) `board` calls `prevArrival.c2()` as a virtual call, twice (through `rideC2` and in
+  `createPatternRide`): the arrivals with a c2 are of three classes, which all have the final
+  `AbstractStopArrivalC2.c2()`, and the arrivals without are of three more.
+  (3) `addTransitArrival` (5 544 bytes) and `addTransferArrival` (6 200 bytes) are calls from
+  the loops of step47, for the candidates that pass the expected arrival; `goodElement`, the
+  destination pruning, the new set of a stop and the growth of the arrays are in them.
+  Each is a few tenths of a percent to 1 % of the instructions, and five forks tell 3 % apart at
+  best in time and 1.6 % in instructions (the interval of entry 47): try them as one stack.
 - raptor, work, small, counted in entry 39: a second expected arrival for a stop would catch
   3.4 to 3.6 M of the 18.8 M candidates that pass the first, 1.0 M of which are kept now, for
   four more comparisons for each of the 18.8 M.
@@ -191,26 +198,10 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   set yet, which is the candidate the set can not reject (4.7 M of the 8.5 M that the pruning
   would reject, entry 32; the list must then know which candidates were asked), or switch it
   off for a round when it rejected less than an eighth of the candidates of the round before.
-- raptor, inline: the calls in the path of a found candidate. In step35 `transitToStop` (with
-  `addTransitArrival` inlined in it) is a call from the alighting loop for each of 34 M
-  candidates, and `addTransferArrival` one for each of 29 M, see the sizes above: the test of
-  `goodElement` is compiled for two comparators at two places, with a virtual call of
-  `RelaxFunction.relax` in each, and the rest of the method (the pruning, the growth of the
-  arrays) is in the same compiled code. To be inlined the path of a rejected candidate must be
-  under 2 500 bytes of compiled code, less than half of what it is now. A guess of what a call
-  costs: 20 to 30 instructions, so 63 M calls are 1.3e9 to 1.9e9 of 5.5e10 instructions, 2 to
-  3 %. Look at the compiled size after each change (`nmethods.py`). What was seen in the JIT
-  log of step27 (`bench/20261128-201707-step20-vs-step27/B-0.log`, read
-  with `drafts/tools/jitlog.py ... --exact`): `StopArrivalCandidates.addTransferArrival` is
-  "already compiled into a big method" and not inlined in `transferToStop`, a call for each of
-  29 M transfer candidates, two of three of which the first test in it rejects; step33 added
-  the destination pruning to it. `addTransitArrival` was inlined in the alighting there. If the
-  method only made the first test and called another for a candidate that passes, it may be
-  inlined. And `MultiCriteriaRoutingStrategy.board` calls `prevArrival.c2()` through
-  `rideC2` as a virtual call ("failed to inline: virtual call", 15.4 M boardings): the arrivals
-  with a c2 are of three classes, and all of them have the final `AbstractStopArrivalC2.c2()`.
-  In `compareC1Relaxed`, `RelaxFunction.relax` is a virtual call too, for the comparisons where
-  the c2 of the left arrival dominates.
+- raptor, inline: in `compareC1Relaxed`, `RelaxFunction.relax` is a virtual call, for the
+  comparisons where the c2 of the left arrival dominates (seen in the JIT log of step27,
+  `bench/20261128-201707-step20-vs-step27/B-0.log`). The other calls in the path of a found
+  candidate that were listed here are step47 (entry 47) and the stack above.
 - raptor, inline: the stop arrival sets. Since step25 `positionOf` (199 bytecodes) is a compiled
   method of its own with 14.3 % of the samples, called from `McStopArrivals.addStopArrival` for
   each of 60 M candidates; two of three are rejected by its first test, `goodElement`. A small
@@ -266,29 +257,16 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, inline, a stack of two (the first two of the stack in the list, the first in another
-form), `../perf-rig-data/drafts/inline-found-candidates-and-trip-search/apply.py`:
-(1) what keeps a candidate in `StopArrivalCandidates.addTransitArrival` and `addTransferArrival`
-(the expected arrival, which may create the set of the stop, the growth of the arrays, the
-stores) is a method of its own. One candidate in eight is kept, so the JIT compiler should not
-inline that method (a call that is reached in less than a quarter of the calls of its method is
-only inlined below 35 bytecodes), and the method with the tests should become small enough to
-be inlined where the candidates are found: it is compiled to more than 5 000 bytes now and
-called for each of 63 M candidates.
-(2) `MultiCriteriaRoutingStrategy.boardWithRegularTransfer` calls the trip search itself, with
-`TimeBasedBoardingSupport.tripSearch()` and `earliestBoardTime`, so its call has the classes of
-the multi-criteria search only.
-Both only move code: the results are identical by construction. To be accepted on the
-instructions of the CPU (`B less`, 0.995 or lower) with neither more cycles nor more time,
-against step41. Look at the JIT log of a fork first, to see whether the calls are inlined.
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: none. Build `step41` (c6a4030c15) gives the record for all 539 cases
-  (record `check-step41`, 2026-11-29), and so did the steps 44, 35, 33, 27 and 25.
-- the time: none. Step44 against step35 and step44 against step41 are entry 45: the first is
+- all `norway` cases: step47 (54b2f1317f). Build `step41` (c6a4030c15) gives the record for all
+  539 cases (record `check-step41`, 2026-11-29), and so did the steps 44, 35, 33, 27 and 25.
+- the time: none. Step47 against step41 is entry 47 (an idea of the kind `inline` is accepted by
+  a time benchmark). Step44 against step35 and step44 against step41 are entry 45: the first is
   6.0 % faster and the second no difference, so the steps 38, 40 and 41 are what is faster
   (a benchmark of step41 against step35 itself is entry 42, with a warning: 0.935). Step35
   against step27 is entry 36, step27 against step20 entry 28, the steps 25 and 27 alone entry
@@ -1475,3 +1453,64 @@ What waits for a decision of the user.
   The rule of entry 43 that silences more (a board position that is not higher) is not exact;
   no form of this idea is left to try unless the memory of a ride can be found without a
   lookup of its own.
+
+### 47. accepted, a stack of two: the arrival a stop expects is tested in the loop that finds the candidates, and the multi-criteria search calls its trip search itself
+- where: raptor, (1) `McRangeRaptorWorkerState.transitToStop` (now with the loop over the rides,
+  which was in `MultiCriteriaRoutingStrategy.alightOnlyRegularTransferExist`) and
+  `transferToStop`, with the new `StopArrivalCandidates.isTransitArrivalNotBetterThanExpected`
+  and `isTransferArrivalNotBetterThanExpected` and `McStopArrivals.isNotBetterThanExpectedStopArrival`;
+  (2) the private `MultiCriteriaRoutingStrategy.boardWithRegularTransfer`, with the new
+  `TimeBasedBoardingSupport.tripSearch()` and `earliestBoardTime`, which is public now
+- result: the kind is `inline`, so the counters of a time benchmark decide: `bench --quick
+  --levels raptor --forks 5 --counters --baseline step41 --candidate try47` (06:28 to 06:46,
+  `bench/20261129-062818-step41-vs-try47`; no warning, other processes 0.12 to 0.21 cores, a
+  core at 1.00 of its best speed before and 0.89 after). Instructions B/A 0.9785 (99 % interval
+  0.9628 to 0.9945), `B less (2.1%)`; cycles 0.9814 (0.9648 to 0.9983), `B less (1.9%)`; time
+  0.977 (0.944 to 1.011), `no significant difference`, B/A of the total time 0.967 (3.79 s to
+  3.66 s); cache misses 1.0005 (0.9584 to 1.0444), no significant difference; branch
+  mispredictions 1.0151 (1.0002 to 1.0302), `B more (1.5%)`; allocated bytes 1.000. By the time
+  of an item in step20, B/A of the total time: below 10 ms 0.990, 10 to 47 ms 0.971, 47 ms or
+  more 0.964. Results identical. `accept`: 550 results identical, also repeated and on 8
+  threads, every 4th norway case, and all 9736 OTP tests pass
+- commit: 54b2f1317f on perf/raptor-1, build step47. The benchmark is of build `try47`, which
+  has the same main sources (their diff against step41 is
+  `../perf-rig-data/drafts/inline-found-candidates-and-trip-search/change.patch`); the commit
+  has one test more
+- note: both ideas only move code, so the results are identical by construction; the ops were
+  not measured, they are not what shows an idea of this kind.
+  (1) The test of the expected arrival (step38) ends 70 % of the candidates (entry 39), but it
+  was inside `addTransitArrival` and `addTransferArrival`, which are compiled to more than
+  5 000 bytes and so were called, not inlined, for each of 63 M candidates. Three forms, each
+  looked at in the JIT log of a fork before any time was measured:
+  first, what keeps a candidate (the expectation, the growth of the arrays, the stores) in a
+  method of its own, so that the method with the tests would be small: the JIT compiler
+  inlined the destination pruning (`HeuristicsProvider.qualify` and what it calls) in the
+  method with the tests instead, which was 5 400 to 6 800 bytes again
+  (`bench/20261129-061015-try47-vs-try47`);
+  second, the test alone as a small method that `transitToStop(ride, ...)` asks before it calls
+  `addTransitArrival`: the JIT compiler inlined `addTransitArrival` in `transitToStop`, 6 896
+  bytes (`logs/logcompilation-try47.xml`), which the loop over the rides (624 bytes) then
+  called for each candidate, so the test was still behind a call;
+  third, and accepted: the loop over the rides is in the method that makes the test,
+  `transitToStop(rides, ...)`, so the test is in the loop whatever the compiler does with the
+  call after it. In the last C2 compilation of step47 (`logs/logcompilation-step47.xml`, read
+  with the new `../perf-rig-data/drafts/tools/inltree.py`) `transitToStop` is 2 408 bytes with
+  the time limit, the cost calculation (of both cost calculators) and the test inlined, it is
+  itself inlined in the route loop, and `addTransitArrival` is a call ("already compiled into
+  a big method") for the candidates that pass; `transferToStop` is 896 bytes with the test
+  inlined and `addTransferArrival` a call. 18.8 M of the 63.2 M candidates of a pass pass the
+  test (entry 39), so 44 M calls are gone.
+  (2) The call of the trip search in `TimeBasedBoardingSupport.searchForRegularBoarding` is
+  shared by all routing strategies. The reverse heuristic search runs first and gives it
+  `TripScheduleAlightSearch` (`[5120/5385 TripScheduleAlightSearch]` in the log of step38), so
+  the board search of the multi-criteria search was an interface call, 15.4 M in a pass. The
+  strategy now calls the search itself: in step47 `TripScheduleBoardSearch.search` with
+  `findFirstBoardingInTripOrder` and `TripScheduleExactMatchSearch.search` are both inlined in
+  the private `boardWithRegularTransfer` (5 984 bytes).
+  The time is 2.3 % less for a search and 3.3 % in total, which five forks do not tell from
+  nothing (the interval is 3.4 % wide each way), and the instructions and cycles say it is
+  about 2 %. The branch mispredictions are 1.5 % more; why is not looked into (a guess: the
+  test of the expected arrival, which was one branch in a called method, is compiled at more
+  places now; the counters of a fork by compiled method would say, which the rig can not give).
+  New test: `StopArrivalCandidatesTest.theFirstTestOfACandidateIsTheArrivalItsStopExpects`.
+  What is still a call in the path of a boarding or a candidate is in the list of ideas.
