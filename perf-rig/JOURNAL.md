@@ -33,10 +33,12 @@ State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 
 18, 20, 25, 26, 27, 33, 34, 35, 38, 40, 41 and 44 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step44` (2c214dc70d); the branch has step30 and its revert before step33. Step27 against step20 is 5.2 % less total time (entry 28), and step35 against
-step27 is 8.1 % faster for a search and 9.9 % less total time (entry 36), in every class of
-searches: the two together are 14.6 % less total time than step20, and with entry 21 the total
-time of the 134 searches is 0.52 of that of base (the product of three benchmarks).
+build is `step44` (2c214dc70d); the branch has step30 and its revert before step33. Step27 against step20 is 5.2 % less total time (entry 28), step35 against
+step27 is 8.1 % faster for a search and 9.9 % less total time (entry 36), and step44 against
+step35 is 6.0 % faster for a search and 9.5 % less total time (entry 45): the three together are
+22.7 % less total time than step20, and with entry 21 the total time of the 134 searches is
+0.47 of that of base (the product of four benchmarks). Step44 alone gives no time: fewer
+instructions, more cache misses (entry 45).
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -250,19 +252,26 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+raptor, memory, `needs time`: the memory of the scanned rides (step44) as one block for a visit.
+Step44 saves 4.3 % of the instructions and no time: its table is read at the hash of each ride
+that is added (4.3 M reads in a pass) and written for each ride that is remembered (1.0 M), each
+somewhere else in 393 kB, and the cache misses are 9.5 % more (entry 45). The rides of a pattern
+in a round would be kept together, in one block of the table at the hash of pattern and round
+(16 ints, a cache line: three rides), and the block is read when the visit of the pattern
+starts, before the first boarding, so the read overlaps with the first reads of the route. A
+ride is covered by a ride of the block with its trip, board position and c2 and a relative c1
+that is not higher; the results stay identical for the reasons of step44, a block only holds
+fewer rides. To be accepted on the time against step44; if it gives none, step44 is not worth
+its table.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step44 (2c214dc70d). Build `step41` (c6a4030c15) gives the record for all 539
-  cases (record `check-step41`, 2026-11-29), and so did the steps 35, 33, 27 and 25.
-- the time: the steps 38, 40, 41 and 44, against step35: `python perf-rig/rig.py bench --quick
-  --levels raptor --forks 5 --counters --baseline step35 --candidate step44`, when no other
-  process uses a core (`efsui.exe`, see "For the user"). The steps 38 to 41 were run on
-  2026-11-29 and the report has a warning (entry 42). For step44 look at the allocated bytes
-  too: its memory is 393 kB for a search. Step35 against step27 is entry 36, step27 against
+- all `norway` cases: none. Build `step44` (2c214dc70d) gives the record for all 539 cases
+  (record `check-step44`, 2026-11-29), and so did the steps 41, 35, 33, 27 and 25.
+- the time: none. Step44 against step35 and step44 against step41 are entry 45, the steps 38 to
+  41 against step35 with a warning entry 42, step35 against step27 entry 36, step27 against
   step20 entry 28, the steps 25 and 27 alone entry 29, step30 against step27 entry 31, and
   step20 against base entry 21. The fixes of the entries 22 and 23 came after entry 21; what
   the first costs is in its entry.
@@ -285,9 +294,9 @@ What waits for a decision of the user.
 - To know, nothing to decide: on 2026-11-29 at 01:44 Windows started `efsui.exe /efs /pdeconvert
   maintenance` (the conversion of files to Personal Data Encryption, a child of `svchost`),
   which used 0.8 of a core for the 26 minutes it was looked at, and still ran at 02:10. It is a
-  part of Windows and was not stopped. While it runs every time benchmark has the warning
-  "other processes used more than 0.5 cores", so the time of the steps after step35 is not
-  checked (entry 42). The data directory of the rig is under `Desktop`, which this conversion
+  part of Windows and was not stopped. While it ran a time benchmark had the warning "other
+  processes used more than 0.5 cores" (entry 42). It was gone at 03:09, and the time was
+  checked after that (entry 45). The data directory of the rig is under `Desktop`, which this conversion
   covers: a guess, not looked into, is that the files the rig writes give it work.
 - Seen and not looked into: OTP logs "Cost mismatch" when the cost of a path that the mapper
   calculates is not the cost of the search (`DestinationArrivalPaths`). The logs of the baseline
@@ -1375,3 +1384,31 @@ What waits for a decision of the user.
   with its ride; the module test `O01_ScannedRidesTest` compares the result with that of the
   same search with a stop arrival listener, which has no memory (a frequent feeder into two
   infrequent lines; a temporary print showed that the search has silent rides).
+
+### 45. time check: the steps 38 to 44 against step35: faster; step44 alone: fewer instructions, more cache misses, no time
+- where: raptor, step44 (2c214dc70d) against step35 and against step41, each `bench --quick
+  --levels raptor --forks 5 --counters` (03:28 to 03:46 and 03:47 to 04:05,
+  `bench/20261129-032851-step35-vs-step44` and `bench/20261129-034731-step41-vs-step44`); no
+  warning in either (other processes 0.11 to 0.34 cores; a core at 0.97 of its best speed
+  before and 0.89 after each)
+- result, the steps 38, 40, 41 and 44 against step35: `B faster (6.0%)`: time B/A 0.940 (99 %
+  interval 0.931 to 0.948), B/A of the total time 0.905 (4.21 s to 3.81 s). Instructions 0.8444
+  (0.8276 to 0.8616), cycles 0.9151 (0.8964 to 0.9342) and branch mispredictions 0.9284
+  (0.9103 to 0.9469), each `B less`; cache misses 1.0772 (1.0448 to 1.1105), `B more (7.7%)`;
+  allocated bytes 1.010. By the time of an item in step20, B/A of the total time: below 10 ms
+  0.974, 10 to 47 ms 0.929, 47 ms or more 0.889. Results identical.
+- result, step44 alone against step41: `no significant difference`: time B/A 1.005 (0.975 to
+  1.035), B/A of the total time 1.004. Instructions 0.9568 (0.9414 to 0.9725), `B less (4.3%)`;
+  cache misses 1.0953 (1.0567 to 1.1354), `B more (9.5%)`; cycles 1.0030 (0.9865 to 1.0198) and
+  branch mispredictions 1.0138, no significant difference; allocated bytes 1.034. By class:
+  1.008, 1.001 and 1.005.
+- note: step44 stays by the rule (accepted on the ops, no difference in time), but it gives
+  nothing as it is: what the 4.3 % of the instructions save, 6.6 M more cache misses in a pass
+  cost (2.081e8 to 2.278e8 for three passes). The table of step44 is 393 kB for a search and
+  is read at the hash of each ride that is added to a ride set, 4.28 M times in a pass, and
+  written for each ride that is remembered, 1.0 M times, each at another place: a guess, not
+  measured apart, is that most of those reads go to memory, because a search allocates 10 MB
+  or more between two reads of the same line. The allocated bytes are 3.4 % more, as computed
+  in entry 44. The idea being tried next keeps the rides of a visit together. The steps 38, 40
+  and 41 are the 6 % (the report with the warning of entry 42 had 0.935 for them, and cache
+  misses 0.956).
