@@ -256,11 +256,13 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, a count for the idea "the routes without boarding are all forgotten when one access
-arrival differs" (what is left of round 1 after step49): temporary counters in the working
-tree, `../perf-rig-data/drafts/tools/count_round1_step49_apply.py`. They are never committed:
-undo with `git restore raptor` and delete
-`raptor/router/src/main/java/org/opentripplanner/raptor/rangeraptor/multicriteria/arrivals/PerfCount.java`.
+raptor, work, a prototype to measure only (never committed as it is): the scan of a route starts
+at the first stop position with a stop that was reached in the round before
+(`../perf-rig-data/drafts/route-scan-from-first-reached-stop/prototype_apply.py` on the code of
+step49). 19.6 M of the 62.6 M stop positions of a pass are before that position
+(`../perf-rig-data/drafts/count-positions-step49.txt`). The prototype keeps the positions in the
+transit data of the request, which a real change must not: undo with `git restore raptor
+application`.
 
 ## Owed
 
