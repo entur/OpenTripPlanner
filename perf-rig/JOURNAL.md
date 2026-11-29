@@ -252,21 +252,24 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, memory, `needs time`: the stops with an arrival listener are a bit set. Step44 saves
-4.3 % of the instructions and no time, with 9.5 % more cache misses (entry 45). The first guess,
-that its table is what misses, was wrong: with the rides of a pattern kept together in a block
-of 12 rides, in one array in the order the patterns got their first ride (a draft,
-`../perf-rig-data/drafts/scanned-rides-one-block/`), the cache misses against step41 are the
-same 9.3 % more (1.0934, 1.0445 to 1.1446), with 19 % more branch mispredictions (the scan of
-the block) and 3.7 % more cycles; instructions 0.9692, time 1.015 (0.993 to 1.038), no
-significant difference (`bench/20261129-043234-step41-vs-try46`). What the two have in common
-is `hasArrivalListener`: the alighting asks the stop for a listener at every stop position
-where a silent ride is on board, about 13 M times in a pass (a guess from its ops, 0.2 % of
-the level), and the answer is read from the pareto set of the stop, in a part of the object
-that a search without silent rides rarely reads there. The stop arrivals now keep a bit for
-each stop that has a listener (a few kilobytes for all stops) and answer from that. On the
-code of step44, with its table. To be accepted on the time or the cycles against step41; if
-they are not less, step44 is taken out.
+raptor, memory, `needs time`: a bit tells that a ride was never remembered, so the table of the
+scanned rides (step44) is only read when it may have the ride. Step44 saves 4.3 % of the
+instructions and no time, with 9.5 % more cache misses (entry 45). Two guesses about what
+misses were tried on the time against step41 and were wrong, each a draft that is not in the
+tree: (1) the rides of a pattern kept together in a block of 12 rides, in the order the
+patterns got their first ride (`../perf-rig-data/drafts/scanned-rides-one-block/`): cache
+misses 1.0934 (1.0445 to 1.1446), branch mispredictions 1.19 (the scan of the block), cycles
+1.0371 (`B more`), instructions 0.9692, time 1.015 (0.993 to 1.038); (2) the table of step44,
+with a bit for each stop that has a listener, so `hasArrivalListener` does not read the set of
+the stop (`drafts/stops-with-listener-bits/`): cache misses 1.0876 (1.0521 to 1.1243), cycles
+0.9941 (0.9776 to 1.0109), instructions 0.9644, time 1.006 (0.991 to 1.020). What all three
+have is one read of the memory for every ride that is added to a ride set, 4.3 M in a pass,
+and by then an iteration of the search has passed since the place was read last: a guess that
+fits the 6.5 M more misses in a pass, not measured apart. 71 % of those reads find nothing. In
+the tree now, on the code of step44: 2^18 bits (32 kB) beside the table, one for a hash of the
+ride; a ride whose bit is not set was never added, and the table is not read for it. To be
+accepted on the cycles or the time against step41; if they are not less, step44 is taken out:
+it then costs a table and 250 lines for no time.
 
 ## Owed
 
