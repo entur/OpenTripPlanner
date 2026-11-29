@@ -157,14 +157,6 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
-- raptor, work, counted in entry 48: a route is not visited in round 1 of an iteration in which
-  none of its trips can be boarded. 28 % of the visits of a route in a pass are visits of round 1
-  of a later iteration that find no trip (24 % of them with the access arrivals of the
-  iteration before), with 28 % of the stop positions and 19 % of the trip searches. After a
-  visit the route can know the departure time of the next iteration in which one of its
-  searches finds a trip (from the trip before the one each search found), if the trip search
-  tells it: a new method of the SPI. The design, with why the results stay identical, is
-  `../perf-rig-data/drafts/round1-visits-without-boarding.md`.
 - raptor, inline, a stack, `needs time`, after the JIT log of step47
   (`logs/logcompilation-step47.xml`, read with `drafts/tools/inltree.py LOG 'Class method'`, which
   prints the inline tree of the last C2 compilation): what is still a call for each boarding
@@ -252,7 +244,17 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+raptor, work, counted in entry 48: a route is not visited in round 1 of an iteration in which
+none of its trips can be boarded. The design, with why the results stay identical, is
+`../perf-rig-data/drafts/round1-visits-without-boarding.md`, and the change is applied with
+`python ../perf-rig-data/drafts/round1-visits-without-boarding/apply.py` on the code of step47.
+The trip search tells how far its time limit can be moved before it finds another trip (a new
+method of the SPI, `RaptorBoardOrAlightEvent.earliestBoardTimeMargin()`, with a default of
+"not known"); the exact match search of the first round keeps the smallest of its searches;
+`TimeBasedBoardingSupport` keeps that search for each route and forgets them all when the
+access arrivals of an iteration are not those of the iteration before; the worker asks the
+routing strategy before it visits a route. Try on the ops first, then the time against step47
+before the tests are written.
 
 ## Owed
 
