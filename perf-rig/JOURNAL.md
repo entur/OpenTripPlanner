@@ -266,7 +266,21 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+raptor, inline, a stack of two (the first two of the stack in the list, the first in another
+form), `../perf-rig-data/drafts/inline-found-candidates-and-trip-search/apply.py`:
+(1) what keeps a candidate in `StopArrivalCandidates.addTransitArrival` and `addTransferArrival`
+(the expected arrival, which may create the set of the stop, the growth of the arrays, the
+stores) is a method of its own. One candidate in eight is kept, so the JIT compiler should not
+inline that method (a call that is reached in less than a quarter of the calls of its method is
+only inlined below 35 bytecodes), and the method with the tests should become small enough to
+be inlined where the candidates are found: it is compiled to more than 5 000 bytes now and
+called for each of 63 M candidates.
+(2) `MultiCriteriaRoutingStrategy.boardWithRegularTransfer` calls the trip search itself, with
+`TimeBasedBoardingSupport.tripSearch()` and `earliestBoardTime`, so its call has the classes of
+the multi-criteria search only.
+Both only move code: the results are identical by construction. To be accepted on the
+instructions of the CPU (`B less`, 0.995 or lower) with neither more cycles nor more time,
+against step41. Look at the JIT log of a fork first, to see whether the calls are inlined.
 
 ## Owed
 
