@@ -191,14 +191,6 @@ public final class McRangeRaptorWorkerState<T extends RaptorTripSchedule> implem
   }
 
   /**
-   * {@code true} if the stop has a listener, which is notified of every arrival at the stop, also
-   * of those that are rejected.
-   */
-  boolean hasArrivalListener(int stop) {
-    return arrivals.hasArrivalListener(stop);
-  }
-
-  /**
    * Set the time at a transit stop iff it is optimal.
    */
   void transitToStop(

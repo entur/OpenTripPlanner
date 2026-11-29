@@ -254,15 +254,6 @@ public final class McStopArrivals<T extends RaptorTripSchedule> {
     }
   }
 
-  /**
-   * Return {@code true} if the given stop has a listener: it is notified of every arrival that
-   * is added at the stop, also of those that are rejected.
-   */
-  public boolean hasArrivalListener(int stop) {
-    var set = arrivals[stop];
-    return set != null && set.hasEventListener();
-  }
-
   public void debugStateInfo() {
     debugStats.debugStatInfo(arrivals);
   }
