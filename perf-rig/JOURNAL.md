@@ -30,10 +30,10 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26, 27, 33, 34, 35, 38 and 40 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26, 27, 33, 34, 35, 38, 40 and 41 are accepted (30 was, and is reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step40` (12828f7e5b); the branch has step30 and its revert before step33. Step27 against step20 is 5.2 % less total time (entry 28), and step35 against
+build is `step41` (c6a4030c15); the branch has step30 and its revert before step33. Step27 against step20 is 5.2 % less total time (entry 28), and step35 against
 step27 is 8.1 % faster for a search and 9.9 % less total time (entry 36), in every class of
 searches: the two together are 14.6 % less total time than step20, and with entry 21 the total
 time of the 134 searches is 0.52 of that of base (the product of three benchmarks).
@@ -294,28 +294,20 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, work: `ParetoSet.qualify` asks the comparator once for an element, not twice. It is
-only called by the destination pruning. Two changes, each identical by the transitivity the
-method relies on already: (a) `goodElement` rejects a new value that is not better than it in
-any criterion (the element dominates it or equals it; if the element was dropped, the one that
-dropped it rejects the value too), which is one call where there were two; (b) the loop goes on
-to the next element when the new value is better than the element in a criterion, and asks the
-other direction only when it is not. It no longer returns at an element that the new value
-dominates: then no other element rejects the value, and the loop finds that. After step40 the
-loop is mostly run for the 0.75 M values in a pass that qualify, 25 elements each (entry 39).
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step40 (12828f7e5b), which has step38. Build `step35` (0e64c0007f) gives the
-  record for all 539 cases (record `check-step35`, 2026-11-28), and so did the steps 33, 27 and
-  25.
-- the time: the steps 38 and 40, against step35: `python perf-rig/rig.py bench --quick --levels
-  raptor --forks 5 --counters --baseline step35 --candidate step40`. Step35 against step27 is
-  entry 36, step27 against step20 entry 28, the steps 25 and 27 alone entry 29, step30 against
-  step27 entry 31, and step20 against base entry 21. The fixes of the entries 22 and 23 came
-  after entry 21; what the first costs is in its entry.
+- all `norway` cases: step41 (c6a4030c15), which has the steps 38 and 40. Build `step35` (0e64c0007f)
+  gives the record for all 539 cases (record `check-step35`, 2026-11-28), and so did the steps
+  33, 27 and 25.
+- the time: the steps 38, 40 and 41, against step35: `python perf-rig/rig.py bench --quick
+  --levels raptor --forks 5 --counters --baseline step35 --candidate step41`. Step35 against
+  step27 is entry 36, step27 against step20 entry 28, the steps 25 and 27 alone entry 29, step30
+  against step27 entry 31, and step20 against base entry 21. The fixes of the entries 22 and 23
+  came after entry 21; what the first costs is in its entry.
 
 ## For the user
 
@@ -1301,3 +1293,23 @@ What waits for a decision of the user.
   destination arrivals in the set on average (entry 39), and the 7.1 M that are answered
   `false`, nearly all by `goodElement` (a guess from the ops of `ParetoSet.qualify`: count how
   many turns of the loop each kind takes).
+
+### 41. accepted: ParetoSet.qualify asks the comparator once for an element, not twice
+- where: raptor, `ParetoSet.qualify` (called by the destination pruning only)
+- result: ops raptor 0.9877 against step40 (0.5243 against base, the product of the steps; 96 of
+  the 134 searches do less work, to 0.901, and 1 more: `car-pickup-005` 1.009), results
+  identical; `accept`: 550 results identical, also repeated and on 8 threads, every 4th norway
+  case, and all 9734 OTP tests pass
+- commit: c6a4030c15 on perf/raptor-1, build step41
+- note: two changes. `goodElement` rejects a new value that is not better than it in any
+  criterion, with one call of the comparator where there were two: the element then dominates
+  the value or equals it, and a value that equals an element is rejected as well (by that
+  element in the loop, or if it was dropped, by the one that dropped it). And the loop goes on
+  to the next element when the new value is better than the element in a criterion, and asks
+  the other direction only when it is not, to keep the element as `goodElement` if it
+  dominates. It returned `true` at once at an element that the new value dominates; now it
+  goes on over the rest, where no element rejects the value (if one did, it would dominate
+  the element that the value dominates: the transitivity the early return relied on too).
+  That costs turns of the loop for such a value and saves a call for every other turn; the one
+  search with more work is where the first outweighs the second. No test is new:
+  `ParetoSetTest` asks `qualify` before every `add` and compares the two answers.
