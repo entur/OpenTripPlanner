@@ -278,9 +278,8 @@ Nothing.
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step47 (54b2f1317f) and step49 (4cb9c56110): check step49, which has
-  both. Build `step41` (c6a4030c15) gives the record for all 539 cases (record `check-step41`,
-  2026-11-29), and so did the steps 44, 35, 33, 27 and 25.
+- all `norway` cases: none. Build `step49` (4cb9c56110) gives the record for all 539 cases
+  (entry 52, record `check-step49`), and so did the steps 41, 44, 35, 33, 27 and 25.
 - the time: none. Step49 against step47 is in entry 49 (measured before the tests were
   written), and step47 against step41 is entry 47 (an idea of the kind `inline` is accepted by
   a time benchmark). Step44 against step35 and step44 against step41 are entry 45: the first is
@@ -1678,3 +1677,26 @@ What waits for a decision of the user.
   positions that are left out cost too little. The 3.2 M positions after the last reached stop
   of a visit without a ride were not tried; they are a sixth of what was. What the counts say
   about where the time is, is in the list of ideas.
+
+### 52. check: all norway cases of step49, and the branches without the rig get the steps 25 to 49
+- where: raptor, build step49 (4cb9c56110), `rig.py --dataset norway --heap 11g check --build
+  step49 --tests none` (2026-11-29)
+- result: the record for all 539 cases: 596 api, routing and raptor results identical (record
+  `check-step49`, 289 s). The steps 47 and 49 are no longer owed.
+- note: the heap of the dataset (12g) did not start: 15.6 GB of memory was free and the rig asks
+  for 16.0. The processes held little of it; the paged and non-paged pools of the kernel were
+  4.7 GB. A smaller heap does not change a result, and 11g was enough for the check.
+  The branches without the rig (entry 24) have the steps 25 to 49 now: `backup/raptor-perf`
+  (bbd59f136a) is the 26 steps as `perf:` commits on dev-2.x 9dcae85fe9, the 14 new ones
+  cherry-picked from perf/raptor-1 without the steps 30 and 44 and their reverts; its patch over
+  the 12 steps of entry 24 is the patch of 624603e6b9 to 4cb9c56110 outside `perf-rig`, line for
+  line. `backup/raptor-perf-and-fixes` (3378415911) is that branch with the two `fix:` commits
+  on top again (their patch is the one they had); what is left between it and step49 is the
+  changes for determinism and the bindings of the rig (12 files). Its `mvn test`: 9 758 tests,
+  none failing (24 min). The build writes two spaces into an empty line of the doc of
+  `schema.graphqls`, which is in dev-2.x 9dcae85fe9 and not in the steps. On `backup/raptor-perf`:
+  all tests of the module `raptor/router` (1 129; the 1 130 of the other branch have
+  `relaxHighCost` of the fix) and the two test classes of the application that the steps
+  changed (`TripScheduleBoardSearchTest`, `TripScheduleAlightSearchTest`, 20 tests), none
+  failing. The old tips (1a352817e7 and e31a636d9e) are what `entur` has: the second branch
+  is rewritten, the first one only gets the commits after its tip.
