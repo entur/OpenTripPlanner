@@ -140,7 +140,8 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
-- raptor, inline, a stack, after the JIT log of step38 (`bench/20261129-002350-step38-vs-step38/B-0.log`
+- raptor, inline, a stack, `needs time` (not while another process uses a core, see entry 42),
+  after the JIT log of step38 (`bench/20261129-002350-step38-vs-step38/B-0.log`
   and `logs/logcompilation-step38.xml`):
   (1) The test of the expected arrival (step38) rejects 70 % of the found candidates (entry
   39), but it is inside `StopArrivalCandidates.addTransitArrival` and `addTransferArrival`,
@@ -294,7 +295,12 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-Nothing.
+A count on the code of step41 for the idea "a ride that can only give rejected arrivals is not
+scanned" (in the list, counted on step25 with a memory without a limit): what a memory of 1, 2, 4
+or 8 rides for a pattern silences, and what happens now to the candidates it silences.
+Temporary counters are in the tree, applied with
+`../perf-rig-data/drafts/tools/count_silent_rides_apply.py`. They are never committed: `git
+restore raptor` and delete `PerfCount.java` and `PerfRideMemory.java` to go on without them.
 
 ## Owed
 
