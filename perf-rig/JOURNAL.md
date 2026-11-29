@@ -157,19 +157,14 @@ The kind of an idea ("The kinds of ideas" in the skill) comes after the level: `
 the ops), `alloc` (fewer allocations), `inline` (a call that is not inlined: the instructions of
 the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alone, for a stack.
 
-- raptor, work, count first: a route is not visited in round 1 of an iteration in which none of
-  its trips can be boarded. Every iteration of the range search adds the access arrivals again,
-  a minute earlier, and round 1 visits every route through an access stop again; in every
-  iteration but the first a trip is then only boarded if it departs within that minute
-  (`TripScheduleExactMatchSearch`), so most of those visits create two search objects, go over
-  the stop positions and search a trip for each access arrival, for nothing. After a visit the
-  route can know the departure time of the next iteration in which one of its searches finds a
-  trip (from the trip before the one each search found), if the trip search tells it: a new
-  method of the SPI. The design, with why the results stay identical, is
-  `../perf-rig-data/drafts/round1-visits-without-boarding.md`. Count first what those visits
-  cost: `../perf-rig-data/drafts/tools/count_round1_apply.py OUT`, then `build --fast` and
-  `check --quick --tests none`. Worth it only if the route scan of round 1 in the later
-  iterations is several percent of the time.
+- raptor, work, counted in entry 48: a route is not visited in round 1 of an iteration in which
+  none of its trips can be boarded. 28 % of the visits of a route in a pass are visits of round 1
+  of a later iteration that find no trip (24 % of them with the access arrivals of the
+  iteration before), with 28 % of the stop positions and 19 % of the trip searches. After a
+  visit the route can know the departure time of the next iteration in which one of its
+  searches finds a trip (from the trip before the one each search found), if the trip search
+  tells it: a new method of the SPI. The design, with why the results stay identical, is
+  `../perf-rig-data/drafts/round1-visits-without-boarding.md`.
 - raptor, inline, a stack, `needs time`, after the JIT log of step47
   (`logs/logcompilation-step47.xml`, read with `drafts/tools/inltree.py LOG 'Class method'`, which
   prints the inline tree of the last C2 compilation): what is still a call for each boarding
@@ -257,11 +252,7 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, a count for the first idea of the list (a route is not visited in round 1 of an
-iteration in which none of its trips can be boarded): temporary counters in the working tree,
-`../perf-rig-data/drafts/tools/count_round1_apply.py`. They are never committed: undo with
-`git restore raptor` and delete
-`raptor/router/src/main/java/org/opentripplanner/raptor/rangeraptor/multicriteria/arrivals/PerfCount.java`.
+Nothing.
 
 ## Owed
 
@@ -1518,3 +1509,29 @@ What waits for a decision of the user.
   places now; the counters of a fork by compiled method would say, which the rig can not give).
   New test: `StopArrivalCandidatesTest.theFirstTestOfACandidateIsTheArrivalItsStopExpects`.
   What is still a call in the path of a boarding or a candidate is in the list of ideas.
+
+### 48. count: what round 1 of the iterations after the first costs
+- where: raptor, `DefaultRangeRaptorWorker`, `MultiCriteriaRoutingStrategy` and
+  `McRangeRaptorWorkerState`, temporary counters in the code of step47
+  (`../perf-rig-data/drafts/tools/count_round1_apply.py`, never committed), one pass of
+  `check --quick --tests none`; results identical
+- result: `../perf-rig-data/drafts/count-round1-step47.txt`. The 129 multi-criteria searches of
+  a pass run 13 612 iterations (105 for a search) and visit a route 3.09 M times. 0.96 M of
+  the visits (31 %) are in round 1 of an iteration after the first, where a trip is only
+  boarded if it departs within the minute of the iteration (`TripScheduleExactMatchSearch`):
+  0.86 M of them find no trip at all (28 % of all visits, with 23.6 M of the 83.0 M stop
+  positions and 4.04 M of the 21.8 M trip searches), and 0.09 M find one (90 331 rides, 1.27 M
+  candidates, 132 438 arrivals accepted). Round 2 and later are 69 % of the visits, 97 % of
+  the rides and 96 % of the candidates. Of the time that was measured around the phases of a
+  round (with the counters in the code): the route scan of round 1 in the later iterations
+  12.4 %, its commit 1.1 %, its transfers 2.8 %; the route scan of the later rounds 58.5 %,
+  their commit 7.5 %, their transfers 15.2 %; round 1 of the first iteration 2.4 %.
+- note: the visits that find no trip do nothing: no ride, no candidate, no state. In 11 692 of
+  the 13 483 later iterations the accepted access arrivals are those of the iteration before
+  (the same paths in the same order, each a step earlier), and 0.73 M of the 0.86 M visits are
+  in those; the other 0.13 M are in iterations where an access arrival is accepted or rejected
+  that was not in the iteration before (the heuristics reject 0.61 M of 1.94 M access arrivals
+  in a pass). A guess from the counts, not measured: the visits without a trip are four fifths
+  of the route scan of round 1 in the later iterations, so about a tenth of the time of the
+  rounds. No access in the cases has opening hours or rides, and 1 153 arrivals come from a
+  via search.
