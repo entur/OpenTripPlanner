@@ -30,10 +30,10 @@ they are.
 ## Ideas not tried yet
 
 State of the series `perf/raptor-1` on 2026-11-28: the steps 1, 2, 6, 8, 9, 10, 11, 13, 16, 17,
-18, 20, 25, 26, 27, 33, 34, 35, 38, 40, 41 and 47 are accepted (30 and 44 were, and are reverted); step13 against base is 25.8 % faster for a search and 36 %
+18, 20, 25, 26, 27, 33, 34, 35, 38, 40, 41, 47 and 49 are accepted (30 and 44 were, and are reverted); step13 against base is 25.8 % faster for a search and 36 %
 in total time (entry 15), and step20 against base is 30.1 % faster for a search and 39.5 % in
 total time (entry 21), both measured before the baselines of the entries 22 and 23. The last
-build is `step47` (54b2f1317f); the branch has step30 and its revert before step33, and step44
+build is `step49` (4cb9c56110); the branch has step30 and its revert before step33, and step44
 and its revert (e01580fa16) after step41. Step27 against step20 is 5.2 % less total time (entry
 28), step35 against step27 is 8.1 % faster for a search and 9.9 % less total time (entry 36),
 and step44 against step35 is 6.0 % faster for a search and 9.5 % less total time (entry 45),
@@ -41,7 +41,8 @@ all of which is of the steps 38, 40 and 41: step44 alone gives no time (entries 
 The three together are 22.7 % less total time than step20, and with entry 21 the total time of
 the 134 searches is 0.47 of that of base (the product of four benchmarks). Step47 against
 step41 is 2.1 % fewer instructions and 1.9 % fewer cycles; its time, 3.3 % less in total, is
-inside the interval of the benchmark (entry 47).
+inside the interval of the benchmark (entry 47). Step49 against step47 is 5.2 % faster for a
+search and 3.0 % less total time (entry 49); it is the short searches that gain.
 
 The numbers below are from the raptor profile of build `step13` (oslo, `profile --quick --levels
 raptor --top 60`, `profile/20261128-024922-wt`); the steps 16 to 20 came after it, so profile
@@ -173,6 +174,17 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   destination pruning, the new set of a stop and the growth of the arrays are in them.
   Each is a few tenths of a percent to 1 % of the instructions, and five forks tell 3 % apart at
   best in time and 1.6 % in instructions (the interval of entry 47): try them as one stack.
+- raptor, work, small, after step49: the routes without boarding are all forgotten when one
+  access arrival of an iteration is not that of the iteration before (`TimeBasedBoardingSupport`).
+  0.13 M of the 0.86 M visits of round 1 that find no trip are in such iterations (entry 48),
+  and after each of them every route through an access stop is visited once more. Only the
+  routes through the stops whose access arrivals differ need to be forgotten
+  (`RaptorTransitDataProvider.routeIndexIterator` gives the routes of a set of stops), and an
+  access arrival that is no longer there takes nothing away from what is known: the searches
+  of a route are then fewer, and the smallest margin of more searches is still right. Count
+  first what is left of round 1 after step49: `drafts/tools/count_round1_apply.py` on step49.
+  And the first iteration, which has no exact trip search, remembers nothing: every route is
+  visited once in the second iteration (9 220 visits in a pass, entry 48).
 - raptor, work, small, counted in entry 39: a second expected arrival for a stop would catch
   3.4 to 3.6 M of the 18.8 M candidates that pass the first, 1.0 M of which are kept now, for
   four more comparisons for each of the 18.8 M.
@@ -244,25 +256,17 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, work, counted in entry 48: a route is not visited in round 1 of an iteration in which
-none of its trips can be boarded. The design, with why the results stay identical, is
-`../perf-rig-data/drafts/round1-visits-without-boarding.md`, and the change is applied with
-`python ../perf-rig-data/drafts/round1-visits-without-boarding/apply.py` on the code of step47.
-The trip search tells how far its time limit can be moved before it finds another trip (a new
-method of the SPI, `RaptorBoardOrAlightEvent.earliestBoardTimeMargin()`, with a default of
-"not known"); the exact match search of the first round keeps the smallest of its searches;
-`TimeBasedBoardingSupport` keeps that search for each route and forgets them all when the
-access arrivals of an iteration are not those of the iteration before; the worker asks the
-routing strategy before it visits a route. Try on the ops first, then the time against step47
-before the tests are written.
+Nothing.
 
 ## Owed
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step47 (54b2f1317f). Build `step41` (c6a4030c15) gives the record for all
-  539 cases (record `check-step41`, 2026-11-29), and so did the steps 44, 35, 33, 27 and 25.
-- the time: none. Step47 against step41 is entry 47 (an idea of the kind `inline` is accepted by
+- all `norway` cases: step47 (54b2f1317f) and step49 (4cb9c56110): check step49, which has
+  both. Build `step41` (c6a4030c15) gives the record for all 539 cases (record `check-step41`,
+  2026-11-29), and so did the steps 44, 35, 33, 27 and 25.
+- the time: none. Step49 against step47 is in entry 49 (measured before the tests were
+  written), and step47 against step41 is entry 47 (an idea of the kind `inline` is accepted by
   a time benchmark). Step44 against step35 and step44 against step41 are entry 45: the first is
   6.0 % faster and the second no difference, so the steps 38, 40 and 41 are what is faster
   (a benchmark of step41 against step35 itself is entry 42, with a warning: 0.935). Step35
@@ -1537,3 +1541,68 @@ What waits for a decision of the user.
   of the route scan of round 1 in the later iterations, so about a tenth of the time of the
   rounds. No access in the cases has opening hours or rides, and 1 153 arrivals come from a
   via search.
+
+### 49. accepted: a route is not visited in the first round of an iteration in which none of its trips can be boarded
+- where: raptor, `DefaultRangeRaptorWorker.boardAndAlightRoute`, `RoutingStrategy.isRouteWithoutBoarding`
+  (new, `false` by default), `MultiCriteriaRoutingStrategy`, `TimeBasedBoardingSupport`
+  (`isRouteWithoutBoarding`, `noteAccessArrival`), `TripScheduleExactMatchSearch`
+  (`matchesNoTripInIteration`), `McRangeRaptorWorkerState.hasArrivalsOfPreviousSegment`; the SPI:
+  `RaptorBoardOrAlightEvent.earliestBoardTimeMargin()` (new, 0 by default), implemented by
+  `TripScheduleBoardSearch` and `TripScheduleAlightSearch` in the application
+- result: ops raptor 0.9518 against step47 (0.4990 against base, the product of the steps with
+  step47 as 1: its ops were not measured; 125 of the 134 searches do less work, to 0.629 for
+  `night-001`, and 5 more, to 1.003 for `transit-quay-001`), results identical; `accept`: 550
+  results identical, also repeated and on 8 threads, every 4th norway case, and all 9758 OTP
+  tests pass.
+  The time, measured before the tests were written: `bench --quick --levels raptor --forks 5
+  --counters --baseline step47 --candidate try49` (07:38 to 07:56,
+  `bench/20261129-073759-step47-vs-try49`; no warning, other processes 0.13 to 0.25 cores, a
+  core at 0.97 of its best speed before and 0.89 after): `B faster (5.2%)`, time B/A 0.948
+  (99 % interval 0.932 to 0.963), B/A of the total time 0.970 (3.64 s to 3.53 s). Instructions
+  0.9564 (0.9330 to 0.9804), `B less (4.4%)`; cycles 0.9692 (0.9469 to 0.9920), `B less
+  (3.1%)`; branch mispredictions 0.9666 (0.9425 to 0.9913), `B less (3.3%)`; cache misses
+  0.9895 (0.9545 to 1.0258), no significant difference; allocated bytes 0.934. By the time of
+  an item in step20, B/A of the total time: below 10 ms 0.929, 10 to 47 ms 0.952, 47 ms or
+  more 0.981
+- commit: 4cb9c56110 on perf/raptor-1, build step49. The benchmark is of build `try49`, which
+  has the same main code but for the name of one private field
+- note: counted in entry 48; the design, with why the results stay identical, is
+  `../perf-rig-data/drafts/round1-visits-without-boarding.md`. In the first round of every
+  iteration but the first, a trip is only boarded if it departs within the step of the
+  iteration (`TripScheduleExactMatchSearch`, which was there), so a visit of a route in which
+  no search matches a trip does nothing: no ride, no arrival, no state. What is new is that
+  such a visit is not made. The trip search tells how far its time limit can be moved before
+  it finds another trip (the margin: for the first trip to depart at or after the earliest
+  board time, the time since the trip before it departed); the exact match search of a visit
+  keeps the smallest margin of its searches; the boarding support keeps that search for each
+  route; and the worker asks, before it visits a route, whether the searches of its last visit
+  can match a trip now: they can not when the iteration is a step or more from that visit and
+  less than the smallest margin. This needs the arrivals that are boarded from to be the same
+  ones in the two iterations, each as much earlier as the iteration: the boarding support is
+  told of every access arrival that is accepted in round zero, and forgets every route when
+  they are not the same paths in the same order with the same departure time relative to the
+  iteration as in the iteration before. An arrival that is accepted is only dropped before the
+  first round by an access arrival that is added after it, which happens alike in every
+  iteration. A route with an access that starts on board is visited (the worker asks for those
+  first), and a state that has got an arrival from another segment of a via search never
+  leaves a visit out.
+  The margin is a duration and not a time, so "not known" is 0 and is the default for any
+  other search or event (the frequency searches, a constrained boarding, the trip search of
+  the raptor tests when it finds nothing): such a route is visited in every iteration, as
+  before. The two trip searches of the application keep the trip index bound of their last
+  search for it, one more store for a search; the search of a large set of trips that do not
+  depart in trip order answers 0, because where it starts depends on the time.
+  Tried on the time before the tests were written (the lesson of entry 46). The gain is in the
+  short and medium searches, where round 1 is a larger part: the steps 25 to 41 gained most
+  in the long ones.
+  New tests: `TimeBasedBoardingSupportTest` (9 tests), six in `TripScheduleExactMatchSearchTest`
+  (one with random searches in both directions: no search matches a trip in an iteration that
+  is said to match none), `earliestBoardTimeMargin` and
+  `earliestBoardTimeMarginOfALargeSetOfTripsThatOvertakeEachOther` in `TripScheduleBoardSearchTest`
+  and `TripScheduleAlightSearchTest` (for every time, stop position and trip index bound: a
+  search within the margin finds the same trip, the search at the margin another), and the
+  module test `A06_FirstRoundOfRangeRaptorTest` (two routes and two access paths, trips many
+  iterations apart and not on the minute; every trip is boarded). A temporary print showed
+  that the module test leaves out 66 of its 91 visits of round 1, and it passes with the idea
+  switched off as well. The trip search of the raptor tests (`TestTripScheduleSearch`) tells
+  the margin of a trip it finds.
