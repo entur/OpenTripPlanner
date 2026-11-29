@@ -252,17 +252,21 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, memory, `needs time`: the memory of the scanned rides (step44) as one block for a visit.
-Step44 saves 4.3 % of the instructions and no time: its table is read at the hash of each ride
-that is added (4.3 M reads in a pass) and written for each ride that is remembered (1.0 M), each
-somewhere else in 393 kB, and the cache misses are 9.5 % more (entry 45). The rides of a pattern
-in a round would be kept together, in one block of the table at the hash of pattern and round
-(16 ints, a cache line: three rides), and the block is read when the visit of the pattern
-starts, before the first boarding, so the read overlaps with the first reads of the route. A
-ride is covered by a ride of the block with its trip, board position and c2 and a relative c1
-that is not higher; the results stay identical for the reasons of step44, a block only holds
-fewer rides. To be accepted on the time against step44; if it gives none, step44 is not worth
-its table.
+raptor, memory, `needs time`: the stops with an arrival listener are a bit set. Step44 saves
+4.3 % of the instructions and no time, with 9.5 % more cache misses (entry 45). The first guess,
+that its table is what misses, was wrong: with the rides of a pattern kept together in a block
+of 12 rides, in one array in the order the patterns got their first ride (a draft,
+`../perf-rig-data/drafts/scanned-rides-one-block/`), the cache misses against step41 are the
+same 9.3 % more (1.0934, 1.0445 to 1.1446), with 19 % more branch mispredictions (the scan of
+the block) and 3.7 % more cycles; instructions 0.9692, time 1.015 (0.993 to 1.038), no
+significant difference (`bench/20261129-043234-step41-vs-try46`). What the two have in common
+is `hasArrivalListener`: the alighting asks the stop for a listener at every stop position
+where a silent ride is on board, about 13 M times in a pass (a guess from its ops, 0.2 % of
+the level), and the answer is read from the pareto set of the stop, in a part of the object
+that a search without silent rides rarely reads there. The stop arrivals now keep a bit for
+each stop that has a listener (a few kilobytes for all stops) and answer from that. On the
+code of step44, with its table. To be accepted on the time or the cycles against step41; if
+they are not less, step44 is taken out.
 
 ## Owed
 
