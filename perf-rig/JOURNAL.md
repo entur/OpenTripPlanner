@@ -300,14 +300,15 @@ Nothing.
 
 The accepted steps that a check is owed for ("The checks that are owed" in the skill).
 
-- all `norway` cases: step41 (c6a4030c15), which has the steps 38 and 40. Build `step35` (0e64c0007f)
-  gives the record for all 539 cases (record `check-step35`, 2026-11-28), and so did the steps
-  33, 27 and 25.
+- all `norway` cases: none. Build `step41` (c6a4030c15) gives the record for all 539 cases
+  (record `check-step41`, 2026-11-29), and so did the steps 35, 33, 27 and 25.
 - the time: the steps 38, 40 and 41, against step35: `python perf-rig/rig.py bench --quick
-  --levels raptor --forks 5 --counters --baseline step35 --candidate step41`. Step35 against
-  step27 is entry 36, step27 against step20 entry 28, the steps 25 and 27 alone entry 29, step30
-  against step27 entry 31, and step20 against base entry 21. The fixes of the entries 22 and 23
-  came after entry 21; what the first costs is in its entry.
+  --levels raptor --forks 5 --counters --baseline step35 --candidate step41`. It was run on
+  2026-11-29 and its report has a warning (entry 42): run it again when no other process uses
+  a core (`efsui.exe`, see "For the user"). Step35 against step27 is entry 36, step27 against
+  step20 entry 28, the steps 25 and 27 alone entry 29, step30 against step27 entry 31, and
+  step20 against base entry 21. The fixes of the entries 22 and 23 came after entry 21; what
+  the first costs is in its entry.
 
 ## For the user
 
@@ -324,6 +325,13 @@ What waits for a decision of the user.
   - 28bfea69a8, the path tails of the transfer optimization in insertion order;
   - acc1d3352a, `VertexLabel` hashed by the enum ordinal, so graph builds are reproducible.
   What each one changed is in the README, under "Production changes".
+- To know, nothing to decide: on 2026-11-29 at 01:44 Windows started `efsui.exe /efs /pdeconvert
+  maintenance` (the conversion of files to Personal Data Encryption, a child of `svchost`),
+  which used 0.8 of a core for the 26 minutes it was looked at, and still ran at 02:10. It is a
+  part of Windows and was not stopped. While it runs every time benchmark has the warning
+  "other processes used more than 0.5 cores", so the time of the steps after step35 is not
+  checked (entry 42). The data directory of the rig is under `Desktop`, which this conversion
+  covers: a guess, not looked into, is that the files the rig writes give it work.
 - Seen and not looked into: OTP logs "Cost mismatch" when the cost of a path that the mapper
   calculates is not the cost of the search (`DestinationArrivalPaths`). The logs of the baseline
   have it 45 times for the oslo cases and 85 times for norway, and in the oslo log the difference
@@ -1313,3 +1321,33 @@ What waits for a decision of the user.
   That costs turns of the loop for such a value and saves a call for every other turn; the one
   search with more work is where the first outweighs the second. No test is new:
   `ParetoSetTest` asks `qualify` before every `add` and compares the two answers.
+
+### 42. time check: the steps 38, 40 and 41 against step35: faster, but the report has a warning, so it is owed still
+- where: raptor, step41 (c6a4030c15) against step35, `bench --quick --levels raptor --forks 5
+  --counters --baseline step35 --candidate step41` (01:42 to 02:05,
+  `bench/20261129-014217-step35-vs-step41`)
+- result: no result by the rule: `WARNING: other processes used more than 0.5 cores during a
+  fork` (1.07 to 1.36 cores in each of the ten forks). What the report has: `B faster (6.5%)`,
+  time B/A 0.935 (99 % interval 0.917 to 0.953), B/A of the total time 0.914 (4.52 s to 4.13 s);
+  instructions 0.8744 (0.8320 to 0.9189), cycles 0.9048 (0.8568 to 0.9554) and branch
+  mispredictions 0.9079 (0.8629 to 0.9552), each `B less`; cache misses 0.9558 (0.8998 to
+  1.0153), no significant difference; allocated bytes 0.977. Results identical.
+- note: the other process is `efsui.exe /efs /pdeconvert maintenance`, which Windows started at
+  01:44 and which used 0.8 of a core from then on (measured for six seconds at 02:10: 0.85
+  cores; 1 281 CPU seconds since its start). It is a part of Windows, so it was not stopped:
+  see "For the user". The load was the same for the forks of both builds, and the benchmark
+  runs on four processors of its own, so the numbers are probably right, but a core ran at
+  0.81 of its best speed after the benchmark (0.98 before it). By the time of an item in
+  step20, B/A of the total time: below 10 ms 0.970, 10 to 47 ms 0.933, 47 ms or more 0.901.
+  The ops of the three steps are 0.815 together and the instructions 0.874.
+  All 539 norway cases give the record with build step41 (596 results identical), so that
+  check is not owed.
+  A first run of the benchmark (01:21) stopped after five forks: `The recorder of the CPU
+  counters does not answer`. The recorder (`perf-rig/counters.py record`, a process with
+  administrator rights) was gone, its request file `stop` was not taken, and its trace was
+  still recording, which `wpr -status` showed and `wpr -cancel` ended. Why it was gone is a
+  guess: it reads and deletes the request files without catching an error, and Windows denies
+  access to a file that a virus scanner has open or that is being deleted. The recorder now
+  tries again at the next turn in that case, writes any other error to the file `failed`
+  that the benchmark waits for, and cancels its trace when it fails (cb9fcbbaee on
+  perf/raptor-1, 685001d485 on perf-rig). The second run recorded all ten traces.
