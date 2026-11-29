@@ -1814,7 +1814,8 @@ def wait_for_recorder(out, answer, seconds=600):
         if (out / "failed").exists():
             die("Recording the CPU counters failed: " + (out / "failed").read_text(encoding="utf-8"))
         if time.time() > deadline:
-            die("The recorder of the CPU counters does not answer")
+            die("The recorder of the CPU counters does not answer. If it is gone, its trace may still be "
+                "recording: `wpr -status`, and `wpr -cancel` to end it (as administrator)")
         time.sleep(0.1)
 
 

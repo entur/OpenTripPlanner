@@ -157,26 +157,45 @@ def record_on_request(directory, client):
             (directory / "failed").write_text((run.stdout + run.stderr).strip() or f"wpr {args[0]} failed")
         return run.returncode == 0
 
+    def take(request):
+        """The text of a request file, which is removed, or None if there is no request (yet)."""
+        path = directory / request
+        try:
+            if not path.exists():
+                return None
+            text = path.read_text()
+            path.unlink()
+            return text
+        except OSError:
+            # Windows denies access to a file that another process has open (a virus scanner
+            # reads every new file) and to one it is still deleting: the next turn sees the request
+            return None
+
     kernel32 = ctypes.windll.kernel32
     kernel32.OpenProcess.restype = ctypes.c_void_p
     process = kernel32.OpenProcess(0x00100000, False, client)  # the right to wait for the process
     (directory / "ready").write_text("")
-    # 258: the wait timed out, so the client is still there
-    while kernel32.WaitForSingleObject(ctypes.c_void_p(process), 200) == 258:
-        if (directory / "start").exists() and not recording:
-            (directory / "start").unlink()
-            recording = wpr("-start", str(profile), "-filemode")
+    try:
+        # 258: the wait timed out, so the client is still there
+        while kernel32.WaitForSingleObject(ctypes.c_void_p(process), 200) == 258:
+            if not recording and take("start") is not None:
+                recording = wpr("-start", str(profile), "-filemode")
+                if recording:
+                    (directory / "started").write_text("")
             if recording:
-                (directory / "started").write_text("")
-        if (directory / "stop").exists() and recording:
-            trace = (directory / "stop").read_text()
-            (directory / "stop").unlink()
-            recording = False
-            if wpr("-stop", trace):
-                (directory / "stopped").write_text("")
-        time.sleep(0.1)
-    if recording:
-        wpr("-cancel")  # the client is gone: do not record on
+                trace = take("stop")
+                if trace is not None:
+                    recording = False
+                    if wpr("-stop", trace):
+                        (directory / "stopped").write_text("")
+            time.sleep(0.1)
+    except Exception as error:
+        # The client waits for an answer: tell it why none comes
+        (directory / "failed").write_text(f"the recorder failed: {error!r}")
+        raise
+    finally:
+        if recording:
+            wpr("-cancel")  # the client is gone, or this process fails: do not record on
 
 
 if __name__ == "__main__" and sys.argv[1] == "record":
