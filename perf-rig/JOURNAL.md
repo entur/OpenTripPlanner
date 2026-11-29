@@ -77,6 +77,27 @@ loads on a mispredicted path are counted too. Before an idea adds a lookup or a 
 every ride, boarding or candidate, estimate the cycles and not the instructions, and try the
 time before the tests are written.
 
+Where the work is after step49 (entries 50 and 51, 2026-11-29): the first iteration of a search
+is 16 % of the time of the rounds (129 of 13 612 iterations), round 1 of the later iterations
+10 %, and their rounds 2 to 4 are 63 % (the route scan 47 %, the transfers 11 %, the commit 5 %).
+Only 42 % of the later iterations have a second round. A visit of a route in those rounds has
+26 to 27 stop positions, 4 to 9 trip searches and 2 rides: a third of its positions are before the
+first stop that was reached, but leaving them out gives no time (entry 51). The positions that
+do nothing are cheap, as the candidates of the silent rides were: what is saved must be
+compared in cycles with what finds it, and a test for each pair of a stop and a route (about
+20 M in a pass) costs as much as 20 M stop positions that the processor predicts. The profile of step49
+(`profile/20261129-082444-step49`, 2 356 raptor samples, 12.6 % of them in the heuristic
+search; by compiled method, of the 2 054 samples of the multi-criteria search): the route loop
+17.2 %, `transitToStop` 15.0 %, `StopArrivalParetoSet.positionOf` 9.4 %, the private
+`boardWithRegularTransfer` with the trip search 9.1 %, `transferToStop` 7.2 %, `board` 5.3 %,
+`lambda$routeTransit$0` 4.4 %, `isPruned` 3.9 %, `addTransferArrival` 3.8 %,
+`lambda$applyTransfers$0` 3.7 %, `addStopArrival` 3.5 %, `PatternRideParetoSet.positionOf`
+2.6 %. Nothing is a tenth of the time by itself any more. The allocated bytes:
+`TripPatternForDates.getTripSchedule` 15.5 %, the pattern rides 14.4 %, the arrivals by
+transfer 11.9 %, `TripScheduleSearchFactory.create` 10.7 %, the arrivals by transit 7.6 %,
+`StopArrivalParetoSet.<init>` 6.7 %, the access arrivals 6.0 %, `Arrays.copyOf` 5.3 %,
+`RaptorTransfers.getTransfers` 5.0 %.
+
 How to read a profile, found 2026-11-28 in the second session: the method and line that the
 report gives for a time sample is the debug information nearest to the instruction, and that can
 be in a method that was not running. In the profile of step13, 365 samples of the multi-criteria
@@ -174,17 +195,20 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   destination pruning, the new set of a stop and the growth of the arrays are in them.
   Each is a few tenths of a percent to 1 % of the instructions, and five forks tell 3 % apart at
   best in time and 1.6 % in instructions (the interval of entry 47): try them as one stack.
-- raptor, work, small, after step49: the routes without boarding are all forgotten when one
-  access arrival of an iteration is not that of the iteration before (`TimeBasedBoardingSupport`).
-  0.13 M of the 0.86 M visits of round 1 that find no trip are in such iterations (entry 48),
-  and after each of them every route through an access stop is visited once more. Only the
-  routes through the stops whose access arrivals differ need to be forgotten
-  (`RaptorTransitDataProvider.routeIndexIterator` gives the routes of a set of stops), and an
-  access arrival that is no longer there takes nothing away from what is known: the searches
-  of a route are then fewer, and the smallest margin of more searches is still right. Count
-  first what is left of round 1 after step49: `drafts/tools/count_round1_apply.py` on step49.
-  And the first iteration, which has no exact trip search, remembers nothing: every route is
-  visited once in the second iteration (9 220 visits in a pass, entry 48).
+- raptor, work, small, counted in entry 50: the routes without boarding are all forgotten when
+  one access arrival of an iteration is not that of the iteration before
+  (`TimeBasedBoardingSupport`). After step49 a pass still makes 134 598 visits of round 1 that
+  find no trip (729 406 are left out): 38 396 in the 651 iterations with fewer access arrivals
+  than the iteration before, 85 625 in the 1 093 with more, 9 171 in the 51 with other ones.
+  An access arrival that is no longer there takes nothing away from what is known (the
+  searches of a route are then fewer, and the smallest margin of more searches is still
+  right), if no two accepted access arrivals were at one stop (none are, in the cases; the
+  arrival that is gone may have dominated one that now stays). For an access arrival that is
+  new, only the routes through its stop need to be forgotten: the boarding support does not
+  know the routes of a stop (`RaptorTransitDataProvider.routeIndexIterator` does). All of it
+  would be 0.16 of what step49 left out, so a little under 1 % for a search; the first part
+  alone a third of that. And the first iteration, which has no exact trip search, remembers
+  nothing: every route is visited once in the second iteration (9 220 visits in a pass).
 - raptor, work, small, counted in entry 39: a second expected arrival for a stop would catch
   3.4 to 3.6 M of the 18.8 M candidates that pass the first, 1.0 M of which are kept now, for
   four more comparisons for each of the 18.8 M.
@@ -222,14 +246,6 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
   the configuration in fields has no such limit; it is a rewrite of the 18 lambdas into one
   method, to be checked with `DestinationArrivalParetoSetComparatorsTest`. The cases of the rig
   are 96 % one configuration, so the rig shows no gain of it; it is for production.
-- raptor, work, count first: start the scan of a route at the first stop position that was
-  reached in the round before (the queue of the RAPTOR paper keeps the earliest marked stop of
-  each route). `boardAndAlightRoute` visits every stop position of the pattern, and until the
-  first boarding it only asks `isStopReachedInPreviousRound`. `routeIndexIterator` would have
-  to give the first position with the route (`activeTripPatternsPerStop` has the patterns of a
-  stop, not the positions), a change of the SPI. Count first how many of the 110 M stop
-  positions come before the first boarding attempt of their visit: a counter in the loop for
-  one run. Entry 14 found that the reads of those positions are not where the cache misses are.
 - raptor, not designed, small: the heuristic search is 8.5 % of the raptor samples of step13 (261
   samples, by the callers), in no one place: the route loop 28 % of it, the first read of a
   route 17 %, `MinTravelDurationRoutingStrategy.alight` 18 %, the transfers 14 %, the alight
@@ -256,13 +272,7 @@ the CPU), `memory` (memory layout, `needs time`). `small`: too small to show alo
 
 ## Being tried
 
-raptor, work, a prototype to measure only (never committed as it is): the scan of a route starts
-at the first stop position with a stop that was reached in the round before
-(`../perf-rig-data/drafts/route-scan-from-first-reached-stop/prototype_apply.py` on the code of
-step49). 19.6 M of the 62.6 M stop positions of a pass are before that position
-(`../perf-rig-data/drafts/count-positions-step49.txt`). The prototype keeps the positions in the
-transit data of the request, which a real change must not: undo with `git restore raptor
-application`.
+Nothing.
 
 ## Owed
 
@@ -1612,3 +1622,59 @@ What waits for a decision of the user.
   that the module test leaves out 66 of its 91 visits of round 1, and it passes with the idea
   switched off as well. The trip search of the raptor tests (`TestTripScheduleSearch`) tells
   the margin of a trip it finds.
+
+### 50. count: what is left of round 1 after step49, and the work by the round
+- where: raptor, temporary counters in the code of step49, never committed
+  (`../perf-rig-data/drafts/tools/count_round1_step49_apply.py` and `count_rounds_apply.py`),
+  one pass of `check --quick --tests none` each; results identical
+- result: `../perf-rig-data/drafts/count-round1-step49.txt`: of the 13 483 iterations after the
+  first, 11 692 have the accepted access arrivals of the iteration before, 651 fewer (a
+  subsequence), 1 093 more and 51 other ones; no iteration has two accepted access arrivals at
+  one stop. In round 1 of those iterations 729 406 visits are left out, 134 598 are made and
+  find no trip (1 406, 38 396, 85 625 and 9 171 by the four kinds of iteration) and 77 658 find
+  one.
+  `../perf-rig-data/drafts/count-rounds-step49.txt`: a pass has 2.35 M visits of a route with
+  62.6 M stop positions, 18.2 M trip searches, 4.28 M rides and 34.2 M candidates by transit.
+  By the round, in the iterations after the first (5 688 of the 13 491 have a round 2, 3 502 a
+  round 3, 2 049 a round 4): visits 0.21 M, 0.72 M, 0.61 M, 0.39 M, 0.17 M and 0.09 M for the
+  rounds 1 to 5 and later; candidates 1.3 M, 10.1 M, 9.3 M, 6.1 M, 2.8 M and 1.7 M. The first
+  iteration of the 129 searches has 0.16 M visits and 3.0 M candidates. Of the time measured
+  around the three phases of a round (with the counters): the first iteration 16.2 %; in the
+  later iterations the route scan 5.8 %, 17.7 %, 18.3 %, 10.7 %, 5.0 % and 3.4 % by the round,
+  the commit 7.3 % and the transfers 15.9 % together.
+- note: round 1 of the later iterations accepts 132 438 arrivals by transit and 636 601 by
+  transfer in a pass, and round 2 then visits 717 867 routes: nearly a route for each arrival.
+  The two workers of a via search share the counters, so their iterations are counted twice
+  and in the wrong rows.
+
+### 51. rejected: the scan of a route starts at the first stop that was reached in the round before
+- where: raptor, `DefaultRangeRaptorWorker.boardAndAlightRoute` and
+  `RaptorRoutingRequestTransitData.routeIndexIterator`, a prototype
+  (`../perf-rig-data/drafts/route-scan-from-first-reached-stop/prototype_apply.py`, never
+  committed)
+- result: ops raptor 0.9921 against step49, results identical (`check --quick`). Time:
+  `bench --quick --levels raptor --forks 5 --counters --baseline step49 --candidate try50`
+  (08:53 to 09:09, `bench/20261129-085324-step49-vs-try50`; no warning): `no significant
+  difference`, time B/A 1.009 (99 % interval 0.992 to 1.026), B/A of the total time 1.001.
+  Instructions 0.9947 (0.9761 to 1.0137) and cycles 1.0085 (0.9896 to 1.0278), no significant
+  difference; branch mispredictions 1.0307 (1.0113 to 1.0505), `B more (3.1%)`; cache misses
+  1.0355 (1.0023 to 1.0698), `B more (3.5%)`; allocated bytes 1.001. By the time of an item in
+  step20: below 10 ms 1.013, 10 to 47 ms 0.997, 47 ms or more 1.002
+- why: no time. Counted first (`../perf-rig-data/drafts/count-positions-step49.txt`, with
+  `drafts/tools/count_positions_apply.py`): of the 62.6 M stop positions of a pass, 19.6 M are
+  before the first stop of their visit that was reached in the round before, 22.5 M from the
+  first to the last such stop, 3.2 M after the last in a visit that adds no ride, and 17.2 M
+  after the last in a visit with a ride. The prototype leaves out the first 19.6 M: where the
+  routes of the reached stops are found, it keeps the lowest and the highest position of each
+  route that has one of the stops (a second list of positions beside the patterns of each
+  stop), and the worker starts its loop there. That is 1.8 % fewer ops in the scan and 1.0 %
+  more where the routes are found (about 20 M pairs of a stop and a route in a pass, computed
+  from the ops of `BitSet.set`, each now with a test of the bit and two comparisons), and in
+  time the two cancel: a stop position that
+  nothing happens at is a few predicted branches, as entry 14 found for the read of its set.
+- note: the prototype kept the positions in the transit data of the request, which is shared
+  by the searches of a request; a real change would need a queue of routes that a worker owns
+  (an SPI of its own), and a leaner test for a pair. Neither changes what was measured: the
+  positions that are left out cost too little. The 3.2 M positions after the last reached stop
+  of a visit without a ride were not tried; they are a sixth of what was. What the counts say
+  about where the time is, is in the list of ideas.
