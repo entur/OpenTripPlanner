@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<title>Graph report for OTP Graph</title>
+<meta charset="utf-8">
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css" integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls" crossorigin="anonymous">
+<style>.pure-button{margin-bottom:4px;}</style>
+</head><body>
+<h1>OpenTripPlanner data import issue log InterchangeMaxWaitTimeNotGuaranteed</h1>
+<h2>Graph report for <em>graph.obj</em></h2>
+<p>
+<a class='pure-button button-graphconnectivity' href="GraphConnectivity.html" style='background-color: #FFFF80;'>GraphConnectivity</a>
+<a class='pure-button button-graphislandbicycle' href="GraphIslandBICYCLE.html" style='background-color: #FFD0FF;'>GraphIslandBICYCLE</a>
+<a class='pure-button button-graphislandbicyclenothroughtraffic' href="GraphIslandBICYCLENoThroughTraffic.html" style='background-color: #90C8FF;'>GraphIslandBICYCLENoThroughTraffic</a>
+<a class='pure-button button-graphislandcar' href="GraphIslandCAR.html" style='background-color: #FFE060;'>GraphIslandCAR</a>
+<a class='pure-button button-graphislandcarnothroughtraffic' href="GraphIslandCARNoThroughTraffic.html" style='background-color: #B0FF40;'>GraphIslandCARNoThroughTraffic</a>
+<a class='pure-button button-graphislandwalk' href="GraphIslandWALK.html" style='background-color: #FF80FF;'>GraphIslandWALK</a>
+<a class='pure-button button-graphislandwalknothroughtraffic' href="GraphIslandWALKNoThroughTraffic.html" style='background-color: #70A0FF;'>GraphIslandWALKNoThroughTraffic</a>
+<a class='pure-button button-hopspeedfast' href="HopSpeedFast.html" style='background-color: #FFC000;'>HopSpeedFast</a>
+<a class='pure-button button-hopspeedslow' href="HopSpeedSlow.html" style='background-color: #80FF40;'>HopSpeedSlow</a>
+<a class='pure-button button-hopzerodistance' href="HopZeroDistance.html" style='background-color: #FFB0FF;'>HopZeroDistance</a>
+<a class='pure-button button-hopzerotime' href="HopZeroTime.html" style='background-color: #90E0FF;'>HopZeroTime</a>
+<button class='pure-button pure-button-disabled button-interchangemaxwaittimenotguaranteed' style='background-color: #FFA000;'>InterchangeMaxWaitTimeNotGuaranteed</button>
+<a class='pure-button button-interchangepointmappingfailed' href="InterchangePointMappingFailed.html" style='background-color: #E0FF70;'>InterchangePointMappingFailed</a>
+<a class='pure-button button-interchangewithoutconstraint' href="InterchangeWithoutConstraint.html" style='background-color: #D0A0FF;'>InterchangeWithoutConstraint</a>
+<a class='pure-button button-invalidflexareageometry' href="InvalidFlexAreaGeometry.html" style='background-color: #B0FFFF;'>InvalidFlexAreaGeometry</a>
+<a class='pure-button button-invalidinterchange' href="InvalidInterchange.html" style='background-color: #FF8080;'>InvalidInterchange</a>
+<a class='pure-button button-isolatedstop' href="IsolatedStop.html" style='background-color: #40FF40;'>IsolatedStop</a>
+<a class='pure-button button-missingprojectioninservicelink' href="MissingProjectionInServiceLink.html" style='background-color: #A090FF;'>MissingProjectionInServiceLink</a>
+<a class='pure-button button-nofuturedates' href="NoFutureDates.html" style='background-color: #90FFE0;'>NoFutureDates</a>
+<a class='pure-button button-noticeassignmentwithunknownentity' href="NoticeAssignmentWithUnknownEntity.html" style='background-color: #FF60B0;'>NoticeAssignmentWithUnknownEntity</a>
+<a class='pure-button button-prunedstopisland' href="PrunedStopIsland.html" style='background-color: #70FFB0;'>PrunedStopIsland</a>
+<a class='pure-button button-removedemptytrippattern' href="RemovedEmptyTripPattern.html" style='background-color: #FFFF40;'>RemovedEmptyTripPattern</a>
+<a class='pure-button button-removedmissingserviceidtrip' href="RemovedMissingServiceIdTrip.html" style='background-color: #FFFF80;'>RemovedMissingServiceIdTrip</a>
+<a class='pure-button button-servicejourneypatternhasmultiplesubmodes' href="ServiceJourneyPatternHasMultipleSubModes.html" style='background-color: #FFD0FF;'>ServiceJourneyPatternHasMultipleSubModes</a>
+<a class='pure-button button-servicejourneypatternisempty' href="ServiceJourneyPatternIsEmpty.html" style='background-color: #90C8FF;'>ServiceJourneyPatternIsEmpty</a>
+<a class='pure-button button-servicelinkgeometryerror' href="ServiceLinkGeometryError.html" style='background-color: #FFE060;'>ServiceLinkGeometryError</a>
+<a class='pure-button button-stopplacewithoutquays' href="StopPlaceWithoutQuays.html" style='background-color: #B0FF40;'>StopPlaceWithoutQuays</a>
+<a class='pure-button button-timetabledpassingtimeincompletetime' href="TimetabledPassingTimeIncompleteTime.html" style='background-color: #FF80FF;'>TimetabledPassingTimeIncompleteTime</a>
+<a class='pure-button button-vertexwithoutedges' href="VertexWithoutEdges.html" style='background-color: #70A0FF;'>VertexWithoutEdges</a>
+</p>
+<ul id="log">
+<li>Interchange max-wait-time ignored. Max-wait-time is only supported for guaranteed interchanges. Interchange: [fromJourneyRef=[ref=MOR:ServiceJourney:250_116_1150000048917150,value=],fromPointRef=[ref=MOR:ScheduledStopPoint:15252705,value=],toJourneyRef=[ref=MOR:ServiceJourney:14_124_1150000045705137,value=,version=1],toPointRef=[ref=MOR:ScheduledStopPoint:15258070,value=],advertised=true,guaranteed=false,maximumWaitTime=PT0S,planned=true,staySeated=false,version=1,id=MOR:ServiceJourneyInterchange:1150000048918303]</li>
+<li>Interchange max-wait-time ignored. Max-wait-time is only supported for guaranteed interchanges. Interchange: [fromJourneyRef=[ref=MOR:ServiceJourney:250_121_1150000042496761,value=],fromPointRef=[ref=MOR:ScheduledStopPoint:15252705,value=],toJourneyRef=[ref=MOR:ServiceJourney:14_156_1150000045705425,value=,version=1],toPointRef=[ref=MOR:ScheduledStopPoint:15258070,value=],advertised=true,guaranteed=false,maximumWaitTime=PT0S,planned=true,staySeated=false,version=1,id=MOR:ServiceJourneyInterchange:1150000046367929]</li>
+<li>Interchange max-wait-time ignored. Max-wait-time is only supported for guaranteed interchanges. Interchange: [fromJourneyRef=[ref=MOR:ServiceJourney:250_134_1150000042497892,value=],fromPointRef=[ref=MOR:ScheduledStopPoint:15252705,value=],toJourneyRef=[ref=MOR:ServiceJourney:14_190_1150000045705713,value=,version=1],toPointRef=[ref=MOR:ScheduledStopPoint:15258070,value=],advertised=true,guaranteed=false,maximumWaitTime=PT0S,planned=true,staySeated=false,version=1,id=MOR:ServiceJourneyInterchange:1150000046368105]</li>
+<li>Interchange max-wait-time ignored. Max-wait-time is only supported for guaranteed interchanges. Interchange: [fromJourneyRef=[ref=MOR:ServiceJourney:250_109_1150000046970563,value=],fromPointRef=[ref=MOR:ScheduledStopPoint:15252705,value=],toJourneyRef=[ref=MOR:ServiceJourney:14_128_1150000045705173,value=,version=1],toPointRef=[ref=MOR:ScheduledStopPoint:15258070,value=],advertised=true,guaranteed=false,maximumWaitTime=PT0S,planned=true,staySeated=false,version=1,id=MOR:ServiceJourneyInterchange:1150000046975298]</li>
+<li>Interchange max-wait-time ignored. Max-wait-time is only supported for guaranteed interchanges. Interchange: [fromJourneyRef=[ref=MOR:ServiceJourney:250_135_1150000048917614,value=],fromPointRef=[ref=MOR:ScheduledStopPoint:15252705,value=],toJourneyRef=[ref=MOR:ServiceJourney:14_160_1150000045705461,value=,version=1],toPointRef=[ref=MOR:ScheduledStopPoint:15258070,value=],advertised=true,guaranteed=false,maximumWaitTime=PT0S,planned=true,staySeated=false,version=1,id=MOR:ServiceJourneyInterchange:1150000048918564]</li>
+<li>Interchange max-wait-time ignored. Max-wait-time is only supported for guaranteed interchanges. Interchange: [fromJourneyRef=[ref=MOR:ServiceJourney:250_127_1150000042497257,value=],fromPointRef=[ref=MOR:ScheduledStopPoint:15252705,value=],toJourneyRef=[ref=MOR:ServiceJourney:14_164_1150000045705497,value=,version=1],toPointRef=[ref=MOR:ScheduledStopPoint:15258070,value=],advertised=true,guaranteed=false,maximumWaitTime=PT0S,planned=true,staySeated=false,version=1,id=MOR:ServiceJourneyInterchange:1150000046368018]</li>
+<li>Interchange max-wait-time ignored. Max-wait-time is only supported for guaranteed interchanges. Interchange: [fromJourneyRef=[ref=MOR:ServiceJourney:250_701_1150000046973177,value=],fromPointRef=[ref=MOR:ScheduledStopPoint:15252705,value=],toJourneyRef=[ref=MOR:ServiceJourney:14_720_1150000045705281,value=,version=1],toPointRef=[ref=MOR:ScheduledStopPoint:15258070,value=],advertised=true,guaranteed=false,maximumWaitTime=PT0S,planned=true,staySeated=false,version=1,id=MOR:ServiceJourneyInterchange:1150000048919385]</li>
+<li>Interchange max-wait-time ignored. Max-wait-time is only supported for guaranteed interchanges. Interchange: [fromJourneyRef=[ref=MOR:ServiceJourney:250_123_1150000042496974,value=],fromPointRef=[ref=MOR:ScheduledStopPoint:15252705,value=],toJourneyRef=[ref=MOR:ServiceJourney:14_156_1150000045705425,value=,version=1],toPointRef=[ref=MOR:ScheduledStopPoint:15258070,value=],advertised=true,guaranteed=false,maximumWaitTime=PT0S,planned=true,staySeated=false,version=1,id=MOR:ServiceJourneyInterchange:1150000046367946]</li>
+</ul>
+</body></html>

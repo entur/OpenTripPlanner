@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<title>Graph report for OTP Graph</title>
+<meta charset="utf-8">
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css" integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls" crossorigin="anonymous">
+<style>.pure-button{margin-bottom:4px;}</style>
+</head><body>
+<h1>OpenTripPlanner data import issue log RemovedEmptyTripPattern</h1>
+<h2>Graph report for <em>graph.obj</em></h2>
+<p>
+<a class='pure-button button-graphconnectivity' href="GraphConnectivity.html" style='background-color: #FFFF80;'>GraphConnectivity</a>
+<a class='pure-button button-graphislandbicycle' href="GraphIslandBICYCLE.html" style='background-color: #FFD0FF;'>GraphIslandBICYCLE</a>
+<a class='pure-button button-graphislandbicyclenothroughtraffic' href="GraphIslandBICYCLENoThroughTraffic.html" style='background-color: #90C8FF;'>GraphIslandBICYCLENoThroughTraffic</a>
+<a class='pure-button button-graphislandcar' href="GraphIslandCAR.html" style='background-color: #FFE060;'>GraphIslandCAR</a>
+<a class='pure-button button-graphislandcarnothroughtraffic' href="GraphIslandCARNoThroughTraffic.html" style='background-color: #B0FF40;'>GraphIslandCARNoThroughTraffic</a>
+<a class='pure-button button-graphislandwalk' href="GraphIslandWALK.html" style='background-color: #FF80FF;'>GraphIslandWALK</a>
+<a class='pure-button button-graphislandwalknothroughtraffic' href="GraphIslandWALKNoThroughTraffic.html" style='background-color: #70A0FF;'>GraphIslandWALKNoThroughTraffic</a>
+<a class='pure-button button-hopspeedfast' href="HopSpeedFast.html" style='background-color: #FFC000;'>HopSpeedFast</a>
+<a class='pure-button button-hopspeedslow' href="HopSpeedSlow.html" style='background-color: #80FF40;'>HopSpeedSlow</a>
+<a class='pure-button button-hopzerodistance' href="HopZeroDistance.html" style='background-color: #FFB0FF;'>HopZeroDistance</a>
+<a class='pure-button button-hopzerotime' href="HopZeroTime.html" style='background-color: #90E0FF;'>HopZeroTime</a>
+<a class='pure-button button-interchangemaxwaittimenotguaranteed' href="InterchangeMaxWaitTimeNotGuaranteed.html" style='background-color: #FFA000;'>InterchangeMaxWaitTimeNotGuaranteed</a>
+<a class='pure-button button-interchangepointmappingfailed' href="InterchangePointMappingFailed.html" style='background-color: #E0FF70;'>InterchangePointMappingFailed</a>
+<a class='pure-button button-interchangewithoutconstraint' href="InterchangeWithoutConstraint.html" style='background-color: #D0A0FF;'>InterchangeWithoutConstraint</a>
+<a class='pure-button button-invalidflexareageometry' href="InvalidFlexAreaGeometry.html" style='background-color: #B0FFFF;'>InvalidFlexAreaGeometry</a>
+<a class='pure-button button-invalidinterchange' href="InvalidInterchange.html" style='background-color: #FF8080;'>InvalidInterchange</a>
+<a class='pure-button button-isolatedstop' href="IsolatedStop.html" style='background-color: #40FF40;'>IsolatedStop</a>
+<a class='pure-button button-missingprojectioninservicelink' href="MissingProjectionInServiceLink.html" style='background-color: #A090FF;'>MissingProjectionInServiceLink</a>
+<a class='pure-button button-nofuturedates' href="NoFutureDates.html" style='background-color: #90FFE0;'>NoFutureDates</a>
+<a class='pure-button button-noticeassignmentwithunknownentity' href="NoticeAssignmentWithUnknownEntity.html" style='background-color: #FF60B0;'>NoticeAssignmentWithUnknownEntity</a>
+<a class='pure-button button-prunedstopisland' href="PrunedStopIsland.html" style='background-color: #70FFB0;'>PrunedStopIsland</a>
+<button class='pure-button pure-button-disabled button-removedemptytrippattern' style='background-color: #FFFF40;'>RemovedEmptyTripPattern</button>
+<a class='pure-button button-removedmissingserviceidtrip' href="RemovedMissingServiceIdTrip.html" style='background-color: #FFFF80;'>RemovedMissingServiceIdTrip</a>
+<a class='pure-button button-servicejourneypatternhasmultiplesubmodes' href="ServiceJourneyPatternHasMultipleSubModes.html" style='background-color: #FFD0FF;'>ServiceJourneyPatternHasMultipleSubModes</a>
+<a class='pure-button button-servicejourneypatternisempty' href="ServiceJourneyPatternIsEmpty.html" style='background-color: #90C8FF;'>ServiceJourneyPatternIsEmpty</a>
+<a class='pure-button button-servicelinkgeometryerror' href="ServiceLinkGeometryError.html" style='background-color: #FFE060;'>ServiceLinkGeometryError</a>
+<a class='pure-button button-stopplacewithoutquays' href="StopPlaceWithoutQuays.html" style='background-color: #B0FF40;'>StopPlaceWithoutQuays</a>
+<a class='pure-button button-timetabledpassingtimeincompletetime' href="TimetabledPassingTimeIncompleteTime.html" style='background-color: #FF80FF;'>TimetabledPassingTimeIncompleteTime</a>
+<a class='pure-button button-vertexwithoutedges' href="VertexWithoutEdges.html" style='background-color: #70A0FF;'>VertexWithoutEdges</a>
+</p>
+<ul id="log">
+<li>Removed trip pattern EN:NIA:JourneyPattern:1_0_1 as it contains no trips</li>
+<li>Removed trip pattern EN:FLI:JourneyPattern:13607028 as it contains no trips</li>
+<li>Removed trip pattern EN:NIA:JourneyPattern:1_0_0 as it contains no trips</li>
+<li>Removed trip pattern EN:FTR:JourneyPattern:3f0a4387-43c2-4b3d-994d-831404818159 as it contains no trips</li>
+<li>Removed trip pattern EN:FTR:JourneyPattern:82b99c08-ebd9-47d7-b093-9ac01f1771cf as it contains no trips</li>
+<li>Removed trip pattern EN:FTR:JourneyPattern:f6443453-e4b6-4f87-8832-59a8390d257d as it contains no trips</li>
+<li>Removed trip pattern EN:FTR:JourneyPattern:9451c651-69a6-4d86-806a-44df3d6c3cca as it contains no trips</li>
+<li>Removed trip pattern EN:FTR:JourneyPattern:8a1a7565-234c-4977-8c59-1f1f1d2efbc4 as it contains no trips</li>
+<li>Removed trip pattern EN:FTR:JourneyPattern:8c36604d-b887-4a8b-9e01-d31916b377d6 as it contains no trips</li>
+<li>Removed trip pattern EN:GOF:JourneyPattern:2_0_5_0 as it contains no trips</li>
+<li>Removed trip pattern EN:NIA:JourneyPattern:2_0_1 as it contains no trips</li>
+<li>Removed trip pattern EN:STB:JourneyPattern:dbfc78d2-b4ec-4bf8-a86f-29a334450888 as it contains no trips</li>
+<li>Removed trip pattern EN:BEF:JourneyPattern:6b44f811-270f-4e72-8e09-54996ec72bf6 as it contains no trips</li>
+<li>Removed trip pattern EN:STB:JourneyPattern:44b11c57-9129-4292-b652-530aff66a21c as it contains no trips</li>
+<li>Removed trip pattern EN:TTS:JourneyPattern:db614fde-9ded-44bc-968f-ccf08a84752f as it contains no trips</li>
+<li>Removed trip pattern EN:ATU:JourneyPattern:696aaed5-6c12-48c9-9019-be11d25bd4af as it contains no trips</li>
+<li>Removed trip pattern EN:FTR:JourneyPattern:edad1c76-3298-40ec-a7f2-4e0921745609 as it contains no trips</li>
+<li>Removed trip pattern EN:FTR:JourneyPattern:9212613b-5c8a-4172-bcc8-bf92fb7c242b as it contains no trips</li>
+<li>Removed trip pattern EN:NIA:JourneyPattern:2_0_2 as it contains no trips</li>
+<li>Removed trip pattern EN:NYC:JourneyPattern:1_0_0 as it contains no trips</li>
+<li>Removed trip pattern EN:TTS:JourneyPattern:157942ac-7f01-40f6-aeda-805e72464c36 as it contains no trips</li>
+<li>Removed trip pattern EN:SJV:JourneyPattern:1-0 as it contains no trips</li>
+<li>Removed trip pattern EN:ATU:JourneyPattern:1532b18b-5f69-4e60-b73f-7f5c68a67358 as it contains no trips</li>
+<li>Removed trip pattern EN:VOG:JourneyPattern:42739104-78dc-46b9-be2a-bae202b48e34 as it contains no trips</li>
+<li>Removed trip pattern EN:TTS:JourneyPattern:0a6933d1-27bb-408a-96a2-407595693910 as it contains no trips</li>
+<li>Removed trip pattern EN:BOR:JourneyPattern:S40_Outbound_200804113764200_200804113764180 as it contains no trips</li>
+<li>Removed trip pattern EN:STB:JourneyPattern:03716ab6-2e36-4ab1-8fd9-9f87c3840d10 as it contains no trips</li>
+<li>Removed trip pattern EN:ATU:JourneyPattern:b580cd46-576e-4e82-99c3-7d76a4e45ecc as it contains no trips</li>
+<li>Removed trip pattern EN:GOF:JourneyPattern:2_1_6_1 as it contains no trips</li>
+<li>Removed trip pattern EN:FTR:JourneyPattern:57324d15-1770-4215-8b58-bddb5f00bd97 as it contains no trips</li>
+<li>Removed trip pattern EN:STB:JourneyPattern:88370fdf-5589-43e0-a3c2-3b0f16ac3176 as it contains no trips</li>
+<li>Removed trip pattern EN:BEF:JourneyPattern:a7e120be-751f-4b2b-84a4-2c85be51c37a as it contains no trips</li>
+<li>Removed trip pattern EN:BEF:JourneyPattern:4ae0536e-b00a-4d21-b1cd-af2f097eef04 as it contains no trips</li>
+</ul>
+</body></html>

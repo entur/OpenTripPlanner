@@ -1,0 +1,3917 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [ {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:64 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.91758,63.390133]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f10"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:57 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.9176,63.3897]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f11"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:72 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[7.139198,60.743883]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f12"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:5051 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.620647,59.482758]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f13"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:68608 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.212596,62.617258]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f14"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:68618 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.220809,62.616795]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f15"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:68617 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.221199,62.617079]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f16"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:68616 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.220699,62.616657]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f17"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:68615 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.22035,62.616753]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f18"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:68611 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.212378,62.61727]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f19"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:2572 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.060564,59.47189]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f1a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:2532 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.994735,59.479767]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f1b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:67762 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[8.69994,63.095083]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f1c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:67568 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.202063,62.604843]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f1d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:67567 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.202068,62.60478]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f1e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:1019 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.498992,59.37792]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f1f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:1013 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.298478,59.884014]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f20"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:1006 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.2978,59.884004]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f21"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:1005 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.297872,59.884028]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f22"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:1004 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.297998,59.884061]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f23"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:1039 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.440879,59.2292]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f24"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:1033 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.4403,59.228998]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f25"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:1022 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.498987,59.378088]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f26"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:1120 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.299755,58.286776]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f27"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:1118 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.298897,58.287512]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f28"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:66161 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[8.603385,62.760616]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f29"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:66900 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.199003,62.607933]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f2a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:66899 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.198917,62.608013]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f2b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:65934 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.18098,62.632065]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f2c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:65933 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.180993,62.632137]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f2d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:65437 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.161793,62.61312]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f2e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:65432 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.161853,62.61316]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f2f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:14723 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.298336,59.883892]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f30"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:14721 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.289735,59.879436]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f31"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:14713 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.589213,60.701595]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f32"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99400 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.694962,56.043342]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f33"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99404 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.169105,58.939636]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f34"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99401 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.865642,56.670106]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f35"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99402 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.186702,55.707769]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f36"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99360 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.25007,59.077268]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f37"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99361 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.226756,58.958006]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f38"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99355 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.173324,58.936523]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f39"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99356 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.22593,59.070251]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f3a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99353 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.223073,58.955936]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f3b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99354 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.19222,58.94801]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f3c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99357 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.182601,58.942938]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f3d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99351 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.214327,59.029785]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f3e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99352 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.234462,58.981558]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f3f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99350 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.217148,59.057107]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f40"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99344 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.231753,59.024881]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f41"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99345 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.235932,58.965484]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f42"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99342 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.202742,59.035097]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f43"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99343 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.232088,59.006799]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f44"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99348 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.232158,58.988546]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f45"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99349 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.231689,58.998822]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f46"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99346 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.235186,58.977724]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f47"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99347 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.2171,59.06538]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f48"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99340 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.238287,59.073613]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f49"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99341 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.219187,59.048319]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f4a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99333 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.13936,54.316967]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f4b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99334 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.540116,57.435158]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f4c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99337 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.185166,58.945216]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f4d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99338 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.177713,58.940256]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f4e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99335 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.210169,58.951588]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f4f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99339 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.209954,59.064896]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f50"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99326 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.169689,58.933455]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f51"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99324 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.595969,55.701157]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f52"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99329 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[9.968491,57.59206]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f53"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99304 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.484546,59.979855]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f54"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99305 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.484025,59.981792]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f55"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99399 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.277118,57.168018]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f56"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99397 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.350765,58.720485]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f57"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99398 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.816483,58.353389]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f58"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99391 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.000087,55.607922]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f59"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99392 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.97226,57.710236]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f5a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99390 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.832836,59.248539]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f5b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99395 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.565446,55.669742]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f5c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99396 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.644743,55.629477]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f5d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99393 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.517424,56.931931]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f5e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99388 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.511847,59.326889]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f5f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99389 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.108292,59.316502]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f60"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99386 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.056374,59.330845]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f61"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99387 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.494169,59.379254]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f62"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99384 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.210885,59.277677]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f63"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99385 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.55339,59.608427]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f64"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99382 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.853213,59.507195]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f65"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99383 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.131197,59.39436]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f66"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99364 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.143193,59.367771]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f67"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99221 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.100295,63.316381]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f68"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99222 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.099545,63.31621]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f69"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99220 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[33.077128,68.95986]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f6a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99218 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[31.314694,69.512484]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f6b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99219 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[33.140178,68.932571]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f6c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99265 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.366596,59.768718]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f6d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99260 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.090921,63.317265]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f6e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99264 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.366762,59.768699]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f6f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99261 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.100748,63.31625]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f70"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99262 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.100748,63.31625]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f71"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99257 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.290157,59.879696]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f72"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99258 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.290089,59.879564]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f73"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99259 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.09084,63.317148]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f74"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99250 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.298666,59.884022]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f75"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99249 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.297598,59.883939]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f76"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99146 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.836875,68.349549]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f77"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99144 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.334642,67.825822]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f78"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99145 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.22553,67.852231]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f79"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99133 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.087031,65.815886]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f7a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99134 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.249746,65.710627]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f7b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99131 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.81114,66.11329]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f7c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99132 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.03567,65.94672]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f7d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99090 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.828802,68.348954]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f7e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99091 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.200049,67.867697]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f7f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98493 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.174016,58.936902]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f80"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98492 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.210118,59.064823]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f81"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98486 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[33.419423,69.074925]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f82"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98487 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[33.415693,69.060045]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f83"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98484 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[33.157906,69.040777]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f84"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98485 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[33.301064,69.058006]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f85"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98488 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[33.0148,68.853423]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f86"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98482 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[32.493035,68.788319]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f87"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98483 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[33.091177,68.979229]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f88"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98480 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[31.695596,68.668134]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f89"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98481 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[32.242299,68.739401]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f8a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98479 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[28.939265,68.551631]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f8b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98477 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[33.070616,68.97151]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f8c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98478 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[32.764225,68.786818]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f8d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98462 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[31.158042,69.517033]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f8e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98291 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[33.074297,68.970008]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f8f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98151 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[24.128953,70.992232]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f90"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98138 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[23.901847,71.005324]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f91"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98123 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[31.812737,69.4813]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f92"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98121 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[24.128391,70.99168]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f93"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98857 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.041,65.05944]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f94"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98940 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.95459,64.75292]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f95"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98934 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.21991,66.62657]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f96"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98935 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.33497,66.54738]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f97"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98938 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[19.17946,65.59266]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f98"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98939 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.03104,65.0542]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f99"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98936 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.96557,66.38962]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f9a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98937 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.89626,66.05262]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f9b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98691 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[4.940757,59.213675]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f9c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98692 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[4.949701,59.208937]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f9d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98690 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[4.741747,59.251821]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f9e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:98612 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.039362,59.997276]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6f9f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:97968 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[30.820599,69.426042]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fa0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:97794 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[30.222616,69.407499]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fa1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:97646 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[27.1951,69.102561]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fa2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:97704 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[23.056785,69.939012]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fa3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:91005 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.717009,69.895653]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fa4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:91006 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.717076,69.895641]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fa5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:91001 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.739409,69.905945]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fa6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:46111 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.513715,59.040276]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fa7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:89290 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.695434,69.855711]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fa8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:89295 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.696271,69.880493]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fa9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:89296 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.696348,69.880494]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6faa"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:89284 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.691325,69.857119]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fab"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:89285 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.691268,69.85709]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fac"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:88748 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.690013,69.870345]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fad"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:88749 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.690079,69.870339]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fae"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:85149 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.932862,68.278019]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6faf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:84952 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.903111,65.952149]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fb0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:84645 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.698833,68.088508]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fb1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:110186 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[7.91497,63.181561]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fb2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:110128 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.655563,64.483522]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fb3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:110496 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.299299,59.883666]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fb4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:83300 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.003752,67.94891]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fb5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:83021 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.931672,68.278011]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fb6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:83009 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.847044,68.232269]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fb7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:83007 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.937354,68.30776]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fb8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:82708 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.400631,68.088285]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fb9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:82472 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.575422,66.235284]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fba"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:82214 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.937009,68.308059]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fbb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:82227 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.930047,65.993213]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fbc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:81786 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.848779,68.231361]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fbd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:81943 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.003744,66.046452]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fbe"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:80936 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.100542,63.316272]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fbf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:630 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.973617,57.711011]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fc0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:623 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.974328,57.709438]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fc1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:624 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.975575,57.709077]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fc2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:625 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.974186,57.709646]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fc3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:626 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.974121,57.709747]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fc4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:586 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.238823,63.315217]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fc5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:585 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.238558,63.314991]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fc6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:594 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.472173,63.342759]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fc7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:590 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.472076,63.342444]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fc8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:205 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.829497,59.627157]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fc9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:216 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.341455,63.288819]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fca"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:210 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.3382,63.2896]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fcb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:320 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.220654,59.519617]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fcc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:302 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.110916,59.067023]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fcd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:309 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.110321,59.066437]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fce"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:113 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.9331,58.913524]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fcf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:119 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.932011,58.913153]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fd0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:173 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.051524,59.557092]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fd1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:928 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.6569,63.3086]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fd2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:925 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.36699,59.768755]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fd3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:959 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.10041,63.316017]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fd4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:964 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.100636,63.316215]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fd5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:962 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.099397,63.316081]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fd6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:960 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.099413,63.316196]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fd7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:938 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.211217,59.277921]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fd8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:975 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.108218,59.316695]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fd9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:977 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.107082,59.317106]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fda"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:987 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.448642,63.326087]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fdb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:983 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.447928,63.326078]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fdc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:764 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.583058,59.391428]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fdd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:677 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.592416,59.653513]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fde"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:672 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.591188,59.653639]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fdf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:671 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.590147,59.653725]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fe0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:806 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.636954,63.171058]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fe1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:801 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.6374,63.1704]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fe2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:809 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.631139,63.178731]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fe3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:817 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.274293,58.35924]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fe4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:814 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.273847,58.359297]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fe5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:813 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.631319,63.178734]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fe6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:874 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.539067,63.321584]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fe7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:875 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.075195,63.3992]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fe8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:882 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.077606,63.39831]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fe9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:865 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.31624,59.504699]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fea"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:867 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.539,63.3213]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6feb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:868 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.316232,59.504511]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fec"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:35347 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[9.732425,59.058946]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fed"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:106110 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.26932,62.587132]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fee"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:105889 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[7.534929,58.06797]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fef"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:105887 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[7.534454,58.069207]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ff0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:105888 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[7.535039,58.068398]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ff1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:105025 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[9.43669,63.46411]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ff2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:105174 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.077641,63.398641]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ff3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:105176 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.07071,63.401388]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ff4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:105175 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.075313,63.399233]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ff5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:104328 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.2938,63.817559]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ff6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:104327 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[19.713383,64.203128]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ff7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:104329 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.293609,63.817549]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ff8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:104330 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[19.48421,63.578601]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ff9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:104707 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.813527,58.353149]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ffa"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:103993 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.060365,57.474598]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ffb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:103618 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.61187,56.032684]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ffc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102709 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.649681,55.630008]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ffd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102710 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.112971,59.352689]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6ffe"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102711 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.669071,53.866164]},
+    "id" : "fid-55efd73_1a2318e0dfb_-6fff"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102712 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.011608,53.551941]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7000"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102647 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.973598,57.709034]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7001"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102577 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.828984,59.426065]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7002"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102578 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.295879,57.667928]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7003"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102579 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.899406,58.446568]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7004"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102586 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.132275,58.32214]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7005"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102580 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.046919,58.537041]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7006"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102581 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.619453,58.419199]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7007"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102582 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.187244,58.596794]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7008"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102583 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.001155,58.749214]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7009"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102592 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.493217,59.37926]},
+    "id" : "fid-55efd73_1a2318e0dfb_-700a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102593 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.652581,55.629843]},
+    "id" : "fid-55efd73_1a2318e0dfb_-700b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102434 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.274022,58.359278]},
+    "id" : "fid-55efd73_1a2318e0dfb_-700c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102435 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.274923,58.359114]},
+    "id" : "fid-55efd73_1a2318e0dfb_-700d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102436 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.275443,58.359283]},
+    "id" : "fid-55efd73_1a2318e0dfb_-700e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102437 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.298999,58.287559]},
+    "id" : "fid-55efd73_1a2318e0dfb_-700f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102438 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.299143,58.287625]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7010"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102941 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.166985,59.248895]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7011"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102942 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.018632,59.329039]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7012"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102943 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.504421,59.369913]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7013"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102944 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.523716,59.381955]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7014"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102946 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.101389,59.427385]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7015"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102947 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.787418,60.003009]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7016"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102948 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.537527,60.072316]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7017"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102949 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.402789,60.13456]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7018"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102950 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.183771,60.150296]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7019"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102951 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.897214,58.878696]},
+    "id" : "fid-55efd73_1a2318e0dfb_-701a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102952 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.789926,58.749078]},
+    "id" : "fid-55efd73_1a2318e0dfb_-701b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102953 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.700887,58.698003]},
+    "id" : "fid-55efd73_1a2318e0dfb_-701c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102954 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.621124,58.667714]},
+    "id" : "fid-55efd73_1a2318e0dfb_-701d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102955 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.543661,58.633182]},
+    "id" : "fid-55efd73_1a2318e0dfb_-701e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102956 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.495784,58.568929]},
+    "id" : "fid-55efd73_1a2318e0dfb_-701f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102957 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.509989,58.530338]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7020"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102958 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.421192,58.490397]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7021"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102959 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.297462,58.465884]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7022"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102960 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.160996,58.425311]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7023"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102961 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.866082,57.918204]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7024"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102962 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.076641,57.906834]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7025"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102963 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.123633,57.859948]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7026"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102964 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.230943,57.785555]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7027"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102974 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-2.273333,53.362113]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7028"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102975 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-2.854461,53.337228]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7029"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102976 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-1.288995,59.877567]},
+    "id" : "fid-55efd73_1a2318e0dfb_-702a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102977 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-1.709747,55.037024]},
+    "id" : "fid-55efd73_1a2318e0dfb_-702b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102978 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.790905,48.354082]},
+    "id" : "fid-55efd73_1a2318e0dfb_-702c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102979 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.764917,51.278938]},
+    "id" : "fid-55efd73_1a2318e0dfb_-702d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102908 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.696977,57.505735]},
+    "id" : "fid-55efd73_1a2318e0dfb_-702e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102910 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.164089,58.504435]},
+    "id" : "fid-55efd73_1a2318e0dfb_-702f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102911 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.439476,58.383212]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7030"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102912 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.550246,58.401415]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7031"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102913 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.852829,58.390499]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7032"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102914 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.553717,58.176072]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7033"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102915 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.819782,58.667867]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7034"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102916 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.824497,58.711852]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7035"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102917 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.940722,58.748148]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7036"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102918 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.989415,58.834618]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7037"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102919 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.04645,58.943766]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7038"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102909 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.41171,57.793816]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7039"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102920 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.084854,58.98016]},
+    "id" : "fid-55efd73_1a2318e0dfb_-703a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102921 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.804978,56.877018]},
+    "id" : "fid-55efd73_1a2318e0dfb_-703b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102922 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.823604,56.85462]},
+    "id" : "fid-55efd73_1a2318e0dfb_-703c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102923 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.053925,57.017813]},
+    "id" : "fid-55efd73_1a2318e0dfb_-703d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102929 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.168858,57.123883]},
+    "id" : "fid-55efd73_1a2318e0dfb_-703e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102930 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.126318,57.301231]},
+    "id" : "fid-55efd73_1a2318e0dfb_-703f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102931 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.081149,57.426441]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7040"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102932 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.021755,57.491845]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7041"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102933 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.976398,57.6642]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7042"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102934 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.693656,57.653059]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7043"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102935 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.862356,57.85916]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7044"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102936 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.97591,58.038711]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7045"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102937 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.050132,58.195867]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7046"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102938 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.645046,59.162382]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7047"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102939 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.643152,59.174955]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7048"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102981 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.561332,48.120096]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7049"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102982 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-6.244193,53.427192]},
+    "id" : "fid-55efd73_1a2318e0dfb_-704a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102983 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.880322,51.109423]},
+    "id" : "fid-55efd73_1a2318e0dfb_-704b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102984 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.827396,52.415109]},
+    "id" : "fid-55efd73_1a2318e0dfb_-704c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102985 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.894886,53.593065]},
+    "id" : "fid-55efd73_1a2318e0dfb_-704d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102986 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[19.071794,50.471108]},
+    "id" : "fid-55efd73_1a2318e0dfb_-704e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102987 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[8.561268,47.451483]},
+    "id" : "fid-55efd73_1a2318e0dfb_-704f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102988 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[6.107883,46.230737]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7050"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102980 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.266498,50.106804]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7051"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102834 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[24.971682,60.315941]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7052"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102835 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.649373,55.628641]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7053"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102856 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.295139,57.668056]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7054"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102857 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[9.870948,57.086854]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7055"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102858 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[9.147921,55.746065]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7056"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102861 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-7.278957,62.06736]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7057"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102862 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[2.570994,49.003955]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7058"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102863 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[2.369458,48.728461]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7059"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102864 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-22.623768,63.996642]},
+    "id" : "fid-55efd73_1a2318e0dfb_-705a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102865 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[25.279941,54.643055]},
+    "id" : "fid-55efd73_1a2318e0dfb_-705b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102866 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[23.979407,56.922133]},
+    "id" : "fid-55efd73_1a2318e0dfb_-705c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102868 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[4.763904,52.309148]},
+    "id" : "fid-55efd73_1a2318e0dfb_-705d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102869 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.466127,54.382183]},
+    "id" : "fid-55efd73_1a2318e0dfb_-705e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102872 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[19.801564,50.072349]},
+    "id" : "fid-55efd73_1a2318e0dfb_-705f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102873 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.972053,52.171553]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7060"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102874 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[24.79934,59.416396]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7061"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102875 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[8.54956,55.521691]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7062"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102876 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.005509,53.632075]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7063"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102877 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.508592,52.364031]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7064"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102878 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.291606,52.554053]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7065"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102882 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-2.203601,57.200452]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7066"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102883 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-3.363871,55.948413]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7067"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102884 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-0.162992,51.155837]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7068"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102885 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-0.451089,51.472382]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7069"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102886 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[-0.376604,51.879677]},
+    "id" : "fid-55efd73_1a2318e0dfb_-706a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102887 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[0.261784,51.889683]},
+    "id" : "fid-55efd73_1a2318e0dfb_-706b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102888 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[37.413082,55.972838]},
+    "id" : "fid-55efd73_1a2318e0dfb_-706c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102889 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[8.572426,50.05025]},
+    "id" : "fid-55efd73_1a2318e0dfb_-706d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102890 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[24.073826,54.966989]},
+    "id" : "fid-55efd73_1a2318e0dfb_-706e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102891 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[4.483387,50.898878]},
+    "id" : "fid-55efd73_1a2318e0dfb_-706f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102892 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[22.715186,51.235553]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7070"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102140 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.07589,63.40232]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7071"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102162 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.10982,63.309587]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7072"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102029 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.855149,59.381491]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7073"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102058 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.107588,59.316529]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7074"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102001 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.220533,59.519285]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7075"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102062 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[30.694857,69.803946]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7076"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102071 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.265278,59.919531]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7077"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102072 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.265876,59.919936]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7078"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:102073 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.265782,59.919869]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7079"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101353 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.816531,58.353458]},
+    "id" : "fid-55efd73_1a2318e0dfb_-707a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101354 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.81648,58.353666]},
+    "id" : "fid-55efd73_1a2318e0dfb_-707b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101355 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.816442,58.353868]},
+    "id" : "fid-55efd73_1a2318e0dfb_-707c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101356 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.816279,58.353904]},
+    "id" : "fid-55efd73_1a2318e0dfb_-707d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101357 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.816327,58.353697]},
+    "id" : "fid-55efd73_1a2318e0dfb_-707e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101358 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.816383,58.353496]},
+    "id" : "fid-55efd73_1a2318e0dfb_-707f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101359 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.816432,58.353297]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7080"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101350 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.816692,58.352861]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7081"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101351 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.816641,58.353056]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7082"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101352 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.81659,58.353254]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7083"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101368 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.552379,59.607642]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7084"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101360 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.816483,58.353092]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7085"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101309 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.93141,57.720124]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7086"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101310 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.16407,57.784362]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7087"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101311 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.187153,55.706442]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7088"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:74363 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.325485,63.32421]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7089"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:74364 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.325137,63.324175]},
+    "id" : "fid-55efd73_1a2318e0dfb_-708a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101254 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.946446,59.218244]},
+    "id" : "fid-55efd73_1a2318e0dfb_-708b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101255 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.946588,59.218198]},
+    "id" : "fid-55efd73_1a2318e0dfb_-708c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101251 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.945958,59.218421]},
+    "id" : "fid-55efd73_1a2318e0dfb_-708d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101252 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.946111,59.218362]},
+    "id" : "fid-55efd73_1a2318e0dfb_-708e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101253 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.94625,59.21831]},
+    "id" : "fid-55efd73_1a2318e0dfb_-708f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101112 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.651132,55.629023]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7090"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101113 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.931898,59.652035]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7091"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101114 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.927778,59.644011]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7092"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101115 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.928915,59.649354]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7093"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101116 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.924623,59.64554]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7094"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101117 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.928486,59.647584]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7095"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101177 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[25.71467,66.498701]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7096"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101170 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[26.638477,67.198204]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7097"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101171 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[27.333169,68.33493]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7098"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101172 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[27.332182,68.334622]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7099"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101173 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[25.71496,66.498667]},
+    "id" : "fid-55efd73_1a2318e0dfb_-709a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101174 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[25.714402,66.498727]},
+    "id" : "fid-55efd73_1a2318e0dfb_-709b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101175 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[25.715228,66.498637]},
+    "id" : "fid-55efd73_1a2318e0dfb_-709c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101176 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[25.715464,66.49859]},
+    "id" : "fid-55efd73_1a2318e0dfb_-709d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101180 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[25.827897,66.557907]},
+    "id" : "fid-55efd73_1a2318e0dfb_-709e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101157 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[27.427197,68.419551]},
+    "id" : "fid-55efd73_1a2318e0dfb_-709f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101158 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[27.093401,68.183233]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70a0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101159 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[27.121543,68.100116]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70a1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101151 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[27.198951,69.10374]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70a2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101152 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[27.027317,68.906482]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70a3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101153 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[27.542633,68.652419]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70a4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101154 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[27.420502,68.608419]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70a5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101166 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[26.589937,67.419312]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70a6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101167 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[26.395104,67.02014]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70a7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101168 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[26.395833,67.020123]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70a8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101169 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[26.639206,67.196698]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70a9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101160 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[27.120931,68.099103]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70aa"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101162 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[26.590479,67.419428]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ab"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101163 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[26.59031,67.419402]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ac"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101164 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[26.590197,67.419369]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ad"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:101165 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[26.590063,67.419342]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ae"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100650 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.279705,52.507063]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70af"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100601 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[19.749749,63.908469]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70b0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100600 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.06199,59.313582]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70b1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100603 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[19.749633,63.908463]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70b2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100602 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[19.749936,63.908478]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70b3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100124 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.001397,55.609234]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70b4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100123 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.001426,55.609187]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70b5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100122 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.00336,55.608943]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70b6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100121 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.003336,55.608967]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70b7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100128 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.001254,55.609486]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70b8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100127 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.001509,55.609031]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70b9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100126 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.00134,55.609333]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ba"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100125 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.001485,55.60908]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70bb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100129 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.001314,55.609378]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70bc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100120 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.002708,55.608843]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70bd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100133 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.001145,55.609726]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70be"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100132 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.00111,55.609773]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70bf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100131 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.001051,55.609901]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70c0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100130 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.001021,55.609946]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70c1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100146 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.201779,59.269571]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70c2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100145 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.201822,59.269557]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70c3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100144 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.201956,59.269516]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70c4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100117 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.001381,55.608724]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70c5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100116 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.00078,55.608575]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70c6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100115 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.000745,55.608637]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70c7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100119 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.002687,55.608866]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70c8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100118 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.001415,55.608677]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70c9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100168 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.228086,58.958338]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ca"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100167 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.236031,58.965614]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70cb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100166 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.174029,58.936744]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70cc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100165 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.174024,58.936803]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70cd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100169 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.178195,58.940292]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ce"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100164 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.174024,58.936855]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70cf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100179 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.232179,59.006695]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70d0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100178 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.23271,58.998062]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70d1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100177 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.232595,58.989638]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70d2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100176 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.23466,58.981592]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70d3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100171 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.185504,58.945192]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70d4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100170 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.183052,58.943107]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70d5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100175 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.235406,58.977831]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70d6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100174 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.223832,58.956269]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70d7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100173 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.212218,58.951779]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70d8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100172 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.192539,58.947965]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70d9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100189 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.252205,59.077951]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70da"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100188 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.238866,59.073698]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70db"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100187 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.226458,59.070262]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70dc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100182 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.202788,59.036269]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70dd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100181 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.211902,59.030122]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70de"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100180 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.230476,59.025366]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70df"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100185 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.21854,59.066266]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70e0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100184 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.216676,59.058307]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70e1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100183 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.219747,59.04951]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70e2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100199 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.107714,59.316424]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70e3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100198 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.107644,59.316477]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70e4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100193 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.590911,59.653971]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70e5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100192 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.36729,59.768839]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70e6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100197 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.315102,59.504955]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70e7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100196 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.317844,59.505075]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70e8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100195 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.314518,59.50468]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70e9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100194 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.82984,59.627136]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ea"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100003 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.140665,59.127059]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70eb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100002 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.052377,59.557328]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ec"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100001 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[12.829885,59.626696]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ed"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100007 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.21111,59.278917]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ee"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100006 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.211266,59.278903]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ef"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100005 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.211521,59.278877]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70f0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100004 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.140753,59.127054]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70f1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100008 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.582422,59.391171]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70f2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100597 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.061939,59.31367]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70f3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100599 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.062014,59.313545]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70f4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100598 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.061912,59.313717]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70f5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100403 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.292255,62.389642]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70f6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100402 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.598907,62.419735]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70f7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100401 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.335576,62.472397]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70f8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100400 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.168643,62.495827]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70f9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100409 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.32424,68.423675]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70fa"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100414 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.645701,59.162506]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70fb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100417 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.25777,68.429511]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70fc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100300 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.974009,57.709899]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70fd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100304 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.974395,57.709333]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70fe"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100303 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.97429,57.709488]},
+    "id" : "fid-55efd73_1a2318e0dfb_-70ff"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100302 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.974223,57.709594]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7100"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100301 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.974041,57.709866]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7101"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100308 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.97547,57.709214]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7102"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100307 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.975414,57.709292]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7103"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100306 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.975379,57.709336]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7104"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100305 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.974419,57.70929]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7105"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100309 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.975508,57.709171]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7106"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100366 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.950155,66.754076]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7107"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100364 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.651218,67.133453]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7108"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100369 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[21.934845,65.67355]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7109"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100368 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[21.707847,65.828786]},
+    "id" : "fid-55efd73_1a2318e0dfb_-710a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100367 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.88082,66.484312]},
+    "id" : "fid-55efd73_1a2318e0dfb_-710b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100361 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.78201,68.357472]},
+    "id" : "fid-55efd73_1a2318e0dfb_-710c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100360 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.685767,68.406506]},
+    "id" : "fid-55efd73_1a2318e0dfb_-710d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100377 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.20835,58.996432]},
+    "id" : "fid-55efd73_1a2318e0dfb_-710e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100376 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.20838,58.996607]},
+    "id" : "fid-55efd73_1a2318e0dfb_-710f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100375 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.208366,58.996521]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7110"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100374 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.041434,64.789686]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7111"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100379 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.266959,63.830007]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7112"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100378 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.208399,58.996737]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7113"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100373 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.029986,65.053805]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7114"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100372 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[20.994146,65.678351]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7115"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100371 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[22.165689,65.584024]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7116"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100388 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.646849,59.858314]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7117"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100387 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.151069,60.675927]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7118"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100386 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.03505,61.299438]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7119"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100385 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.108628,61.724166]},
+    "id" : "fid-55efd73_1a2318e0dfb_-711a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100389 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.928593,59.649387]},
+    "id" : "fid-55efd73_1a2318e0dfb_-711b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100380 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.705361,63.287941]},
+    "id" : "fid-55efd73_1a2318e0dfb_-711c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100384 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.315306,62.386337]},
+    "id" : "fid-55efd73_1a2318e0dfb_-711d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100383 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.928129,62.635005]},
+    "id" : "fid-55efd73_1a2318e0dfb_-711e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100382 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.206264,58.996411]},
+    "id" : "fid-55efd73_1a2318e0dfb_-711f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100381 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[17.778424,62.928989]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7120"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100399 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[16.067787,62.495608]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7121"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100398 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.92357,62.528154]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7122"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100397 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.65905,62.523469]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7123"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100396 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.417472,62.750052]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7124"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100390 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.057712,59.329983]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7125"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100395 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.304803,62.829854]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7126"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100394 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.228979,62.911259]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7127"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100393 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.040152,62.955165]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7128"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100392 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.832297,63.076101]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7129"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100359 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[18.161387,68.419741]},
+    "id" : "fid-55efd73_1a2318e0dfb_-712a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100201 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.107945,59.316298]},
+    "id" : "fid-55efd73_1a2318e0dfb_-712b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100200 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.107816,59.316366]},
+    "id" : "fid-55efd73_1a2318e0dfb_-712c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100205 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.110002,59.066379]},
+    "id" : "fid-55efd73_1a2318e0dfb_-712d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100204 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.110157,59.066409]},
+    "id" : "fid-55efd73_1a2318e0dfb_-712e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100203 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.108143,59.316172]},
+    "id" : "fid-55efd73_1a2318e0dfb_-712f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100202 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.108049,59.316235]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7130"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100206 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[15.109844,59.066349]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7131"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:100299 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.974086,57.709793]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7132"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:73737 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.240011,62.90028]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7133"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:73736 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.240011,62.90028]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7134"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:71651 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.454802,63.98459]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7135"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:71349 is isolated, only 0s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.551924,62.971455]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7136"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:99307 is isolated, only 21s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.271944,59.990471]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7137"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:878 is isolated, only 33s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[7.135649,60.746953]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7138"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:81872 is isolated, only 45s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[14.934695,68.364947]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7139"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:31389 is isolated, only 5m47s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[10.535904,59.214429]},
+    "id" : "fid-55efd73_1a2318e0dfb_-713a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:81776 is isolated, only 7m49s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[13.571292,66.209759]},
+    "id" : "fid-55efd73_1a2318e0dfb_-713b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:80481 is isolated, only 8m6s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.444722,64.945285]},
+    "id" : "fid-55efd73_1a2318e0dfb_-713c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:80482 is isolated, only 8m20s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[11.444722,64.945202]},
+    "id" : "fid-55efd73_1a2318e0dfb_-713d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Stop EN:NSR:Quay:35861 is isolated, only 9m23s of walking possible"
+    },
+    "geometry" : {"type":"Point","coordinates":[8.065546,59.852089]},
+    "id" : "fid-55efd73_1a2318e0dfb_-713e"
+  } ]
+}

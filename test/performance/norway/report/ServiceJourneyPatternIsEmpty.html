@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<title>Graph report for OTP Graph</title>
+<meta charset="utf-8">
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css" integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls" crossorigin="anonymous">
+<style>.pure-button{margin-bottom:4px;}</style>
+</head><body>
+<h1>OpenTripPlanner data import issue log ServiceJourneyPatternIsEmpty</h1>
+<h2>Graph report for <em>graph.obj</em></h2>
+<p>
+<a class='pure-button button-graphconnectivity' href="GraphConnectivity.html" style='background-color: #FFFF80;'>GraphConnectivity</a>
+<a class='pure-button button-graphislandbicycle' href="GraphIslandBICYCLE.html" style='background-color: #FFD0FF;'>GraphIslandBICYCLE</a>
+<a class='pure-button button-graphislandbicyclenothroughtraffic' href="GraphIslandBICYCLENoThroughTraffic.html" style='background-color: #90C8FF;'>GraphIslandBICYCLENoThroughTraffic</a>
+<a class='pure-button button-graphislandcar' href="GraphIslandCAR.html" style='background-color: #FFE060;'>GraphIslandCAR</a>
+<a class='pure-button button-graphislandcarnothroughtraffic' href="GraphIslandCARNoThroughTraffic.html" style='background-color: #B0FF40;'>GraphIslandCARNoThroughTraffic</a>
+<a class='pure-button button-graphislandwalk' href="GraphIslandWALK.html" style='background-color: #FF80FF;'>GraphIslandWALK</a>
+<a class='pure-button button-graphislandwalknothroughtraffic' href="GraphIslandWALKNoThroughTraffic.html" style='background-color: #70A0FF;'>GraphIslandWALKNoThroughTraffic</a>
+<a class='pure-button button-hopspeedfast' href="HopSpeedFast.html" style='background-color: #FFC000;'>HopSpeedFast</a>
+<a class='pure-button button-hopspeedslow' href="HopSpeedSlow.html" style='background-color: #80FF40;'>HopSpeedSlow</a>
+<a class='pure-button button-hopzerodistance' href="HopZeroDistance.html" style='background-color: #FFB0FF;'>HopZeroDistance</a>
+<a class='pure-button button-hopzerotime' href="HopZeroTime.html" style='background-color: #90E0FF;'>HopZeroTime</a>
+<a class='pure-button button-interchangemaxwaittimenotguaranteed' href="InterchangeMaxWaitTimeNotGuaranteed.html" style='background-color: #FFA000;'>InterchangeMaxWaitTimeNotGuaranteed</a>
+<a class='pure-button button-interchangepointmappingfailed' href="InterchangePointMappingFailed.html" style='background-color: #E0FF70;'>InterchangePointMappingFailed</a>
+<a class='pure-button button-interchangewithoutconstraint' href="InterchangeWithoutConstraint.html" style='background-color: #D0A0FF;'>InterchangeWithoutConstraint</a>
+<a class='pure-button button-invalidflexareageometry' href="InvalidFlexAreaGeometry.html" style='background-color: #B0FFFF;'>InvalidFlexAreaGeometry</a>
+<a class='pure-button button-invalidinterchange' href="InvalidInterchange.html" style='background-color: #FF8080;'>InvalidInterchange</a>
+<a class='pure-button button-isolatedstop' href="IsolatedStop.html" style='background-color: #40FF40;'>IsolatedStop</a>
+<a class='pure-button button-missingprojectioninservicelink' href="MissingProjectionInServiceLink.html" style='background-color: #A090FF;'>MissingProjectionInServiceLink</a>
+<a class='pure-button button-nofuturedates' href="NoFutureDates.html" style='background-color: #90FFE0;'>NoFutureDates</a>
+<a class='pure-button button-noticeassignmentwithunknownentity' href="NoticeAssignmentWithUnknownEntity.html" style='background-color: #FF60B0;'>NoticeAssignmentWithUnknownEntity</a>
+<a class='pure-button button-prunedstopisland' href="PrunedStopIsland.html" style='background-color: #70FFB0;'>PrunedStopIsland</a>
+<a class='pure-button button-removedemptytrippattern' href="RemovedEmptyTripPattern.html" style='background-color: #FFFF40;'>RemovedEmptyTripPattern</a>
+<a class='pure-button button-removedmissingserviceidtrip' href="RemovedMissingServiceIdTrip.html" style='background-color: #FFFF80;'>RemovedMissingServiceIdTrip</a>
+<a class='pure-button button-servicejourneypatternhasmultiplesubmodes' href="ServiceJourneyPatternHasMultipleSubModes.html" style='background-color: #FFD0FF;'>ServiceJourneyPatternHasMultipleSubModes</a>
+<button class='pure-button pure-button-disabled button-servicejourneypatternisempty' style='background-color: #90C8FF;'>ServiceJourneyPatternIsEmpty</button>
+<a class='pure-button button-servicelinkgeometryerror' href="ServiceLinkGeometryError.html" style='background-color: #FFE060;'>ServiceLinkGeometryError</a>
+<a class='pure-button button-stopplacewithoutquays' href="StopPlaceWithoutQuays.html" style='background-color: #B0FF40;'>StopPlaceWithoutQuays</a>
+<a class='pure-button button-timetabledpassingtimeincompletetime' href="TimetabledPassingTimeIncompleteTime.html" style='background-color: #FF80FF;'>TimetabledPassingTimeIncompleteTime</a>
+<a class='pure-button button-vertexwithoutedges' href="VertexWithoutEdges.html" style='background-color: #70A0FF;'>VertexWithoutEdges</a>
+</p>
+<ul id="log">
+<li>ServiceJourneyPattern INN:JourneyPattern:22df41f9-d838-4ca8-9cca-a82d1e313829 does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern INN:JourneyPattern:17e8bedb-65c9-4cbf-894d-d1dd760fef06 does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern INN:JourneyPattern:f24ffc01-7be0-44c9-833c-749405b284c6 does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern INN:JourneyPattern:1122f925-bd37-4329-b0d2-ac78b82cbb6f does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern KOL:JourneyPattern:1726c6bc-698b-4d13-a6ec-f6faab32b3b3 does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern NOR:JourneyPattern:e4d7544b-fc07-4551-beee-8532b1e006a6 does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern SKY:JourneyPattern:2c73d450-4c73-421c-b526-c13b8758d98d does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern SOF:JourneyPattern:237eb842-5c2e-4774-9326-aa1ecadb21ff does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern SOF:JourneyPattern:57f74d8d-3bb5-4130-8a61-56e95266b3bc does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern SOF:JourneyPattern:7350478f-f0de-440b-be9e-c300dc81e6ee does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern SOF:JourneyPattern:1017850e-17a1-4870-aa91-bd496790d044 does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern SOF:JourneyPattern:dd5be3d9-3e19-4887-85b8-78895508ddd5 does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern SOF:JourneyPattern:d1e68143-08fa-4c7c-88d8-3d249c67e186 does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern SOF:JourneyPattern:83299764-ffd6-4781-aec3-3245351ceb9d does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern SOF:JourneyPattern:4518c8d3-a299-49a0-8fe8-6e6b46c9eb7a does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern SOF:JourneyPattern:bd1d687f-bc99-427e-b27d-b701d661175b does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern SOF:JourneyPattern:9f131d8f-8c30-42d7-b9a2-c05803993232 does not contain any serviceJourneys.</li>
+<li>ServiceJourneyPattern TEL:JourneyPattern:8ac5d98d-76ad-409d-8138-a73b4516704e does not contain any serviceJourneys.</li>
+</ul>
+</body></html>

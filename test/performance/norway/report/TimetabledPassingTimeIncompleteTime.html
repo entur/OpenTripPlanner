@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<title>Graph report for OTP Graph</title>
+<meta charset="utf-8">
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css" integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls" crossorigin="anonymous">
+<style>.pure-button{margin-bottom:4px;}</style>
+</head><body>
+<h1>OpenTripPlanner data import issue log TimetabledPassingTimeIncompleteTime</h1>
+<h2>Graph report for <em>graph.obj</em></h2>
+<p>
+<a class='pure-button button-graphconnectivity' href="GraphConnectivity.html" style='background-color: #FFFF80;'>GraphConnectivity</a>
+<a class='pure-button button-graphislandbicycle' href="GraphIslandBICYCLE.html" style='background-color: #FFD0FF;'>GraphIslandBICYCLE</a>
+<a class='pure-button button-graphislandbicyclenothroughtraffic' href="GraphIslandBICYCLENoThroughTraffic.html" style='background-color: #90C8FF;'>GraphIslandBICYCLENoThroughTraffic</a>
+<a class='pure-button button-graphislandcar' href="GraphIslandCAR.html" style='background-color: #FFE060;'>GraphIslandCAR</a>
+<a class='pure-button button-graphislandcarnothroughtraffic' href="GraphIslandCARNoThroughTraffic.html" style='background-color: #B0FF40;'>GraphIslandCARNoThroughTraffic</a>
+<a class='pure-button button-graphislandwalk' href="GraphIslandWALK.html" style='background-color: #FF80FF;'>GraphIslandWALK</a>
+<a class='pure-button button-graphislandwalknothroughtraffic' href="GraphIslandWALKNoThroughTraffic.html" style='background-color: #70A0FF;'>GraphIslandWALKNoThroughTraffic</a>
+<a class='pure-button button-hopspeedfast' href="HopSpeedFast.html" style='background-color: #FFC000;'>HopSpeedFast</a>
+<a class='pure-button button-hopspeedslow' href="HopSpeedSlow.html" style='background-color: #80FF40;'>HopSpeedSlow</a>
+<a class='pure-button button-hopzerodistance' href="HopZeroDistance.html" style='background-color: #FFB0FF;'>HopZeroDistance</a>
+<a class='pure-button button-hopzerotime' href="HopZeroTime.html" style='background-color: #90E0FF;'>HopZeroTime</a>
+<a class='pure-button button-interchangemaxwaittimenotguaranteed' href="InterchangeMaxWaitTimeNotGuaranteed.html" style='background-color: #FFA000;'>InterchangeMaxWaitTimeNotGuaranteed</a>
+<a class='pure-button button-interchangepointmappingfailed' href="InterchangePointMappingFailed.html" style='background-color: #E0FF70;'>InterchangePointMappingFailed</a>
+<a class='pure-button button-interchangewithoutconstraint' href="InterchangeWithoutConstraint.html" style='background-color: #D0A0FF;'>InterchangeWithoutConstraint</a>
+<a class='pure-button button-invalidflexareageometry' href="InvalidFlexAreaGeometry.html" style='background-color: #B0FFFF;'>InvalidFlexAreaGeometry</a>
+<a class='pure-button button-invalidinterchange' href="InvalidInterchange.html" style='background-color: #FF8080;'>InvalidInterchange</a>
+<a class='pure-button button-isolatedstop' href="IsolatedStop.html" style='background-color: #40FF40;'>IsolatedStop</a>
+<a class='pure-button button-missingprojectioninservicelink' href="MissingProjectionInServiceLink.html" style='background-color: #A090FF;'>MissingProjectionInServiceLink</a>
+<a class='pure-button button-nofuturedates' href="NoFutureDates.html" style='background-color: #90FFE0;'>NoFutureDates</a>
+<a class='pure-button button-noticeassignmentwithunknownentity' href="NoticeAssignmentWithUnknownEntity.html" style='background-color: #FF60B0;'>NoticeAssignmentWithUnknownEntity</a>
+<a class='pure-button button-prunedstopisland' href="PrunedStopIsland.html" style='background-color: #70FFB0;'>PrunedStopIsland</a>
+<a class='pure-button button-removedemptytrippattern' href="RemovedEmptyTripPattern.html" style='background-color: #FFFF40;'>RemovedEmptyTripPattern</a>
+<a class='pure-button button-removedmissingserviceidtrip' href="RemovedMissingServiceIdTrip.html" style='background-color: #FFFF80;'>RemovedMissingServiceIdTrip</a>
+<a class='pure-button button-servicejourneypatternhasmultiplesubmodes' href="ServiceJourneyPatternHasMultipleSubModes.html" style='background-color: #FFD0FF;'>ServiceJourneyPatternHasMultipleSubModes</a>
+<a class='pure-button button-servicejourneypatternisempty' href="ServiceJourneyPatternIsEmpty.html" style='background-color: #90C8FF;'>ServiceJourneyPatternIsEmpty</a>
+<a class='pure-button button-servicelinkgeometryerror' href="ServiceLinkGeometryError.html" style='background-color: #FFE060;'>ServiceLinkGeometryError</a>
+<a class='pure-button button-stopplacewithoutquays' href="StopPlaceWithoutQuays.html" style='background-color: #B0FF40;'>StopPlaceWithoutQuays</a>
+<button class='pure-button pure-button-disabled button-timetabledpassingtimeincompletetime' style='background-color: #FF80FF;'>TimetabledPassingTimeIncompleteTime</button>
+<a class='pure-button button-vertexwithoutedges' href="VertexWithoutEdges.html" style='background-color: #70A0FF;'>VertexWithoutEdges</a>
+</p>
+<ul id="log">
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = INN:ServiceJourney:7f635b7f-0c89-457a-ae9b-f15d9135357d, TimetabledPassingTime = INN:TimetabledPassingTime:a465c68d-91fa-4ad9-969a-a5db3bd33c47</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = INN:ServiceJourney:d218041e-0287-400e-b039-b5af0cd4c6fc, TimetabledPassingTime = INN:TimetabledPassingTime:edfa15d2-be67-4b74-820a-5544459e93fd</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = INN:ServiceJourney:9662128b-03f6-4564-94d3-e6bd6f99f5a0, TimetabledPassingTime = INN:TimetabledPassingTime:59e2c1e3-9b59-48ce-b146-80706f41043e</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = INN:ServiceJourney:46157f19-ab99-4a32-aeee-d276c8b7d184, TimetabledPassingTime = INN:TimetabledPassingTime:2afee1f8-4b5b-4f31-b75b-690ee2a1d655</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = INN:ServiceJourney:e3ac5f5b-4cd3-4f21-890a-bb9497b903ba, TimetabledPassingTime = INN:TimetabledPassingTime:6d461fad-f0b2-4919-9131-7e84bb9338db</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = INN:ServiceJourney:26320a05-dadc-4add-9c3d-0349a67ba654, TimetabledPassingTime = INN:TimetabledPassingTime:9465b284-8c0b-4a56-b869-5618edf0677d</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = INN:ServiceJourney:f1382277-f2ac-43fc-8124-d9c6f5f09391, TimetabledPassingTime = INN:TimetabledPassingTime:b9df83af-53b2-40e8-9eff-e54c3a4a59c1</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = INN:ServiceJourney:26bd11e3-a626-40f7-ac08-21a798795440, TimetabledPassingTime = INN:TimetabledPassingTime:ba287e74-0dce-4e87-a075-1de20d780949</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = KOL:ServiceJourney:59c31631-c88b-4e2e-8352-d6fa67d99fac, TimetabledPassingTime = KOL:TimetabledPassingTime:f512bb55-9515-4619-9677-a1efd4c639df</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = KOL:ServiceJourney:b1625ad3-040e-4e4c-8c67-add01a1a2335, TimetabledPassingTime = KOL:TimetabledPassingTime:f073c5a3-34ee-4a78-ae15-75fae13ea299</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = KOL:ServiceJourney:c1dfc796-48de-4249-b470-2e5329722085, TimetabledPassingTime = KOL:TimetabledPassingTime:cf3b3447-b6e6-40ae-aa6c-32a643c30b6d</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = KOL:ServiceJourney:6984e481-4fdd-4702-be9c-8e86be2236ca, TimetabledPassingTime = KOL:TimetabledPassingTime:cd15ec29-af62-4352-95bd-2fe18c2cec16</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = KOL:ServiceJourney:482c0a50-5412-4841-b8f2-024256a80809, TimetabledPassingTime = KOL:TimetabledPassingTime:48e1f2dd-2406-42b4-bcdd-4f39a473cf5e</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = NOR:ServiceJourney:3332036c-910c-492d-a521-b1ebcfc69ddf, TimetabledPassingTime = NOR:TimetabledPassingTime:c6d8672b-7a14-4ba5-9e17-f8012a5a3174</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = SKY:ServiceJourney:5979d025-1d5d-45a8-a9ec-b1af9ca0fa34, TimetabledPassingTime = SKY:TimetabledPassingTime:cfa934ba-f639-4231-b9e5-8e35a45bceff</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = SOF:ServiceJourney:0a0bc55a-3648-4811-959b-45930d03d585, TimetabledPassingTime = SOF:TimetabledPassingTime:fb025734-6789-411a-b3e8-1c7d8a7a5e72</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = SOF:ServiceJourney:8e22964b-987d-4e96-bcfc-0129fce894b7, TimetabledPassingTime = SOF:TimetabledPassingTime:55a599db-af08-440d-ad8b-fa688208f941</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = SOF:ServiceJourney:93e44e73-ea69-459e-b0db-48bad83f6eaf, TimetabledPassingTime = SOF:TimetabledPassingTime:04b50bff-dfdb-4f6b-b6e2-16a374254be8</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = SOF:ServiceJourney:88263a41-0645-4652-a993-5a7e8e91e6d1, TimetabledPassingTime = SOF:TimetabledPassingTime:5fe72ae4-4f1c-4b60-ac84-896db5433ddc</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = SOF:ServiceJourney:a021912e-a7d6-46dc-a02a-d9ed72901ec7, TimetabledPassingTime = SOF:TimetabledPassingTime:3f9181dc-e8cd-435f-b943-8a0e1c578bbb</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = SOF:ServiceJourney:68b94a32-b704-4c34-a948-277b76b49438, TimetabledPassingTime = SOF:TimetabledPassingTime:a4b9cea9-da60-4d9e-b733-ead33f3471ca</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = SOF:ServiceJourney:17e5d939-c1f1-47ed-a951-6a756059270c, TimetabledPassingTime = SOF:TimetabledPassingTime:e3ae2a49-50a0-4612-b91b-e5fbceb4cb02</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = SOF:ServiceJourney:8fd77519-3cec-4589-8fe6-dd599f30e7cb, TimetabledPassingTime = SOF:TimetabledPassingTime:fd165f91-173d-4241-b443-aafa40de3936</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = SOF:ServiceJourney:b48315bf-2316-4787-989e-640f260d5bd6, TimetabledPassingTime = SOF:TimetabledPassingTime:ece4bede-3067-4280-8e40-e5bf8785ec1a</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = SOF:ServiceJourney:2c8ca7ec-051d-4cbc-ac20-c4a5175502ad, TimetabledPassingTime = SOF:TimetabledPassingTime:eae7a0d2-7049-422d-912d-457432fb1a66</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = TEL:ServiceJourney:b1bb7850-bfe3-4c6c-ad51-c318622d5e54, TimetabledPassingTime = TEL:TimetabledPassingTime:3515fd36-6f54-4ad2-b75c-7b992caf4071</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = TEL:ServiceJourney:f32ce5a3-9e7f-4191-93f2-98f220e259fa, TimetabledPassingTime = TEL:TimetabledPassingTime:bdacff7a-fc3e-4ba1-aa7d-1d257eae1349</li>
+<li>ServiceJourney has incomplete TimetabledPassingTime. ServiceJourney will be skipped. ServiceJourney = TEL:ServiceJourney:a54c8691-65a2-4e10-b9a1-44c18adb95de, TimetabledPassingTime = TEL:TimetabledPassingTime:4f965ee6-0da8-45a6-a218-82b66f414a83</li>
+</ul>
+</body></html>

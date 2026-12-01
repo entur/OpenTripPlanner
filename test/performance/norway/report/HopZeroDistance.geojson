@@ -1,0 +1,88 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [ {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:308_1_1 308} stop sequence 23 between RegularStop{EN:NSR:Quay:20258 Fjordheim} and RegularStop{EN:NSR:Quay:20258 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.061787,61.031576]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7671"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:308_1_2 308} stop sequence 23 between RegularStop{EN:NSR:Quay:20258 Fjordheim} and RegularStop{EN:NSR:Quay:20258 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.061787,61.031576]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7672"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:305_1_10 305} stop sequence 18 between RegularStop{EN:NSR:Quay:20259 Fjordheim} and RegularStop{EN:NSR:Quay:20259 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.065046,61.03159]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7673"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:305_2_29 305} stop sequence 12 between RegularStop{EN:NSR:Quay:20259 Fjordheim} and RegularStop{EN:NSR:Quay:20259 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.065046,61.03159]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7674"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:305_2_30 305} stop sequence 12 between RegularStop{EN:NSR:Quay:20259 Fjordheim} and RegularStop{EN:NSR:Quay:20259 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.065046,61.03159]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7675"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:305_2_37 305} stop sequence 12 between RegularStop{EN:NSR:Quay:20259 Fjordheim} and RegularStop{EN:NSR:Quay:20259 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.065046,61.03159]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7676"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:305_2_38 305} stop sequence 12 between RegularStop{EN:NSR:Quay:20259 Fjordheim} and RegularStop{EN:NSR:Quay:20259 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.065046,61.03159]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7677"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:305_2_33 305} stop sequence 12 between RegularStop{EN:NSR:Quay:20259 Fjordheim} and RegularStop{EN:NSR:Quay:20259 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.065046,61.03159]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7678"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:305_2_34 305} stop sequence 12 between RegularStop{EN:NSR:Quay:20259 Fjordheim} and RegularStop{EN:NSR:Quay:20259 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.065046,61.03159]},
+    "id" : "fid-55efd73_1a2318e0dfb_-7679"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:305_1_4 305} stop sequence 18 between RegularStop{EN:NSR:Quay:20259 Fjordheim} and RegularStop{EN:NSR:Quay:20259 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.065046,61.03159]},
+    "id" : "fid-55efd73_1a2318e0dfb_-767a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:305_1_3 305} stop sequence 18 between RegularStop{EN:NSR:Quay:20259 Fjordheim} and RegularStop{EN:NSR:Quay:20259 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.065046,61.03159]},
+    "id" : "fid-55efd73_1a2318e0dfb_-767b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 0s on trip Trip{EN:INN:ServiceJourney:305_1_9 305} stop sequence 18 between RegularStop{EN:NSR:Quay:20259 Fjordheim} and RegularStop{EN:NSR:Quay:20259 Fjordheim}."
+    },
+    "geometry" : {"type":"Point","coordinates":[9.065046,61.03159]},
+    "id" : "fid-55efd73_1a2318e0dfb_-767c"
+  } ]
+}
