@@ -162,7 +162,7 @@ data:
           "feeds": [
             {
               "feedId": "RB",
-              "source": "gs://ent-gcs-nxemis-export-prd-001/otp/emissions-to-otp.csv"
+              "source": "gs://{{ .Values.cronjobRedeployGraphBuilder.emissionsBucket }}/otp/emissions-to-otp.csv"
             }
           ]
         },

@@ -12,6 +12,7 @@ build:
 cronjobRedeployGraphBuilder:
     enabled: true
     mardukBucket: marduk-dev
+    emissionsBucket: ent-gcs-nxemis-export-prd-001
     mardukInternalBucket: ror-marduk-internal-dev
     ignoreFareFrame: false
 vehicleRentalGeofencing:

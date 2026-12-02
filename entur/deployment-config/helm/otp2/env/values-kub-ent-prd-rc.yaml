@@ -12,5 +12,6 @@ build:
 cronjobRedeployGraphBuilder:
     releaseCandidateGraphBuilderEnabled: true
     mardukBucket: marduk-production
+    emissionsBucket: ent-gcs-nxemis-export-prd-001
     mardukInternalBucket: ror-marduk-internal-production
     ignoreFareFrame: false
