@@ -41,6 +41,9 @@ ingress:
   enabled: true
   otpApi:
     domainName: -gcp2.dev.entur.io
+  otpDebug:
+    domainName: .dev.entur.org
+    redirectTo: https://api.dev.entur.io/journey-planner/v3/debug/
 
 cronjobRedeployOtp2:
   environmentValues:
