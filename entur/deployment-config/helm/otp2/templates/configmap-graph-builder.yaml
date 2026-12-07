@@ -151,7 +151,7 @@ data:
           {
             "type": "netex",
             "source": "gs://{{ .Values.cronjobRedeployGraphBuilder.mardukBucket }}/{{ .Values.cronjobRedeployGraphBuilder.netexExportFolder }}/rb_norway-aggregated-netex.zip",
-            "sharedFilePattern": "_stops.xml",
+            "sharedFilePattern": "(_stops|_farezones)\\.xml",
             "sharedGroupFilePattern": "_(\\w{3})(_flexible)?_shared_data(_\\d+)?\\.xml",
             "groupFilePattern": "(\\w{3})_.*\\.xml",
             "feedId": "RB",
