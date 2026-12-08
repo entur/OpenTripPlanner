@@ -96,7 +96,7 @@ data:
               "car-rental" : { "timePenalty" : "20m + 2.0t", "costFactor" : 1.5 },
               "car-hailing" : { "timePenalty" : "20m + 2.0t", "costFactor" : 1.5 },
               "carpool" : { "timePenalty" : "5m + 0.0t", "costFactor" : 4.0 },
-              "flexible" : { "timePenalty" : "10m + 1.3t", "costFactor" : 1.3 },
+              "flexible" : { "timePenalty" : "5m + 1.0t", "costFactor" : 1.0 },
               "scooter-rental" : { "timePenalty" : "2m + 0.5t", "costFactor" : 1.0 }
             },
             "maxDurationForMode" : {
