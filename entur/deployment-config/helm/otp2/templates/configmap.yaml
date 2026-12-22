@@ -274,6 +274,7 @@ data:
               "topicName": "{{ .Values.configuration.siriETPubsubUpdater.pubsubTopicName }}",
               "dataInitializationUrl": "{{ .Values.configuration.siriETPubsubUpdater.dataInitializationUrl }}",
               "fuzzyTripMatching": true,
+              "fuzzyMatching": {},
               "producerMetrics": {{ .Values.configuration.siriETPubsubUpdater.producerMetrics }}
             }
     {{- else -}}
@@ -285,7 +286,8 @@ data:
               "url": "{{ .Values.configuration.siriETUpdater }}",
               "feedId": "RB",
               "blockReadinessUntilInitialized": true,
-              "fuzzyTripMatching": true
+              "fuzzyTripMatching": true,
+              "fuzzyMatching": {}
             }
      {{- end }}
         ]
