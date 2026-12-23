@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "public": "public",
+    "redirects": [
+      {
+        "source": "**",
+        "destination": "https://api.staging.entur.io/journey-planner/v3/debug/",
+        "type": 302
+      }
+    ]
+  }
+}
